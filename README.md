@@ -2,7 +2,7 @@
 
 Turn your League of Legends match history into an interactive year in review. Revisit your first pentakill, find your most frequent duo partner and see how your champion pool changed. Saved reports open offline in your browser.
 
-**[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip)** · [v0.58.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip.sha256)
+**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip)** · [v0.58.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip.sha256)
 
 Windows 10 and 11 x64 · English and Simplified Chinese · EUW and EUNE
 
@@ -18,7 +18,9 @@ Extract the ZIP to a writable folder and open **LOLReport.exe**. The Windows bui
 
 ### Create your first report
 
-1. Sign in to League on EUW or EUNE and enter the lobby.
+> [!IMPORTANT]
+> **1. Sign in to League on EUW or EUNE and enter the lobby.**
+
 2. In [Report center](website/dist/assets/center.jpg), choose **Check League** if prompted, then **Start scan**. Stay on the same account until the scan finishes.
 3. Choose **Open report**. Next time, use **Update matches** to add games or [Year archive](website/dist/assets/archive.jpg) to open a saved year offline.
 
