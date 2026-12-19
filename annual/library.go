@@ -30,9 +30,9 @@ var effectName = regexp.MustCompile(`^[0-9]+-[0-9a-f]{16}\.html$`)
 // Only point to the optional local pages for champions with a usable model.
 // The viewer also verifies the exact cast name before using the payload.
 func findEffects(root, dir string, models map[int]string) *effectLibrary {
-	folder := filepath.Join(root, "assets-cache", "vfx", modelPatch, "v1")
-	base, err := filepath.Rel(dir, folder)
-	if err != nil {
+	folder := filepath.Join(root, effectFolder)
+	base := cacheBase(root, dir, effectFolder)
+	if base == "" {
 		return nil
 	}
 	var index map[int]struct{ File string }
@@ -40,7 +40,7 @@ func findEffects(root, dir string, models map[int]string) *effectLibrary {
 	if err != nil || json.Unmarshal(raw, &index) != nil {
 		return nil
 	}
-	lib := &effectLibrary{Base: (&url.URL{Path: filepath.ToSlash(base) + "/"}).EscapedPath(), Files: map[int]string{}}
+	lib := &effectLibrary{Base: base, Files: map[int]string{}}
 	for id := range models {
 		file := index[id].File
 		if !effectName.MatchString(file) || !strings.HasPrefix(file, fmt.Sprintf("%d-", id)) {
@@ -58,10 +58,22 @@ func findEffects(root, dir string, models map[int]string) *effectLibrary {
 }
 
 const modelPatch = "16.24"
+const idleFolder = "assets-cache/idle/" + modelPatch + "/v2"
+const effectFolder = "assets-cache/vfx/" + modelPatch + "/v1"
+
+func cacheBase(root, dir, folder string) string {
+	base, err := filepath.Rel(dir, filepath.Join(root, folder))
+	if err != nil {
+		return ""
+	}
+	return (&url.URL{Path: filepath.ToSlash(base) + "/"}).EscapedPath()
+}
 
 // A sandboxed local frame can pass inert model bytes to a file:// report even
 // when the browser refuses local fetch. Neither document needs a network origin.
-const modelPrefix = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><script type="application/octet-stream" id="model">`
+const packetHeader = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><script `
+const modelPrefix = packetHeader + `type="application/octet-stream" id="model">`
+const effectPrefix = packetHeader + `type="application/json" id="effect">`
 const modelSuffix = `</script><script>if(parent!==window)parent.postMessage(document.getElementById('model').textContent,'*')</script>`
 
 func prepareIdle(file, destination, clip string) error {
@@ -100,9 +112,9 @@ func prepareIdle(file, destination, clip string) error {
 
 func buildIdleLibrary(root, dir string, champions map[int]string) *idleLibrary {
 	source := filepath.Join(root, "assets-cache", "glb", modelPatch)
-	cache := filepath.Join(root, "assets-cache", "idle", modelPatch, "v2")
-	base, err := filepath.Rel(dir, cache)
-	if err != nil {
+	cache := filepath.Join(root, idleFolder)
+	base := cacheBase(root, dir, idleFolder)
+	if base == "" {
 		return nil
 	}
 	var manifest struct {
@@ -115,7 +127,7 @@ func buildIdleLibrary(root, dir string, champions map[int]string) *idleLibrary {
 	if os.MkdirAll(cache, 0700) != nil {
 		return nil
 	}
-	local := &idleLibrary{Base: (&url.URL{Path: filepath.ToSlash(base) + "/"}).EscapedPath(), Files: map[int]string{}}
+	local := &idleLibrary{Base: base, Files: map[int]string{}}
 	for id, alias := range champions {
 		key := strings.ToLower(alias) + "_skin0"
 		info, ok := manifest.Skins[key]
@@ -145,14 +157,18 @@ func buildIdleLibrary(root, dir string, champions map[int]string) *idleLibrary {
 	return local
 }
 
+func libraryRoots() []string {
+	exe, _ := os.Executable()
+	wd, _ := os.Getwd()
+	return []string{filepath.Dir(exe), wd}
+}
+
 func findIdleLibrary(dir string, champions map[int]string) *idleLibrary {
 	abs, err := filepath.Abs(dir)
 	if err != nil {
 		return nil
 	}
-	exe, _ := os.Executable()
-	wd, _ := os.Getwd()
-	for _, root := range []string{filepath.Dir(exe), wd} {
+	for _, root := range libraryRoots() {
 		if lib := buildIdleLibrary(root, abs, champions); lib != nil {
 			fmt.Printf("Local 3D backgrounds available for %d champions.\n", len(lib.Files))
 			if lib.Effects != nil {

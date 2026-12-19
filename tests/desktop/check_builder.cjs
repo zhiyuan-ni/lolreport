@@ -8,6 +8,7 @@ const {pathToFileURL}=require('node:url');
 const {DatabaseSync}=require('node:sqlite');
 const {chromium}=require('playwright');
 const {fixture,offline}=require('./check_data.cjs');
+const {reportFrame,leaveReport}=require('./check_welcome.cjs');
 
 function selectionFixture(root){
   const dir=fixture(root);
@@ -93,6 +94,13 @@ async function main(){
       assert.equal(await page.locator('[data-build=mode][aria-pressed=true]').count(),2);
       await build('next');
       await build('create');
+      const anonymous=await reportFrame(page,'#story .storybar');
+      assert.deepEqual(await anonymous.evaluate(()=>[data.Year,lang,data.Anonymous,games.length]),[2026,'en',true,2]);
+      await anonymous.locator('#story [data-page="overview"]').click();
+      await anonymous.locator('[data-mode=aram]:visible').first().click();
+      await anonymous.waitForFunction(()=>typeof view!=='undefined'&&view.Key==='aram'&&page==='overview');
+      await leaveReport(page);
+      assert.equal(await page.locator('[data-build][data-value=anonymous]').getAttribute('aria-pressed'),'true');
       await page.waitForSelector('[data-locate]');
       const [copy]=outputs();
       await viewFile(browser,copy,{year:2026,queues:[440,450],language:'en',edition:'full',anonymous:true,minutes:false,region:false,frame:false});
@@ -104,6 +112,9 @@ async function main(){
       await build('next');
       await choose('zh');
       await build('create');
+      const privateReport=await reportFrame(page,'#story .storybar');
+      assert.deepEqual(await privateReport.evaluate(()=>[data.Year,lang,!!data.Anonymous]),[2025,'zh',false]);
+      await leaveReport(page);
       const files=outputs();
       assert.equal(files.length,2);
       await viewFile(browser,files.find(f=>f!==copy),{year:2025,queues:[420],language:'zh',edition:'highlights',anonymous:false,minutes:true,region:true,frame:true});
@@ -121,6 +132,33 @@ async function main(){
           await build(step);
         }
       }
+      await click('nav [data-section=years]');
+      const before=await page.evaluate(()=>[section,selected,year]);
+      await click('[data-action=open][data-year="2025"]');
+      const archive=await reportFrame(page);
+      assert.equal(await archive.evaluate(()=>data.Year),2025);
+      await archive.locator('[data-years]:visible').first().click();
+      await archive.locator('#guide [data-year="2026"]').click();
+      await archive.waitForFunction(()=>typeof data!=='undefined'&&data.Year===2026&&document.querySelector('.lobby-directory'));
+      await archive.locator('main .year-crest').click();
+      const initial=await archive.evaluate(()=>vaultState.pins);
+      await archive.locator('#vault [data-vault-pin]').click();
+      const scope=await archive.evaluate(()=>vaultStorageKey());
+      assert.ok(!scope.includes(new URL(archive.url()).pathname));
+      const oldURL=archive.url();
+      await leaveReport(page);
+      assert.deepEqual(await page.evaluate(()=>[section,selected,year]),before);
+      await click('[data-action=open][data-year="2026"]');
+      const reopened=await reportFrame(page);
+      assert.notEqual(new URL(reopened.url()).pathname.split('/')[1],new URL(oldURL).pathname.split('/')[1]);
+      assert.notEqual(await reopened.evaluate(()=>vaultStorageKey()),scope);
+      await reopened.locator('header [data-modes]').click();
+      await reopened.locator('#guide [data-mode=ranked]').click();
+      await reopened.waitForFunction(()=>typeof view!=='undefined'&&view.Key==='ranked'&&page==='overview');
+      assert.equal(await reopened.evaluate(()=>vaultStorageKey()),scope);
+      await reopened.locator('main .year-crest').click();
+      assert.deepEqual(await reopened.evaluate(()=>vaultState.pins),initial.slice(1));
+      await leaveReport(page);
     });
     console.log('Year and mode selection, privacy, language, reading length, standalone navigation and responsive builder passed.');
   }finally{

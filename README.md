@@ -2,7 +2,7 @@
 
 Turn your League of Legends match history into an interactive year in review. Revisit your first pentakill, find your most frequent duo partner and see how your champion pool changed. Saved reports open offline in your browser.
 
-**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.59.1/LOLReport-0.59.1-Windows-x64.zip)** · [v0.59.1 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.1) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.59.1/LOLReport-0.59.1-Windows-x64.zip.sha256)
+**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.60.0/LOLReport-0.60.0-Windows-x64.zip)** · [v0.60.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.60.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.60.0/LOLReport-0.60.0-Windows-x64.zip.sha256)
 
 Windows 10 and 11 x64 · English and Simplified Chinese · EUW and EUNE
 
@@ -29,7 +29,9 @@ Extract the ZIP to a writable folder and open **LOLReport.exe**.
 > **1. Open the League of Legends client, sign in on EUW or EUNE and stay in the lobby until the scan finishes.**
 
 2. In [Report center](website/dist/assets/center.jpg), choose **Check League** if prompted, then **Start scan**. Stay on the same account until the scan finishes.
-3. Choose **Open report**. Next time, use **Update matches** to add games or [Year archive](website/dist/assets/archive.jpg) to open a saved year offline.
+3. Choose **Open report** to read it in the same window. Use the arrow at the top left or press **Esc** to return to the report center. **Open folder** takes you to the saved HTML file.
+
+Next time, use **Update matches** to add games or [Year archive](website/dist/assets/archive.jpg) to open a saved year offline.
 
 English is the default. Press **Ctrl + ,** to change the app language. New reports follow it unless you choose a different language under **Settings → Reports**.
 

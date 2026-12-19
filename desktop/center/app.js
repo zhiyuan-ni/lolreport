@@ -181,7 +181,7 @@ function clearStage() {
   stage=null;
 }
 function syncStage() {
-  stage?.setState(!reduce.matches && document.hasFocus() && !document.hidden && !$('#task').open && !$('#options').open,true);
+  stage?.setState(!reduce.matches && document.hasFocus() && !document.hidden && !$('#task').open && !$('#options').open && !$('#reader').open,true);
 }
 reduce.addEventListener('change',syncStage);
 document.addEventListener('visibilitychange',syncStage);
@@ -236,6 +236,54 @@ function render() {
   view.setAttribute('aria-busy','false');
   showStage();
 }
+
+// Keep showcase preferences across quick opens without putting a profile ID or
+// a temporary reader URL in the report's local storage.
+const showcaseScopes=new Map();
+function showcaseScope(job) {
+  if(job.Action!=='open')return crypto.randomUUID();
+  if(!showcaseScopes.has(job.Profile))showcaseScopes.set(job.Profile,crypto.randomUUID());
+  return showcaseScopes.get(job.Profile);
+}
+
+window.addEventListener('message',event=>{
+  if(event.data!=='LOLReport.close')return;
+  const frame=$('#reader[open] iframe');
+  if(frame && event.source===frame.contentWindow && event.origin===new URL(frame.src).origin)$('#reader').close();
+});
+
+function openReader(job, fromSettings) {
+  const reader=$('#reader');
+  const back=fromSettings?t('设置','Settings'):titles()[section];
+  const title=job.Action==='sample'?t('示例报告','Sample report'):
+    privacyName(job.Action==='compose'?builderDraft.Privacy:'private');
+  reader.innerHTML=`<div class="reader-bar">
+    <button type="button" class="reader-back" aria-keyshortcuts="Escape" autofocus>${icon('forward')}${back}<kbd>Esc</kbd></button>
+    <span id="reader-title">${title}</span>
+  </div><div class="reader-body"><img src="/poro.webp" alt="LOLReport"></div>`;
+  const frame=document.createElement('iframe');
+  frame.name='LOLReport-'+showcaseScope(job);
+  frame.title=title;
+  frame.allow='fullscreen; autoplay';
+  frame.sandbox='allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox';
+  frame.referrerPolicy='no-referrer';
+  frame.addEventListener('load',()=>{
+    frame.classList.add('loaded');
+    frame.focus();
+  });
+  frame.src=job.Viewer;
+  reader.querySelector('.reader-body').appendChild(frame);
+  reader.addEventListener('close',()=>{
+    reader.replaceChildren();
+    request('leave',{Source:job.Viewer}).catch(()=>{});
+    if(fromSettings)settings('about','[data-action=sample]');
+    else if(job.Output)result(job);
+    syncStage();
+  },{once:true});
+  reader.showModal();
+  syncStage();
+}
+
 function progress(job) {
   const box=$('#task');
   const phase={
@@ -273,7 +321,6 @@ function result(job) {
     incomplete:t('扫描中断，请保持大厅登录后重试','Scan interrupted. Stay signed in at the lobby and retry.'),
     partial:t('部分对局需要重新获取','Some matches need another scan'),
     write:t('无法写入，请检查文件夹权限','Check write access to the report folder'),
-    browser:t('请设置默认浏览器后重试','Set a default browser and try again.'),
     render:t('报告生成失败','Could not generate the report'),
     ...dataProblems(),
   };
@@ -308,6 +355,7 @@ function lost() {
 async function run(action, target=year, fields) {
   if(pending)return;
   pending=true;
+  const fromSettings=$('#options').open;
   $('#options').close();
   $('#notice').replaceChildren();
   try {
@@ -339,6 +387,11 @@ async function run(action, target=year, fields) {
     const job=state.Job;
     if(firstScan&&job.Action==='scan'&&job.Profile===selected&&job.Status==='done')guidedProfile=selected;
     if(job.Action==='open'&&job.Status==='done'&&job.Profile===guidedProfile)guidedProfile=null;
+    if(!conflict && action===job.Action && job.Status==='done' && job.Viewer) {
+      if(action==='open')$('.first-steps')?.remove();
+      openReader(job,fromSettings);
+      return;
+    }
     if(action==='scan'&&job.Status==='done'){year=null;if(section!=='data')section='home';}
     if(action==='apply'&&job.Status==='done'&&job.Phase==='restore'){selected=job.Profile;year=null;}
     if(action==='refresh'&&connected()&&!connected().Unavailable&&connected().ID!==selected) {
@@ -369,6 +422,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');
   if(!b)return;
   const d=b.dataset;
+  if(b.classList.contains('reader-back'))return $('#reader').close();
   if(d.cancel!==undefined) {
     b.disabled=true;
     b.textContent=t('正在取消…','Canceling…');

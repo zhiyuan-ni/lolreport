@@ -1,5 +1,14 @@
 const $ = s => document.querySelector(s);
 const main = $('#main'), popup = $('#detail');
+const inReportWindow = () => globalThis.location?.protocol === 'http:' && location.hostname === '127.0.0.1' &&
+  window !== parent && window.name.startsWith('LOLReport-');
+if (inReportWindow()) document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || event.isComposing ||
+      document.fullscreenElement || $('dialog[open]') || event.target.matches('input, textarea, select')) return;
+  event.preventDefault();
+  // The reader has no launcher credentials. Only request that its parent close it.
+  parent.postMessage('LOLReport.close', '*');
+});
 const linkLanguage = pageOptions.get('lang');
 let lang = ['en', 'zh'].includes(linkLanguage) ? linkLanguage : data.Language === 'zh' ? 'zh' : 'en';
 let month = -1, query = '';

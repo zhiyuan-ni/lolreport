@@ -49,9 +49,11 @@ func (h *reportCenter) openSample(ctx context.Context, language string) string {
 	if ctx.Err() != nil {
 		return "canceled"
 	}
-	if h.open(path) != nil {
-		return "browser"
+	sum, err := bundleHash(path)
+	if err != nil {
+		return "render"
 	}
+	h.presentFile(path, sum, "")
 	return ""
 }
 

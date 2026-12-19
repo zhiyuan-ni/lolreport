@@ -36,7 +36,7 @@ LOLReport/
 
 1. [The launcher](../main.go) calls [desktop.Run](../desktop/cli.go). Without arguments it starts the [local report center](../desktop/center_server.go). The two CMD files select `history` or `auto` and use the executable beside them.
 2. [The scanner](../desktop/scan.go) uses the League client and Riot history service. [Match processing](../desktop/model.go) checks the player and queue. [Local history](../desktop/history_db.go) stores confirmed matches per profile.
-3. [The report builder](../desktop/center_builder.go) passes the selected year, modes and privacy options to [the annual package](../annual/builder.go). [The viewer template](../annual/viewer/page.html) controls script and style order. [The embed list](../annual/viewer.go) supplies each file. The result opens in a browser without the desktop service.
+3. [The report builder](../desktop/center_builder.go) passes the selected year, modes and privacy options to [the annual package](../annual/builder.go). [The viewer template](../annual/viewer/page.html) controls script and style order. [The embed list](../annual/viewer.go) supplies each file. The [in-app reader](../desktop/center_reader.go) displays the report in the current window and loads [local stage assets](../annual/reader.go). The saved HTML also opens independently.
 4. [The website sample](../website/sample.go) calls [the same fictional season generator](../annual/sample.go) as the desktop welcome screen. The site needs no player archive.
 
 ## Where to make changes

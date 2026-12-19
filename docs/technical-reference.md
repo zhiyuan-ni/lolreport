@@ -114,7 +114,9 @@ An explicit denial, insufficient scope or HTML refusal stops SGP. For other HTTP
 
 ## Privacy and support
 
-The report center starts a temporary service on a random loopback port. Keep the session address private. The app opens an Edge or Chrome window when available and falls back to the default browser. Closing all center windows stops the service after a short delay. Generated HTML files continue to work independently.
+The report center opens an Edge or Chrome app window when available and falls back to the default browser. Annual reports, custom reports and samples open in that same window. The back arrow returns to the previous screen. Saved HTML files still work independently.
+
+The app uses two temporary loopback ports to isolate the reader from the report center and its session credentials. Keep both addresses private. Each opening gets a new reader URL. The reader verifies the generated files before serving them and can load model and effect data listed in a private report. Returning to the center revokes the URL. Both services stop shortly after all center windows close.
 
 The scanner stores summaries and selected match data locally. Automatic and deep scans send the signed-in player's identifier and Riot access token to the selected European Riot SGP service over HTTPS. Authorization stays in memory during the scan. LOLReport does not upload reports or save credentials, friend notes, raw PUUIDs or raw responses.
 

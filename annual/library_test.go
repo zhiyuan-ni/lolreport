@@ -46,6 +46,50 @@ func exampleRig(t *testing.T, extra ...string) []byte {
 	return data
 }
 
+func TestReaderAssets(t *testing.T) {
+	root := t.TempDir()
+	t.Chdir(root)
+	dir := filepath.Join(root, "reports", "preview")
+	const model = "126-1-2-00000000.html"
+	const effect = "126-0123456789abcdef.html"
+	const clip = `{"clip":"spell1"}`
+	rig := base64.StdEncoding.EncodeToString(exampleRig(t))
+	write := func(folder, file, content string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Join(root, folder), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, folder, file), []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(idleFolder, model, modelPrefix+rig+modelSuffix)
+	write(effectFolder, effect, effectPrefix+clip+"</script><script>unexpected()</script>")
+	lib := idleLibrary{Base: cacheBase(root, dir, idleFolder), Files: map[int]string{126: model, 1: "../other.html"},
+		Effects: &effectLibrary{Base: cacheBase(root, dir, effectFolder), Files: map[int]string{126: effect}}}
+	data, err := json.Marshal(map[string]any{"IdleLibrary": lib})
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := `<script id="data" type="application/json">` + string(data) + "</script>"
+	index := ReadStageIndex(dir, []byte(html))
+	for file, want := range map[string]string{model: rig, effect: clip} {
+		got, err := index.Read(file)
+		if err != nil || string(got) != want {
+			t.Fatal("expected only the payload", file, err)
+		}
+	}
+	if len(index) != 2 || len(ReadStageIndex(root, []byte(html))) != 0 {
+		t.Fatal("accepted a path outside the report's local cache")
+	}
+	write(effectFolder, effect, effectPrefix+"invalid</script>")
+	for _, name := range []string{"../other.html", "127-1-2-00000000.html", effect} {
+		if _, err := index.Read(name); err == nil {
+			t.Fatal("accepted an unlisted or invalid asset", name)
+		}
+	}
+}
+
 func TestIdleLibrary(t *testing.T) {
 	t.Run("ARAM-94 only available local effect pages for known models enter the index", func(t *testing.T) {
 		root := t.TempDir()

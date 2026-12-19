@@ -208,6 +208,7 @@ type centerJob struct {
 	Year, Added, Updated, Unchanged, Files int
 	Bytes                                  int64
 	Output                                 string       `json:",omitempty"`
+	Viewer                                 string       `json:",omitempty"`
 	Preview                                *dataPreview `json:",omitempty"`
 }
 type centerState struct {
@@ -239,6 +240,7 @@ type reportCenter struct {
 	open    func(string) error
 	mu      sync.Mutex
 	state   centerState
+	view    *reportView
 	cancel  context.CancelFunc
 	workers sync.WaitGroup
 	// Only the serialized report worker can access this session cache.
@@ -460,10 +462,7 @@ func (h *reportCenter) report(ctx context.Context, p centerProfile, year int, la
 	if ctx.Err() != nil {
 		return "canceled"
 	}
-	path := filepath.Join(h.recent.folder, file)
-	if h.open(path) != nil {
-		return "browser"
-	}
+	h.present(h.recent, file, p.ID)
 	return ""
 }
 
@@ -559,6 +558,7 @@ func (h *reportCenter) start(action string, q centerRequest) bool {
 		return false
 	}
 	h.plan = nil
+	h.view = nil
 	ctx, stop := context.WithCancel(h.ctx)
 	h.cancel = stop
 	h.state.Job = centerJob{Action: action, Profile: selected.ID, Year: q.Year, Status: "running", scanProgress: scanProgress{Phase: phase}}

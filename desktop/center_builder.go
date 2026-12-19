@@ -98,14 +98,7 @@ func (h *reportCenter) buildSelection(ctx context.Context, p centerProfile, opti
 	if ctx.Err() != nil {
 		return "canceled"
 	}
-	result := &builtReport{profile: p.ID, id: randomCode(12), path: file, sum: sum}
-	h.mu.Lock()
-	h.built = result
-	h.state.Job.Output = result.id
-	h.mu.Unlock()
-	if h.open(file) != nil {
-		return "browser"
-	}
+	h.presentFile(file, sum, p.ID)
 	return ""
 }
 

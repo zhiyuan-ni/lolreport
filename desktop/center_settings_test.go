@@ -135,12 +135,13 @@ func TestDesktopSettings(t *testing.T) {
 		p := waitJob(t, h, "startup", centerRequest{}).Profiles[0]
 		q := centerRequest{Profile: p.ID, Year: p.Years[0].Year}
 		var opened string
-		h.open = func(path string) error { opened = path; return nil }
+		h.open = func(string) error { t.Error("opened a report externally"); return nil }
 		for _, lang := range []string{"zh", "en"} {
 			before := opened
 			h.state.Settings.Language = lang
 			h.state.Settings.Privacy = "anonymous"
-			if s := waitJob(t, h, "open", q); s.Job.Status != "done" || before == opened || !strings.HasPrefix(filepath.Base(opened), "LOLReport-") {
+			opened = viewedFile(t, h, waitJob(t, h, "open", q))
+			if before == opened || !strings.HasPrefix(filepath.Base(opened), "LOLReport-") {
 				t.Fatal("wrong output")
 			}
 			raw, err := os.ReadFile(opened)

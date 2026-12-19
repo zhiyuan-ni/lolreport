@@ -28,6 +28,7 @@ var centerFiles embed.FS
 type centerServer struct {
 	hub         *reportCenter
 	host, token string
+	readerHost  string
 	mu          sync.Mutex
 	windows     int
 	expires     time.Time
@@ -115,7 +116,7 @@ func readUpload(w http.ResponseWriter, r *http.Request, q *centerRequest) error 
 }
 
 func (s *centerServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src http://"+s.readerHost)
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
@@ -153,6 +154,15 @@ func (s *centerServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	h := s.hub
 	switch r.URL.Path {
+	case "/leave":
+		h.mu.Lock()
+		if h.view != nil && q.Source == s.readerURL(h.view.key) {
+			h.view = nil
+			h.state.Job.Viewer = ""
+		}
+		h.mu.Unlock()
+		w.WriteHeader(http.StatusNoContent)
+		return
 	case "/settings":
 		if q.Settings == nil || !q.Settings.valid() {
 			w.WriteHeader(http.StatusBadRequest)
@@ -209,8 +219,16 @@ func (s *centerServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	state := h.snapshot()
+	if state.Job.Viewer != "" {
+		state.Job.Viewer = s.readerURL(state.Job.Viewer)
+	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(h.snapshot())
+	json.NewEncoder(w).Encode(state)
+}
+
+func (s *centerServer) readerURL(key string) string {
+	return "http://" + s.readerHost + "/" + key + "/"
 }
 
 func centerStatic(w http.ResponseWriter, r *http.Request) {
@@ -266,26 +284,37 @@ func runCenter(parent context.Context, root, dir string, offline, noWindow bool)
 		return err
 	}
 	defer listener.Close()
+	reader, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		return err
+	}
+	defer reader.Close()
 	ctx, cancel := context.WithCancel(parent)
 	defer cancel()
 	hub := newCenter(ctx, root, dir, offline)
 	var secret [32]byte
 	rand.Read(secret[:])
-	handler := &centerServer{hub: hub, host: listener.Addr().String(), token: hex.EncodeToString(secret[:]), expires: time.Now().Add(90 * time.Second)}
-	server := &http.Server{Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192}
-	done := make(chan error, 1)
+	handler := &centerServer{hub: hub, host: listener.Addr().String(), readerHost: reader.Addr().String(), token: hex.EncodeToString(secret[:]), expires: time.Now().Add(90 * time.Second)}
+	localServer := func(routes http.Handler) *http.Server {
+		return &http.Server{Handler: routes, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192}
+	}
+	server := localServer(handler)
+	viewer := localServer(http.HandlerFunc(handler.serveReader))
+	done := make(chan error, 2)
 	if noWindow {
 		hub.open = func(path string) error { fmt.Println("Annual recap", path); return nil }
 	}
 	window := hub.snapshot().Settings.Window
 	hub.start("startup", centerRequest{})
 	go func() { done <- server.Serve(listener) }()
+	go func() { done <- viewer.Serve(reader) }()
 	defer func() {
 		// Synchronize with start before waiting for the last worker.
 		hub.mu.Lock()
 		cancel()
 		hub.mu.Unlock()
 		server.Close()
+		viewer.Close()
 		hub.workers.Wait()
 		hub.closeSamples()
 	}()

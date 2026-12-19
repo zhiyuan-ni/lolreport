@@ -2,10 +2,11 @@ const vault = $('#vault');
 const vaultExtra = $('#vault-extra');
 let vaultState, vaultLocal;
 
-// File, year and view define one cabinet. Do not copy user preferences into
-// downloads or write storage from an anonymous report.
+// The app window supplies an opaque name because the report URL expires on
+// close. Standalone files still have a separate cabinet per file, year and view.
 function vaultStorageKey() {
-  return ['AramReport.showcase.1', location.pathname, data.Year, view.Key].join('|');
+  const scope = inReportWindow() ? window.name : location.pathname;
+  return ['AramReport.showcase.1', scope, data.Year, view.Key].join('|');
 }
 function vaultRead(book) {
   let saved = vaultLocal;

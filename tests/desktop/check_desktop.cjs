@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { resolve } = require('node:path');
-const { exercise,visit } = require('./check_welcome.cjs');
+const { exercise,visit,reportFrame,leaveReport } = require('./check_welcome.cjs');
 const { fixture } = require('./check_data.cjs');
 
 async function main(){
@@ -61,10 +61,32 @@ async function main(){
         }
       }
       await shot(page,'about');
+      await click('#options [data-action=sample]');
+      await reportFrame(page);
+      await leaveReport(page);
+      await page.waitForSelector('#options[open] [data-action=sample]');
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#options[open]').count(),0);
       await click('nav [data-section=home]');
+      const before=await page.evaluate(()=>[section,selected,year]);
       await click('.banner [data-action=open]');
+      const frame=await reportFrame(page);
+      assert.deepEqual(await frame.evaluate(()=>[data.Year,lang,!!data.Anonymous]),[2026,'zh',false]);
+      await shot(page,'reader');
+      await frame.locator('main [data-poster=hero]').click();
+      await frame.locator('[data-share-info]').click();
+      const [download]=await Promise.all([page.waitForEvent('download'),frame.locator('#guide [data-share-save]').click()]);
+      assert.equal(download.suggestedFilename(),'LOLReport-2026-anonymous.html');
+      const copy=fs.readFileSync(await download.path(),'utf8');
+      assert.ok(copy.includes('"Anonymous":true')&&copy.includes("connect-src 'none'"));
+      assert.doesNotMatch(copy,/id="share-frame"|"IdleLibrary":|"Region":|127\.0\.0\.1:\d+/);
+      await page.keyboard.press('Escape');
+      await frame.waitForSelector('#guide[open]',{state:'detached'});
+      assert.equal(await page.locator('#reader[open]').count(),1);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#reader iframe',{state:'detached',timeout:3000});
+      assert.deepEqual(await page.evaluate(()=>[section,selected,year]),before);
+      assert.ok(await page.locator('[data-locate]').isVisible());
       const year=fs.readdirSync(resolve(root,'reports')).at(0);
       const html=fs.readFileSync(resolve(root,'reports',year,'LOLReport-2026-offline.html'),'utf8');
       assert.ok(html.includes('"Language":"zh"')&&html.includes('id="share-frame"'));

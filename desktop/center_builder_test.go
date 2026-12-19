@@ -48,14 +48,14 @@ func TestReportBuilder(t *testing.T) {
 		var opened string
 		h.open = func(path string) error { opened = path; return nil }
 		s := waitJob(t, h, "compose", q)
-		if s.Job.Status != "done" || s.Job.Matches != 1 || s.Job.Year != 2026 || s.Job.Output == "" || filepath.Base(opened) != "LOLReport-2026-ranked-highlights-anonymous.html" {
+		file := viewedFile(t, h, s)
+		if opened != "" || s.Job.Matches != 1 || s.Job.Year != 2026 || s.Job.Output == "" || filepath.Base(file) != "LOLReport-2026-ranked-highlights-anonymous.html" {
 			t.Fatal(s.Job)
 		}
 		raw, _ := json.Marshal(s)
 		if bytes.Contains(raw, []byte(filepath.Base(dir))) || bytes.Contains(raw, []byte("LOLReport-2026")) || bytes.Contains(raw, []byte("private-identifier")) {
 			t.Fatal("private fields crossed the API")
 		}
-		file := opened
 		if h.start("locate", centerRequest{Profile: id, Source: file}) || h.start("locate", centerRequest{Profile: "unknown", Source: s.Job.Output}) {
 			t.Fatal("accepted a path or the wrong profile")
 		}
@@ -82,7 +82,7 @@ func TestReportBuilder(t *testing.T) {
 			t.Fatal(s.Job)
 		}
 		s = waitJob(t, h, "compose", q)
-		if s.Job.Status != "done" || s.Job.Matches != 2 || filepath.Dir(opened) == filepath.Dir(file) {
+		if opened != "" || s.Job.Matches != 2 || filepath.Dir(viewedFile(t, h, s)) == filepath.Dir(file) {
 			t.Fatal("wrong output after refresh", s.Job)
 		}
 		if b, _ := os.ReadFile(file); string(b) != "edited" {

@@ -43,6 +43,19 @@ async function visit(browser,exe,base,run) {
     await exit;
   }
 }
+async function reportFrame(page,selector='.lobby-directory') {
+  const element=await page.waitForSelector('#reader[open] iframe.loaded',{timeout:10000});
+  const frame=await element.contentFrame();
+  await frame.waitForSelector(selector,{timeout:10000});
+  assert.equal(page.context().pages().length,1);
+  assert.notEqual(new URL(frame.url()).origin,new URL(page.url()).origin);
+  assert.equal(await frame.evaluate(()=>sessionStorage.getItem('center')),null);
+  return frame;
+}
+async function leaveReport(page) {
+  await page.locator('#reader .reader-back').click();
+  await page.waitForSelector('#reader iframe',{state:'detached'});
+}
 async function inspectSample(browser,path) {
   const page=await browser.newPage({offline:true,reducedMotion:'reduce'});
   const issues=[];
@@ -81,7 +94,12 @@ async function main(){
     assert.equal(await page.locator('.welcome [data-action=scan]').count(),0);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('[data-welcome-lang=zh]').count(),1);
+    const home=page.url();
     await click('.welcome [data-action=sample]');
+    const frame=await reportFrame(page);
+    assert.deepEqual(await frame.evaluate(()=>[data.Simulated,data.Anonymous,lang,games.length]),[true,true,'en',96]);
+    await leaveReport(page);
+    assert.equal(page.url(),home);
     const sample=fs.readdirSync(base).find(file=>file.startsWith('LOLReport-sample-'));
     assert.ok(sample,'No sample file');
     await inspectSample(browser,resolve(base,sample,'LOLReport-Sample.html'));
@@ -141,5 +159,5 @@ async function main(){
   }));
   console.log('Offline sample, recovery, detection, first scan and report handoff passed.');
 }
-module.exports={exercise,visit};
+module.exports={exercise,visit,reportFrame,leaveReport};
 if(require.main===module)main().catch(e=>{console.error(e.stack);process.exitCode=1;});

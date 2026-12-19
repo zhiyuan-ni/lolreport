@@ -29,7 +29,7 @@ function cancelWarmup(keep) {
 function warmNext(id) {
   cancelWarmup(id);
   if (!idleFile(id) || warming || recentRigs.has(id) || document.hidden ||
-      navigator.connection?.saveData || location.protocol !== 'file:') return;
+      navigator.connection?.saveData || (location.protocol !== 'file:' && !inReportWindow())) return;
   const job = warming = { id, controller: new AbortController() };
   job.timer = setTimeout(() => {
     if (document.hidden) return cancelWarmup();
@@ -70,6 +70,16 @@ async function loadRig(id, signal) {
 }
 
 function readStagePage(base, file, signal, timeout = 4200) {
+  // The app window serves only inert packets from this report's local index.
+  if (!data.Anonymous && base && file && inReportWindow()) {
+    return fetch('stage/' + file, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)]),
+      credentials: 'omit', mode: 'same-origin', redirect: 'error',
+    }).then(response => {
+      if (!response.ok) throw new Error('Local asset unavailable');
+      return response.text();
+    });
+  }
   return new Promise((resolve, reject) => {
     if (data.Anonymous || !base || !file || location.protocol !== 'file:' || signal.aborted)
       return reject(new Error('Missing local asset'));

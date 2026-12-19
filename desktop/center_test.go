@@ -23,6 +23,15 @@ func waitJob(t *testing.T, hub *reportCenter, action string, q centerRequest) ce
 	hub.workers.Wait()
 	return hub.snapshot()
 }
+
+func viewedFile(t *testing.T, h *reportCenter, state centerState) string {
+	t.Helper()
+	if state.Job.Status != "done" || h.view == nil || state.Job.Viewer == "" || h.view.key != state.Job.Viewer {
+		t.Fatal("report was not ready in the app window", state.Job.Status, state.Job.Problem)
+	}
+	return filepath.Join(h.view.bundle.folder, h.view.entry)
+}
+
 func TestReportCenter(t *testing.T) {
 	t.Run("ARAM-213 local year cards use personal non-custom games, Berlin dates and known outcomes", func(t *testing.T) {
 		a, b, c, d := historyFixture(t, 1), historyFixture(t, 2), historyFixture(t, 3), historyFixture(t, 4)
@@ -150,11 +159,12 @@ func TestReportCenter(t *testing.T) {
 			t.Fatal("invalid report request")
 		}
 		var opened string
-		h.open = func(path string) error { opened = path; return nil }
+		h.open = func(string) error { t.Error("opened a report externally"); return nil }
 		open := func(year int) string {
 			t.Helper()
 			s := waitJob(t, h, "open", centerRequest{Profile: p.ID, Year: year})
-			if s.Job.Status != "done" || filepath.Base(opened) != annual.ReportFilename(year, true) {
+			opened = viewedFile(t, h, s)
+			if s.Job.Output == "" || filepath.Base(opened) != annual.ReportFilename(year, true) {
 				t.Fatal("wrong report", s.Job)
 			}
 			return filepath.Dir(opened)

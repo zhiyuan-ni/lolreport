@@ -35,10 +35,11 @@ func TestGettingStarted(t *testing.T) {
 		}
 		defer h.closeSamples()
 		var path string
-		h.open = func(file string) error { path = file; return nil }
+		h.open = func(string) error { t.Error("opened a sample externally"); return nil }
 		for _, lang := range []string{"en", "zh"} {
 			s := waitJob(t, h, "sample", centerRequest{Language: lang})
-			if s.Job.Status != "done" || filepath.Base(path) != "LOLReport-Sample.html" || len(s.Profiles) != 0 {
+			path = viewedFile(t, h, s)
+			if s.Job.Output != "" || filepath.Base(path) != "LOLReport-Sample.html" || len(s.Profiles) != 0 {
 				t.Fatal("sample failed", s.Job)
 			}
 			raw, err := os.ReadFile(path)
@@ -65,7 +66,7 @@ func TestGettingStarted(t *testing.T) {
 			t.Fatal("sample not cleaned")
 		}
 	})
-	t.Run("ARAM-235 sample requests reject invalid scope and handle browser failure", func(t *testing.T) {
+	t.Run("ARAM-235 sample requests reject invalid scope and need no external browser", func(t *testing.T) {
 		h := newCenter(t.Context(), t.TempDir(), "", true)
 		defer h.closeSamples()
 		for _, q := range []centerRequest{{}, {Language: "fr"}, {Language: "en", Profile: "other"}, {Language: "en", Source: "../other"}, {Language: "en", Year: 2026}} {
@@ -74,8 +75,6 @@ func TestGettingStarted(t *testing.T) {
 			}
 		}
 		h.open = func(string) error { return errors.New("private error") }
-		if s := waitJob(t, h, "sample", centerRequest{Language: "en"}); s.Job.Problem != "browser" {
-			t.Fatal("missing browser guidance")
-		}
+		viewedFile(t, h, waitJob(t, h, "sample", centerRequest{Language: "en"}))
 	})
 }
