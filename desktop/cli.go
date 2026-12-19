@@ -16,7 +16,7 @@ import (
 	"sort"
 )
 
-const version = "0.59.0"
+const version = "0.59.1"
 
 func demo() *report {
 	r := newReport("DEMO")
@@ -134,7 +134,8 @@ func runCommand() error {
 	}
 	auto := *mode == "auto"
 	if auto {
-		fmt.Println("Reading your own EU history through Riot SGP and the League client. The recap will open automatically. Keep League signed in.")
+		fmt.Println("To scan matches, open the League of Legends client, sign in on EUW or EUNE and stay in the lobby until the scan finishes.")
+		fmt.Println("Reading your EU history through Riot SGP and the League client. The recap will open automatically.")
 		fmt.Println("Loading match summaries in batches. Later scans reuse saved details and archived matches.")
 	}
 	var r *report

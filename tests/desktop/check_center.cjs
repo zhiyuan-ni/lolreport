@@ -85,7 +85,9 @@ async function inspect(browser, exe, root, readOnly=false) {
     await click('.welcome [data-action=refresh]');
     await loaded();
     assert.equal(await page.locator('[data-profile]').count(),2);
+    assert.ok(await page.locator('.lobby-guide').isVisible());
     await click(`[data-profile="${a.ID}"]`);
+    assert.ok(await page.locator('.lobby-guide').isVisible());
     assert.equal(await page.locator('dd').nth(1).textContent(),'—');
     await page.selectOption('#year','2025');
     await click('[data-action=open]');
@@ -93,6 +95,7 @@ async function inspect(browser, exe, root, readOnly=false) {
     assert.equal(sample.Job.Year,2025);
     await click('nav [data-section=years]');
     assert.equal(await page.locator('.cover').count(),2);
+    assert.ok(await page.locator('.lobby-guide').isVisible());
     await click('[data-show="2026"]');
     for (const width of [320,390,760,1024,1440]) {
       await page.setViewportSize({width,height:820});
@@ -102,8 +105,10 @@ async function inspect(browser, exe, root, readOnly=false) {
     sample.Job={Action:'refresh',Status:'done'};
     await click('.connection [data-action=refresh]');
     await loaded();
+    assert.equal(await page.locator('.lobby-guide').innerText(),'Stay in the lobby until the scan finishes.');
     await click('.welcome [data-action=scan]');
     await page.waitForSelector('#task[open]');
+    assert.equal(await page.locator('#task .lobby-reminder').innerText(),'Stay in the lobby until the scan finishes.');
     assert.match(await page.locator('#task p').innerText(),/7 \/ 12/);
     await click('[data-cancel]');
     await loaded();

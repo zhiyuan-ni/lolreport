@@ -44,6 +44,7 @@ const paths = {
   update: 'M20 5v6h-6 M4 19v-6h6 M20 11a8 8 0 00-14-4M4 13a8 8 0 0014 4',
   profile: 'M16 8a4 4 0 11-8 0 4 4 0 018 0M4 21a8 7 0 0116 0',
   close: 'M5 5l14 14m0-14L5 19',
+  client: 'M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z M12 17v4 M8 21h8',
   shield: 'M3 5l9-3 9 3v6q0 6-9 11Q3 17 3 11z M12 7l3 5-3 4-3-4z',
   swords: 'M3 3l4 1 13 16m-6-2 4-4M3 3l1 5 6 5 M4 20l5-6 M6 14l4 4 M14 9l3-5 4-1-1 5-4 4',
   book: 'M12 7q-4-4-10-2v14q6-2 10 2 4-4 10-2V5q-6-2-10 2v14',
@@ -81,7 +82,7 @@ function shell() {
 
 function accountList() {
   if (!state.Profiles.length) return welcome();
-  return `<div class="subhead"><h2>${t('本地档案','Local profiles')}</h2><button class="text" data-action="refresh">${icon('update')}${t('重新检测','Check again')}</button></div>
+  return `${lobbyGuide()}<div class="subhead"><h2>${t('本地档案','Local profiles')}</h2><button class="text" data-action="refresh">${icon('update')}${t('重新检测','Check again')}</button></div>
     <div class="accounts">${state.Profiles.map(p => {
       const n = p.Years.reduce((sum,y)=>sum+y.Matches,0);
       const note = p.Unavailable ? t('暂时无法读取','Archive unavailable') : p.Years.length ?
@@ -103,7 +104,7 @@ function updateButton(p) {
 function archive(p) {
   if (!p) return accountList();
   if (!p.Years.length) return welcome();
-  return `<div class="subhead"><h2>${label(p)}</h2>${updateButton(p)}</div><div class="covers">
+  return `${lobbyGuide()}<div class="subhead"><h2>${label(p)}</h2>${updateButton(p)}</div><div class="covers">
     ${p.Years.map(y => `<article class="cover" style="--art:url(/art/${y.Heroes[0].ID})">
       <div class="eyebrow">${nameOf(y.Heroes[0])}</div>
       <h2>${y.Year}</h2><p>${count(y.Matches)}　·　${t('胜率','Win rate')} ${rate(y)}</p>
@@ -144,7 +145,7 @@ function home(p,y) {
   if(!p && state.Profiles.length) return accountList();
   if(!y) return welcome();
   const stats=[[format(y.Matches),t('对局场次','Matches')],[rate(y),t('胜率','Win rate')],[format(y.Champions),t('使用英雄','Champions')],[format(y.Days),t('活跃天数','Active days')]];
-  return `${guidedProfile===p.ID?firstSteps(2):''}<section class="banner">${feature(y)}
+  return `${lobbyGuide()}${guidedProfile===p.ID?firstSteps(2):''}<section class="banner">${feature(y)}
     <div class="copy">
       <div class="eyebrow"><i></i>${p.Region}　/　${t('全部模式','All modes')}</div>
       <h2><strong>${year}</strong> ${t('年度报告','Year in review')}</h2>
@@ -245,7 +246,9 @@ function progress(job) {
     ...dataPhases(),
   };
   if(!box.open){
-    box.innerHTML=`<small>LOLReport</small><h2 id="job-title"></h2><progress max="100"></progress><p></p>
+    box.innerHTML=`<small>LOLReport</small><h2 id="job-title"></h2>
+      ${job.Action==='scan'?`<strong class="lobby-reminder">${lobbyReminder()}</strong>`:''}
+      <progress max="100"></progress><p></p>
       <button data-cancel class="secondary">${t('取消扫描','Cancel scan')}</button>`;
     box.showModal();
     syncStage();
@@ -266,7 +269,7 @@ function result(job) {
     archive:t('本地档案读取失败','Could not read the local archive'),
     empty:t('暂无可用对局，请在完成一场非自定义对局后重试','No matches found. Play a match outside a custom lobby, then try again.'),
     changed:t('登录账号已更换，请重新选择档案','Account changed. Select a profile again.'),
-    connection:t('请登录英雄联盟客户端','Sign in to League to continue'),
+    connection:t('请登录英雄联盟客户端','Sign in to the League of Legends client and return to the lobby.'),
     incomplete:t('扫描中断，请保持大厅登录后重试','Scan interrupted. Stay signed in at the lobby and retry.'),
     partial:t('部分对局需要重新获取','Some matches need another scan'),
     write:t('无法写入，请检查文件夹权限','Check write access to the report folder'),
@@ -278,7 +281,10 @@ function result(job) {
   if(job.Status==='error') message=problems[job.Problem]||t('操作失败','Action failed');
   else if(job.Status==='canceled') message=t('扫描已取消','Scan canceled');
   else if(job.Action==='sample')message=t('已打开示例报告 · 虚构对局','Sample opened · Fictional matches');
-  else if(job.Action==='refresh'&&!state.Offline&&activeYear()&&!connected()&&state.Detection!=='manual')message=detectionInfo()[1];
+  else if(job.Action==='refresh'&&!state.Offline&&activeYear()&&!connected()&&state.Detection!=='manual') {
+    const [status,hint]=detectionInfo();
+    message=state.Detection==='missing'?status:hint;
+  }
   else if(job.Action==='scan') message=mergeResult(job)+t('　·　复用 '+format(job.Cached||0)+' 场',' · '+format(job.Cached||0)+' cached');
   else if(job.Action==='open') message=t(`${job.Year} 年度报告已生成`,`${job.Year} report created`);
   else if(job.Action==='compose')message=t(`${job.Year} 年度报告已生成　·　${count(job.Matches)}`,`${job.Year} report created · ${count(job.Matches)}`);

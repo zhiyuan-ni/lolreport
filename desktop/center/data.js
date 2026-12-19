@@ -105,7 +105,7 @@ function dataPage(p) {
   else primary=`<button class="primary" data-action="refresh">${icon('update')}${state.Offline?t('刷新档案','Refresh library'):t('检测客户端','Check League')}</button>`;
   const recent=inv.Exports||[];
   const legacy=p?.Years.length&&!inv.Database;
-  return `<div class="data-page">
+  return `${lobbyGuide()}<div class="data-page">
     <section class="archive-band" style="--cover:url(${art})">
       <div class="eyebrow"><i></i>${t('本地战绩','Local history')}　/　${t('全部年份','All years')}</div>
       <div class="record-range">${inv.Matches?`<h2><strong>${format(inv.Matches)}</strong> ${t('场对局',inv.Matches===1?'match':'matches')}</h2>

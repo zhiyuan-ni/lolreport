@@ -76,6 +76,8 @@ async function main(){
       await page.locator('.wordmark img').evaluate(image=>image.decode());
       if(shots)await page.screenshot({path:resolve(shots,label+'.png'),fullPage:true});
     };
+    const guide=page.locator('.welcome .lobby-guide');
+    assert.equal(await guide.count(),0,'Offline samples should not require a League login');
     assert.equal(await page.locator('.welcome [data-action=scan]').count(),0);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('[data-welcome-lang=zh]').count(),1);
@@ -100,30 +102,40 @@ async function main(){
       });
     }
     await click('.connection [data-action=refresh]');
+    assert.match(await guide.innerText(),/Open the League of Legends client\s+Sign in on EUW or EUNE and stay in the lobby until the scan finishes/);
     await shot('welcome-en');
     for (const width of [320,390,740,870,1024,1280]){
       await page.setViewportSize({width,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow at '+width);
+      const tip=await guide.boundingBox();
+      const check=await page.locator('.welcome [data-action=refresh]').boundingBox();
+      assert.ok(tip.y>=0 && tip.y+tip.height<=check.y && check.y<800,'Lobby instructions must appear above Check League at '+width);
       if(width===390)await shot('welcome-small');
     }
     const notices=new Set();
-    for(const code of ['missing','lobby','region','timeout','permission','unavailable']){
+    for(const code of ['manual','lobby','region','timeout','permission','unavailable','missing']){
       state.Detection=code;
       await click('.welcome [data-action=refresh]');
       notices.add(await page.locator('.welcome-status strong').innerText());
+      assert.ok(await guide.isVisible(),code);
       assert.equal(await page.locator('[data-action=scan]').count(),0);
     }
-    assert.equal(notices.size,6);
+    assert.equal(notices.size,7);
     await click('[data-welcome-lang=zh]');
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+    assert.match(await guide.innerText(),/\p{Script=Han}.*\s+.*EUW.*EUNE/u);
+    await shot('welcome-zh');
     state.Profiles=[p]; state.Detection='ready';
     await click('.welcome [data-action=refresh]');
+    assert.match(await guide.innerText(),/\p{Script=Han}/u);
+    assert.doesNotMatch(await guide.innerText(),/EUW|EUNE/);
     await shot('welcome-ready');
     const step=()=>page.locator('.first-steps [aria-current] span').innerText();
     assert.equal(await step(),'02');
     await click('.welcome [data-action=scan]');
     await wait();
     assert.equal(await step(),'03');
+    assert.equal(await page.locator('.lobby-guide').count(),0);
     await click('.banner [data-action=open]');
     assert.equal(await page.locator('.first-steps').count(),0);
   }));
