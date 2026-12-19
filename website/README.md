@@ -1,6 +1,6 @@
 # LOLReport landing page
 
-The static site for lolreport.pro lives in `dist/`. From the `website` directory, generate the English demo with Go 1.24 or later. Open `dist/index.html` directly or start [the local preview](http://127.0.0.1:4178/).
+The static site for lolreport.pro lives in `dist/`. From the `website` directory, generate the bilingual demo with Go 1.24 or later. Open `dist/index.html` directly or start [the local preview](http://127.0.0.1:4178/).
 
 ```powershell
 go run -mod=readonly sample.go dist
@@ -9,9 +9,15 @@ python -m http.server 4178 --bind 127.0.0.1 --directory dist
 
 The Star buttons open [zhiyuan-ni/lolreport](https://github.com/zhiyuan-ni/lolreport). Visitors choose whether to star the repository on GitHub. Downloads come from the Windows release on GitHub. The page has no analytics or third-party scripts.
 
+## Languages
+
+The site starts in English. The language controls in the header remember the visitor's choice in local storage. For a campaign link, use [Simplified Chinese](https://lolreport.pro/?lang=zh) or [English](https://lolreport.pro/?lang=en). An explicit language takes priority over the stored preference. Section links also work, for example [the Chinese preview](https://lolreport.pro/?lang=zh#preview).
+
+Keep English text in `index.html` and add its translation with `data-zh` on text-only elements. Use `data-zh-label` for accessible names and `data-zh-alt` for screenshots. Each English JPEG has a matching `-zh.jpg` file. Both languages link to the same fictional report with a language parameter in its fragment.
+
 ## Verification
 
-With Chrome and Node.js 24 installed, run `npm ci --ignore-scripts` in this directory. Run `npm test` to test local files or `node check.cjs http://127.0.0.1:4178/` to test the preview server. The checks cover responsive layout, keyboard controls, all eight feature screenshots, zoom, navigation, release links and the five entry points into the sample. They leave the GitHub links unopened.
+With Chrome and Node.js 24 installed, run `npm ci --ignore-scripts` in this directory. Run `npm test` to test local files or `node check.cjs http://127.0.0.1:4178/` to test the preview server. The checks cover responsive layout, keyboard controls, language switching, all twelve screenshots in each language, zoom, navigation, release links and the five entry points into the sample. They leave the GitHub links unopened.
 
 ## GitHub Pages
 
@@ -23,15 +29,23 @@ For the first public release, use **Settings → Pages → GitHub Actions** as t
 
 ## Feature screenshots
 
-Run `node capture.cjs` from this directory on Windows with Node.js 24, Playwright, Chrome and the local v0.58.0 release available. It starts LOLReport in offline mode with a disposable archive under `../output/playwright/promo/windows/`. The current season follows the simulated sample. Five extra fictional seasons illustrate the year archive and backup controls. No signed-in League client is needed.
+Run the following commands from this directory on Windows with Node.js 24, Playwright, Chrome and the local v0.58.0 release available. The shared desktop test helper uses the website's Playwright installation.
 
-Review the screenshots before copying the eight JPEGs into `dist/assets/`. The Windows executable supplies `center`, `archive`, `manage`, `modes` and `share`. The interactive sample supplies `pentas`, `friends` and `awards`. Keep the fixture databases, settings and backup files out of the web folder.
+```powershell
+$env:NODE_PATH = (Resolve-Path -LiteralPath 'node_modules').Path
+node capture.cjs en
+node capture.cjs zh
+```
+
+The script starts LOLReport in offline mode with a disposable archive under `../output/playwright/promo/windows/<language>/`. The current season follows the simulated sample. Five extra fictional seasons illustrate the year archive and backup controls. No signed-in League client is needed.
+
+Review the twelve JPEGs in each language before copying them into `dist/assets/`. Add the `-zh` suffix to the Chinese files. The Windows executable supplies `center`, `archive`, `manage`, `modes` and `share`. The interactive sample supplies the remaining views. Keep fixture databases, settings and backups out of the web folder.
 
 ## Preparing an update
 
 - Update both Windows ZIP links, the visible version and the release notes links in `dist/index.html` together. Verify the download from a signed-out browser.
 - Run `npm run sample` to refresh `dist/sample.html` after a viewer change. The current sample contains 96 fictional games in four modes. The home page loads it on demand. Keep private reports, backups and local profile data outside this folder.
-- Capture the four English sample views at 1360 × 840 using the chapter links in `index.html`. Replace the matching JPEGs under `dist/assets/` if the report changes.
+- Recapture both sets of screenshots if the report changes.
 - For a manual archive, generate the demo first and package only the contents of `dist/` with `index.html` at the root. The deployed files need no server-side code.
 
 The page uses artwork from the project's League of Legends assets. It also includes Outfit, Lucide icons and the GitHub mark from Octicons. Their font and icon license files are in `dist/assets/`.

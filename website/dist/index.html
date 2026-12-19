@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LOLReport — Your League of Legends year in review</title>
-  <meta name="description" content="Turn your League of Legends matches into a personal year in review. Explore an interactive demo or download LOLReport for Windows.">
+  <title data-zh="LOLReport — 你的英雄联盟年度报告">LOLReport — Your League of Legends year in review</title>
+  <meta name="description" data-zh-content="用 LOLReport 生成你的英雄联盟年度报告。回顾五杀、常用英雄和好友战绩，在线体验交互式示例，或下载 Windows 版。" content="Turn your League of Legends matches into a personal year in review. Explore an interactive demo or download LOLReport for Windows.">
   <meta name="theme-color" content="#070e19">
   <link rel="canonical" href="https://lolreport.pro/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LOLReport — Your year in League">
-  <meta property="og:description" content="A season of favorite champions, big plays and games with friends. Try the interactive sample report.">
+  <meta property="og:title" data-zh-content="LOLReport — 你的英雄联盟年度报告" content="LOLReport — Your year in League">
+  <meta property="og:description" data-zh-content="翻开年度报告，重温你的高光时刻，看看哪位英雄和哪位好友陪你打了最多场。" content="A season of favorite champions, big plays and games with friends. Try the interactive sample report.">
   <meta property="og:url" content="https://lolreport.pro/">
-  <meta property="og:image" content="https://lolreport.pro/assets/story.jpg">
-  <meta property="og:image:alt" content="The opening chapter of a sample LOLReport year in review">
+  <meta property="og:image" data-zh-content="https://lolreport.pro/assets/story-zh.jpg" content="https://lolreport.pro/assets/story.jpg">
+  <meta property="og:image:alt" data-zh-content="LOLReport 年度故事示例的开篇" content="The opening chapter of a sample LOLReport year in review">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/poro.webp">
   <link rel="preload" href="assets/Ahri.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
-  <a class="skip" href="#overview">Skip to content</a>
+  <a class="skip" href="#overview" data-zh="跳到正文">Skip to content</a>
   <svg class="symbols" aria-hidden="true" width="0" height="0"><defs>
     <symbol viewBox="0 0 24 24" id="Star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
     <symbol viewBox="0 0 24 24" id="Menu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
@@ -38,15 +38,21 @@
   </defs></svg>
   <header id="header">
     <div class="wrap bar">
-      <a class="brand" href="#overview" aria-label="LOLReport home"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
-      <nav id="navigation" aria-label="Main">
-        <a href="#overview" aria-current="location">Overview</a>
-        <a href="#features">Features</a>
-        <a href="#preview">Report preview</a>
-        <a href="#start">How it works</a>
-        <a href="#faq">FAQ</a>
+      <a class="brand" href="#overview" aria-label="LOLReport home" data-zh-label="LOLReport 首页"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
+      <nav id="navigation" aria-label="Main" data-zh-label="主导航">
+        <a href="#overview" aria-current="location" data-zh="首页">Overview</a>
+        <a href="#features" data-zh="主要功能">Features</a>
+        <a href="#preview" data-zh="报告预览">Report preview</a>
+        <a href="#start" data-zh="使用指南">How it works</a>
+        <a href="#faq" data-zh="常见问题">FAQ</a>
       </nav>
-      <a class="button nav-star" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub"><svg class="icon github" aria-hidden="true"><use href="#GitHub"/></svg><span>Star<span class="on-github"> on GitHub</span></span><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg></a>
+      <div class="header-tools">
+        <a class="button nav-star" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub" data-zh-label="在 GitHub 上为项目加星"><svg class="icon github" aria-hidden="true"><use href="#GitHub"/></svg><span class="star-title" data-zh="GitHub 加星">Star on GitHub</span><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg></a>
+        <div class="languages" role="group" aria-label="Language" data-zh-label="页面语言">
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-language="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+        </div>
+      </div>
       <button class="toggle" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true"><use href="#Menu"/></svg><svg class="icon x" aria-hidden="true"><use href="#X"/></svg></button>
     </div>
   </header>
@@ -62,88 +68,88 @@
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="flourish"></span>League of Legends <i></i> Year in review</div>
-          <h1 id="headline">Your year in <em>League.</em></h1>
-          <p>Relive your biggest plays, favorite champions, and late-night games with friends in a personal, interactive report.</p>
+          <div class="eyebrow"><span class="flourish"></span><span data-zh="英雄联盟">League of Legends</span><i></i><span data-zh="年度回顾">Year in review</span></div>
+          <h1 id="headline"><span data-zh="重温你的">Your year in</span> <em data-zh="联盟时刻">League.</em></h1>
+          <p data-zh="今年第一次五杀用的是哪位英雄？谁陪你开黑到深夜？翻开你的年度报告，在一场场对局里找答案。">Relive your biggest plays, favorite champions, and late-night games with friends in a personal, interactive report.</p>
           <div class="actions">
-            <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
-            <a class="button glass" href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg>View sample report</a>
+            <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span><span data-zh="下载 Windows 版">Download for Windows</span></a>
+            <a class="button glass" href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg><span data-zh="查看示例报告">View sample report</span></a>
           </div>
           <div class="requirements">
             <a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">v0.58.0</a><i></i>
             <span>Windows 10 &amp; 11 · x64</span><i></i><span>EUW &amp; EUNE</span>
           </div>
         </div>
-        <div class="champions" role="group" aria-label="Choose a cover champion">
+        <div class="champions" role="group" aria-label="Choose a cover champion" data-zh-label="选择封面英雄">
           <div class="caption" aria-live="polite" aria-atomic="true"><strong>Ahri</strong><span>The Nine-Tailed Fox</span></div>
           <div class="picks">
-            <button type="button" aria-label="Ahri" data-champion="Ahri" data-title="The Nine-Tailed Fox" aria-pressed="true"><img width="52" height="52" src="assets/Ahri-portrait.webp" alt=""></button>
-            <button type="button" aria-label="Jinx" data-champion="Jinx" data-title="The Loose Cannon" aria-pressed="false"><img width="52" height="52" src="assets/Jinx-portrait.webp" alt=""></button>
-            <button type="button" aria-label="Braum" data-champion="Braum" data-title="The Heart of the Freljord" aria-pressed="false"><img width="52" height="52" src="assets/Braum-portrait.webp" alt=""></button>
-            <button type="button" aria-label="Lux" data-champion="Lux" data-title="The Lady of Luminosity" aria-pressed="false"><img width="52" height="52" src="assets/Lux-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Ahri" data-zh-label="阿狸" data-champion="Ahri" data-title="The Nine-Tailed Fox" data-zh-title="九尾妖狐" aria-pressed="true"><img width="52" height="52" src="assets/Ahri-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Jinx" data-zh-label="金克丝" data-champion="Jinx" data-title="The Loose Cannon" data-zh-title="暴走萝莉" aria-pressed="false"><img width="52" height="52" src="assets/Jinx-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Braum" data-zh-label="布隆" data-champion="Braum" data-title="The Heart of the Freljord" data-zh-title="弗雷尔卓德之心" aria-pressed="false"><img width="52" height="52" src="assets/Braum-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Lux" data-zh-label="拉克丝" data-champion="Lux" data-title="The Lady of Luminosity" data-zh-title="光辉女郎" aria-pressed="false"><img width="52" height="52" src="assets/Lux-portrait.webp" alt=""></button>
           </div>
         </div>
       </div>
       <div class="ornament" aria-hidden="true"><span></span></div>
     </section>
 
-    <section class="wrap features" id="features" aria-label="LOLReport features">
+    <section class="wrap features" id="features" aria-label="LOLReport features" data-zh-label="LOLReport 主要功能">
       <article class="feature">
         <div class="feature-copy">
-          <div class="eyebrow"><span class="flourish"></span>Report center</div>
-          <h2>Every season in one place</h2>
-          <p>Scan your match history to see which modes you played and who you picked most. Reopen saved seasons offline, compare two years or back up your entire archive.</p>
+          <div class="eyebrow"><span class="flourish"></span><span data-zh="报告中心">Report center</span></div>
+          <h2 data-zh="历年战绩，随时回看">Every season in one place</h2>
+          <p data-zh="扫描战绩，看看自己最爱玩什么模式、最常选哪位英雄。保存的报告可以离线查看，还能跨年对比，或一键备份全部档案。">Scan your match history to see which modes you played and who you picked most. Reopen saved seasons offline, compare two years or back up your entire archive.</p>
         </div>
         <figure>
           <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge report center screenshot">
             <img src="assets/center.jpg" width="1360" height="840" loading="lazy" alt="Report center showing 96 matches across four modes and Ahri as the most played champion">
           </button>
           <figcaption>
-            <div class="views" role="group" aria-label="Report center screenshots">
-              <button type="button" data-view="center" aria-pressed="true" data-alt="Report center showing 96 matches across four modes and Ahri as the most played champion">Overview</button>
-              <button type="button" data-view="archive" aria-pressed="false" data-alt="Year archive with six example seasons from 2021 to 2026, each featuring a different champion">Year archive</button>
-              <button type="button" data-view="manage" aria-pressed="false" data-alt="Manage data showing local storage use, 350 games and a backup ready to restore">Backups</button>
+            <div class="views" role="group" aria-label="Report center screenshots" data-zh-label="报告中心截图">
+              <button type="button" data-view="center" data-zh="年度概览" data-zh-alt="报告中心显示 4 种模式的 96 场对局，阿狸是出场最多的英雄" aria-pressed="true" data-alt="Report center showing 96 matches across four modes and Ahri as the most played champion">Overview</button>
+              <button type="button" data-view="archive" data-zh="历年报告" data-zh-alt="2021 至 2026 年的六份年度报告，每年都有不同的封面英雄" aria-pressed="false" data-alt="Year archive with six example seasons from 2021 to 2026, each featuring a different champion">Year archive</button>
+              <button type="button" data-view="manage" data-zh="数据备份" data-zh-alt="数据管理页面展示 350 场对局的本地占用空间和可恢复的备份" aria-pressed="false" data-alt="Manage data showing local storage use, 350 games and a backup ready to restore">Backups</button>
             </div>
-            <button type="button" class="enlarge" aria-label="Enlarge selected report center screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+            <button type="button" class="enlarge" aria-label="Enlarge selected report center screenshot" data-zh-label="放大当前报告中心截图" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
           </figcaption>
         </figure>
       </article>
       <article class="feature">
         <div class="feature-copy">
-          <div class="eyebrow"><span class="flourish"></span>Year story</div>
-          <h2>The games you still talk about</h2>
-          <p>Revisit the game that earned you a pentakill, see who joined you most and celebrate your annual awards. The chapters and soundtrack follow your season.</p>
+          <div class="eyebrow"><span class="flourish"></span><span data-zh="年度故事">Year story</span></div>
+          <h2 data-zh="还记得那场五杀吗？">The games you still talk about</h2>
+          <p data-zh="回看拿下五杀时的出装，找出陪你开黑最多的好友，再听着配乐走进年度颁奖典礼。每一章都取材于你的对局。">Revisit the game that earned you a pentakill, see who joined you most and celebrate your annual awards. The chapters and soundtrack follow your season.</p>
         </div>
         <figure>
           <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge pentakill screenshot">
             <img src="assets/pentas.jpg" width="1360" height="840" loading="lazy" alt="Jinx pentakill on October 5 with the match score and item build">
           </button>
           <figcaption>
-            <div class="views" role="group" aria-label="Year story screenshots">
-              <button type="button" data-view="pentas" aria-pressed="true" data-alt="Jinx pentakill on October 5 with the match score and item build">Pentakill</button>
-              <button type="button" data-view="friends" aria-pressed="false" data-alt="Shared memories with two friends and a chart of the months they played together">Friends</button>
-              <button type="button" data-view="awards" aria-pressed="false" data-alt="Annual awards showing the trophy room, earned medals and the Hall of Honors shortcut">Awards</button>
+            <div class="views" role="group" aria-label="Year story screenshots" data-zh-label="年度故事截图">
+              <button type="button" data-view="pentas" data-zh="五杀时刻" data-zh-alt="10 月 5 日金克丝拿下五杀时的战绩和出装" aria-pressed="true" data-alt="Jinx pentakill on October 5 with the match score and item build">Pentakill</button>
+              <button type="button" data-view="friends" data-zh="好友回忆" data-zh-alt="与两位好友一起开黑的回忆和每月组队场次" aria-pressed="false" data-alt="Shared memories with two friends and a chart of the months they played together">Friends</button>
+              <button type="button" data-view="awards" data-zh="年度颁奖" data-zh-alt="年度荣誉殿堂展示已解锁的勋章和荣誉收藏馆入口" aria-pressed="false" data-alt="Annual awards showing the trophy room, earned medals and the Hall of Honors shortcut">Awards</button>
             </div>
-            <button type="button" class="enlarge" aria-label="Enlarge selected year story screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+            <button type="button" class="enlarge" aria-label="Enlarge selected year story screenshot" data-zh-label="放大当前年度故事截图" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
           </figcaption>
         </figure>
       </article>
       <article class="feature">
         <div class="feature-copy">
-          <div class="eyebrow"><span class="flourish"></span>Report builder</div>
-          <h2>Share a season without the names</h2>
-          <p>Pick a year and the modes you want to include. Export highlights or the full story as one interactive HTML file. The anonymous edition removes player names, region and exact minutes.</p>
+          <div class="eyebrow"><span class="flourish"></span><span data-zh="定制报告">Report builder</span></div>
+          <h2 data-zh="分享战绩，隐藏昵称">Share a season without the names</h2>
+          <p data-zh="选好年份和模式，就能把精选回顾或完整报告导出为一个交互式 HTML 文件。匿名版会隐藏玩家昵称和服务器，开局时间只保留到小时。">Pick a year and the modes you want to include. Export highlights or the full story as one interactive HTML file. The anonymous edition removes player names, region and exact minutes.</p>
         </div>
         <figure>
           <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge story and privacy screenshot">
             <img src="assets/share.jpg" width="1360" height="840" loading="lazy" alt="Story and privacy settings with Full report, Anonymous and English selected">
           </button>
           <figcaption>
-            <div class="views" role="group" aria-label="Report builder screenshots">
-              <button type="button" data-view="modes" aria-pressed="false" data-alt="Report builder with ARAM, ARAM Mayhem, Ranked and Normal selected beside the cover preview">Game modes</button>
-              <button type="button" data-view="share" aria-pressed="true" data-alt="Story and privacy settings with Full report, Anonymous and English selected">Story &amp; privacy</button>
+            <div class="views" role="group" aria-label="Report builder screenshots" data-zh-label="定制报告截图">
+              <button type="button" data-view="modes" data-zh="游戏模式" data-zh-alt="定制报告已选中极地大乱斗、海克斯大乱斗、排位赛和匹配模式，右侧为封面预览" aria-pressed="false" data-alt="Report builder with ARAM, ARAM Mayhem, Ranked and Normal selected beside the cover preview">Game modes</button>
+              <button type="button" data-view="share" data-zh="阅读与隐私" data-zh-alt="选择完整报告、匿名版和中文后的预览" aria-pressed="true" data-alt="Story and privacy settings with Full report, Anonymous and English selected">Story &amp; privacy</button>
             </div>
-            <button type="button" class="enlarge" aria-label="Enlarge selected report builder screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+            <button type="button" class="enlarge" aria-label="Enlarge selected report builder screenshot" data-zh-label="放大当前定制报告截图" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
           </figcaption>
         </figure>
       </article>
@@ -152,40 +158,40 @@
     <dialog id="gallery" aria-labelledby="gallery-title" aria-describedby="gallery-note">
       <div class="gallery-head">
         <h2 id="gallery-title" aria-live="polite"></h2>
-        <button type="button" class="close-gallery" aria-label="Close screenshots" autofocus><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+        <button type="button" class="close-gallery" aria-label="Close screenshots" data-zh-label="关闭截图" autofocus><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
       </div>
       <div class="gallery-viewport">
         <button type="button" class="gallery-zoom" aria-label="Zoom in"><img alt=""></button>
       </div>
       <div class="gallery-footer">
-        <p id="gallery-note"><span>LOLReport for Windows · </span>Sample data</p>
+        <p id="gallery-note"><span data-zh="LOLReport Windows 版 · ">LOLReport for Windows · </span><span data-zh="示例数据">Sample data</span></p>
         <div class="gallery-arrows">
           <button type="button" class="zoom-toggle">Zoom in</button>
-          <button type="button" class="previous" aria-label="Previous screenshot"></button>
+          <button type="button" class="previous" aria-label="Previous screenshot" data-zh-label="上一张截图"></button>
           <span class="gallery-count"></span>
-          <button type="button" class="next" aria-label="Next screenshot"></button>
+          <button type="button" class="next" aria-label="Next screenshot" data-zh-label="下一张截图"></button>
         </div>
       </div>
     </dialog>
 
     <section class="wrap preview" id="preview" aria-labelledby="inside">
       <div class="section-head">
-        <h2 id="inside">Try the interactive report</h2>
-        <p>Explore 96 fictional matches across four modes. Open any chapter in your browser.</p>
+        <h2 id="inside" data-zh="先翻翻示例报告">Try the interactive report</h2>
+        <p data-zh="示例包含 4 种模式、96 场虚构对局。选一个章节，直接在浏览器中体验。">Explore 96 fictional matches across four modes. Open any chapter in your browser.</p>
       </div>
       <div class="showcase">
-        <div class="chapters" role="group" aria-label="Preview a report chapter">
-          <button type="button" data-tab="data" aria-controls="screen" aria-pressed="true" data-link="sample.html#lang=en&amp;page=home" data-alt="Sample dashboard showing the win rate, monthly trend and most played champions">
-            <svg class="icon chartnoaxescombined" aria-hidden="true"><use href="#ChartNoAxesCombined"/></svg><span><b>Match analysis</b><span class="summary">Filter by month, queue or champion. Follow a change in win rate back to individual games.</span></span>
+        <div class="chapters" role="group" aria-label="Preview a report chapter" data-zh-label="选择要预览的报告章节">
+          <button type="button" data-tab="data" data-zh-alt="示例报告展示胜率、月度走势和最常用的英雄" aria-controls="screen" aria-pressed="true" data-link="sample.html#lang=en&amp;page=home" data-alt="Sample dashboard showing the win rate, monthly trend and most played champions">
+            <svg class="icon chartnoaxescombined" aria-hidden="true"><use href="#ChartNoAxesCombined"/></svg><span><b data-zh="战绩分析">Match analysis</b><span class="summary" data-zh="按月份、模式或英雄筛选，看看哪些对局让胜率有了变化。">Filter by month, queue or champion. Follow a change in win rate back to individual games.</span></span>
           </button>
-          <button type="button" data-tab="champions" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=c" data-alt="Champion statistics with Ahri, Braum and Lux leading the sample">
-            <svg class="icon swords" aria-hidden="true"><use href="#Swords"/></svg><span><b>Your champions</b><span class="summary">See who you picked most, compare builds, and revisit your best game on each champion.</span></span>
+          <button type="button" data-tab="champions" data-zh-alt="示例英雄图鉴中，阿狸、布隆和拉克丝出场最多" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=c" data-alt="Champion statistics with Ahri, Braum and Lux leading the sample">
+            <svg class="icon swords" aria-hidden="true"><use href="#Swords"/></svg><span><b data-zh="我的英雄">Your champions</b><span class="summary" data-zh="查看常用英雄，对比不同出装，回顾每位英雄表现最好的那一局。">See who you picked most, compare builds, and revisit your best game on each champion.</span></span>
           </button>
-          <button type="button" data-tab="story" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=story" data-alt="Opening chapter of the sample year story, with 96 games across four modes">
-            <svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><span><b>Year story</b><span class="summary">From the opening game to the last win, replay the moments that shaped your season.</span></span>
+          <button type="button" data-tab="story" data-zh-alt="年度故事开篇，回顾 4 种模式下的 96 场对局" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=story" data-alt="Opening chapter of the sample year story, with 96 games across four modes">
+            <svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><span><b data-zh="年度故事">Year story</b><span class="summary" data-zh="从年初的第一场对局到年末的最后一场胜利，重温那些难忘的瞬间。">From the opening game to the last win, replay the moments that shaped your season.</span></span>
           </button>
-          <button type="button" data-tab="honors" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=overview&amp;vault=case" data-alt="Sample Hall of Honors with a medal, a trophy and a champion card">
-            <svg class="icon trophy" aria-hidden="true"><use href="#Trophy"/></svg><span><b>Hall of Honors</b><span class="summary">Collect medals and personal records. Open a trophy to find the match that earned it.</span></span>
+          <button type="button" data-tab="honors" data-zh-alt="荣誉收藏馆中的勋章、奖杯和英雄卡片" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=overview&amp;vault=case" data-alt="Sample Hall of Honors with a medal, a trophy and a champion card">
+            <svg class="icon trophy" aria-hidden="true"><use href="#Trophy"/></svg><span><b data-zh="荣誉收藏馆">Hall of Honors</b><span class="summary" data-zh="收藏勋章和个人纪录，点开奖杯，回到赢得这份荣誉的那一局。">Collect medals and personal records. Open a trophy to find the match that earned it.</span></span>
           </button>
         </div>
         <figure id="screen">
@@ -195,7 +201,7 @@
           </a>
           <figcaption>
             <span aria-live="polite" class="selected-title">Match analysis</span>
-            <a href="sample.html#lang=en&amp;page=home" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg>Open interactive sample</a>
+            <a href="sample.html#lang=en&amp;page=home" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg><span data-zh="打开交互式示例">Open interactive sample</span></a>
           </figcaption>
         </figure>
       </div>
@@ -203,46 +209,46 @@
 
     <section class="setup" id="start" aria-labelledby="setup-title">
       <div class="wrap">
-        <div class="eyebrow"><span class="flourish"></span>How it works</div>
-        <h2 id="setup-title">Build your own recap</h2>
+        <div class="eyebrow"><span class="flourish"></span><span data-zh="使用指南">How it works</span></div>
+        <h2 id="setup-title" data-zh="生成你的年度报告">Build your own recap</h2>
         <ol>
-          <li><svg class="icon download" aria-hidden="true"><use href="#Download"/></svg><div><h3>Download and extract</h3><p>Unzip the Windows package into a writable folder and open <strong>LOLReport.exe</strong>.</p></div></li>
-          <li><svg class="icon scanline" aria-hidden="true"><use href="#ScanLine"/></svg><div><h3>Scan your matches</h3><p>Sign in to League on EUW or EUNE. From the lobby, select <strong>Check League</strong> in LOLReport, then <strong>Start scan</strong>.</p></div></li>
-          <li><svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><div><h3>Choose your year</h3><p>Open your private report or build an anonymous copy with the modes you want to share.</p></div></li>
+          <li><svg class="icon download" aria-hidden="true"><use href="#Download"/></svg><div><h3 data-zh="下载并解压">Download and extract</h3><p><span data-zh="把安装包解压到有写入权限的文件夹，打开 ">Unzip the Windows package into a writable folder and open </span><strong>LOLReport.exe</strong><span data-zh="。按 Ctrl + , 打开设置，在 Language 中选择中文。">.</span></p></div></li>
+          <li><svg class="icon scanline" aria-hidden="true"><use href="#ScanLine"/></svg><div><h3 data-zh="扫描战绩">Scan your matches</h3><p><span data-zh="登录 EUW 或 EUNE 并进入游戏大厅。在 LOLReport 中点击「">Sign in to League on EUW or EUNE. From the lobby, select </span><strong data-zh="检测客户端">Check League</strong><span data-zh="」，再点击「"> in LOLReport, then </span><strong data-zh="开始扫描">Start scan</strong><span data-zh="」。">.</span></p></div></li>
+          <li><svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><div><h3 data-zh="选择报告年份">Choose your year</h3><p data-zh="打开私人报告，或选出想分享的模式，生成一份匿名报告。">Open your private report or build an anonymous copy with the modes you want to share.</p></div></li>
         </ol>
         <div class="actions">
-          <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
-          <a class="inline" href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+          <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span><span data-zh="下载 Windows 版">Download for Windows</span></a>
+          <a class="inline" href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer" data-zh="更新说明">Release notes</a>
         </div>
       </div>
     </section>
 
     <section class="wrap questions" id="faq" aria-labelledby="faq-title">
       <div>
-        <div class="eyebrow"><span class="flourish"></span>FAQ</div>
-        <h2 id="faq-title">Before you play it back</h2>
+        <div class="eyebrow"><span class="flourish"></span><span data-zh="常见问题">FAQ</span></div>
+        <h2 id="faq-title" data-zh="开始之前">Before you play it back</h2>
       </div>
       <div class="answers">
         <details>
-          <summary>Can I try it without installing anything?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
-          <p>Yes. <a href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener">Open the sample report</a> in your browser. It uses fictional data and never connects to your League account.</p>
+          <summary><span data-zh="不安装软件也能体验吗？">Can I try it without installing anything?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p><span data-zh="可以。在浏览器里">Yes. </span><a href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener" data-zh="打开示例报告">Open the sample report</a><span data-zh="即可体验。示例使用虚构战绩，不会连接你的游戏账号。"> in your browser. It uses fictional data and never connects to your League account.</span></p>
         </details>
         <details>
-          <summary>Which systems and regions are supported?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
-          <p>The desktop app runs on 64-bit Windows 10 and 11. It detects EUW and EUNE accounts. Live scans have been verified on EUW. EUNE testing is still in progress.</p>
-          <p>The current build is unsigned. The <a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">GitHub release</a> includes the ZIP and its SHA-256 checksum.</p>
+          <summary><span data-zh="支持哪些系统和服务器？">Which systems and regions are supported?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p data-zh="桌面应用支持 64 位 Windows 10 和 11，可识别 EUW（西欧）和 EUNE（北欧与东欧）账号。EUW 已通过实测，EUNE 仍在测试中。">The desktop app runs on 64-bit Windows 10 and 11. It detects EUW and EUNE accounts. Live scans have been verified on EUW. EUNE testing is still in progress.</p>
+          <p><span data-zh="当前版本尚未签名。你可以从 ">The current build is unsigned. The </span><a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer" data-zh="GitHub 发布页">GitHub release</a><span data-zh=" 下载 ZIP 压缩包和对应的 SHA-256 校验文件。"> includes the ZIP and its SHA-256 checksum.</span></p>
         </details>
         <details>
-          <summary>Will every match appear in my report?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
-          <p>LOLReport combines the matches available through League with your local history. Older games may be unavailable. Scan again as you play to build your archive. Custom games are excluded.</p>
+          <summary><span data-zh="报告会包含每一场对局吗？">Will every match appear in my report?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p data-zh="LOLReport 会合并游戏客户端能查到的战绩和本地历史记录。部分较早的对局可能已无法获取，建议定期扫描，逐步补充本地档案。自定义对局不计入报告。">LOLReport combines the matches available through League with your local history. Older games may be unavailable. Scan again as you play to build your archive. Custom games are excluded.</p>
         </details>
         <details>
-          <summary>What stays on my computer?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
-          <p>The app requests match history from Riot and reads the client’s friends list. Your archive and reports stay on your computer. Private reports and backups can contain player names.</p>
+          <summary><span data-zh="哪些数据会保存在本地？">What stays on my computer?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p data-zh="应用会向 Riot 请求战绩，并读取客户端好友列表。档案和报告都保存在你的电脑上，私人报告与备份中可能包含玩家昵称。">The app requests match history from Riot and reads the client’s friends list. Your archive and reports stay on your computer. Private reports and backups can contain player names.</p>
         </details>
         <details>
-          <summary>How do I share a recap without player names?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
-          <p>In <strong>Build report</strong>, select <strong>Anonymous</strong>. The resulting HTML removes names, region and exact minutes. It keeps dates, hours and match details, so review it before sharing.</p>
+          <summary><span data-zh="分享时怎样隐藏玩家昵称？">How do I share a recap without player names?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p><span data-zh="在「">In </span><strong data-zh="定制报告">Build report</strong><span data-zh="」中选择「">, select </span><strong data-zh="匿名版">Anonymous</strong><span data-zh="」。导出的 HTML 会隐藏昵称和服务器，开局时间只保留到小时。文件仍包含日期和逐场战绩，分享前请先检查。">. The resulting HTML removes names, region and exact minutes. It keeps dates, hours and match details, so review it before sharing.</span></p>
         </details>
       </div>
     </section>
@@ -250,16 +256,16 @@
     <section class="support" aria-labelledby="star-title">
       <div class="wrap">
         <div class="ornament" aria-hidden="true"><span></span></div>
-        <h2 id="star-title">Enjoyed the recap?</h2>
-        <p>Help more players find LOLReport. Open the repository and select <strong>Star</strong> on GitHub.</p>
-        <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer"><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg>Star on GitHub</a>
+        <h2 id="star-title" data-zh="喜欢这份年度回顾吗？">Enjoyed the recap?</h2>
+        <p><span data-zh="在 GitHub 上为 LOLReport 点一颗 ">Help more players find LOLReport. Open the repository and select </span><strong>Star</strong><span data-zh="，让更多玩家发现它。"> on GitHub.</span></p>
+        <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer"><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg><span data-zh="去 GitHub 加星">Star on GitHub</span></a>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a class="brand" href="#overview" aria-label="LOLReport home"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
-      <p>LOLReport is an independent fan project. Riot Games does not endorse it. League of Legends and Riot Games are trademarks of Riot Games, Inc.</p>
+      <a class="brand" href="#overview" aria-label="LOLReport home" data-zh-label="LOLReport 首页"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
+      <p data-zh="LOLReport 是玩家独立开发的项目，未获 Riot Games 背书。英雄联盟和 Riot Games 均为 Riot Games, Inc. 的商标。">LOLReport is an independent fan project. Riot Games does not endorse it. League of Legends and Riot Games are trademarks of Riot Games, Inc.</p>
       <a class="repo" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#GitHub"/></svg>zhiyuan-ni/lolreport</a>
     </div>
   </footer>

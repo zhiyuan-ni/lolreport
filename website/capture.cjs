@@ -9,7 +9,9 @@ const { DatabaseSync } = require('node:sqlite');
 const { chromium } = require('playwright');
 const { fixture, offline } = require('../tests/desktop/check_data.cjs');
 
-const shots = resolve(__dirname, '../output/playwright/promo/windows');
+const language = process.argv[2] || 'en';
+assert(['en', 'zh'].includes(language), 'Usage: node capture.cjs [en|zh]');
+const shots = resolve(__dirname, '../output/playwright/promo/windows', language);
 const executable = resolve(__dirname, '../dist/LOLReport-0.58.0/LOLReport.exe');
 
 function createArchive(root, matches) {
@@ -63,8 +65,11 @@ async function main() {
   const root = fs.mkdtempSync(resolve(shots, 'offline-'));
   const browser = await chromium.launch({channel: 'chrome', headless: true});
   try {
-    const sample = await browser.newPage({offline: true, viewport: {width: 1360, height: 840}, reducedMotion: 'reduce'});
-    await sample.goto(pathToFileURL(resolve(__dirname, 'dist/sample.html')).href + '#lang=en&page=story');
+    const viewer = await browser.newContext({offline: true, viewport: {width: 1360, height: 840}, reducedMotion: 'reduce'});
+    const sample = await viewer.newPage();
+    const report = pathToFileURL(resolve(__dirname, 'dist/sample.html')).href + '#lang=' + language + '&page=';
+    await sample.goto(report + 'story');
+    assert.equal(await sample.evaluate(() => lang), language);
     const matches = await sample.evaluate(() => data.Anonymous && data.Simulated && data.Offline && data.Games);
     assert.equal(matches.length, 96);
     const count = createArchive(root, matches);
@@ -73,7 +78,7 @@ async function main() {
       await page.setViewportSize({width: 1360, height: 840});
       assert.equal(await total(), count);
       await click('[data-options]:visible');
-      await click('[data-lang=en]');
+      await click('[data-lang=' + language + ']');
       await click('[data-close]');
       await click('nav [data-section=home]');
       await shot(page, 'center');
@@ -89,18 +94,26 @@ async function main() {
       await click('nav [data-section=builder]');
       await shot(page, 'modes');
       await click('[data-build=next]');
-      for (const choice of ['anonymous', 'full', 'en']) {
+      for (const choice of ['anonymous', 'full', language]) {
         await click('[data-build][data-value="' + choice + '"]');
       }
       await shot(page, 'share');
     });
+    await shot(sample, 'story');
     for (const id of ['friends', 'pentas', 'awards']) {
       const index = await sample.evaluate(value => deck.findIndex(ch => ch.id === value), id);
       for (let i = await sample.evaluate(() => chapter); i < index; i++) await sample.keyboard.press('ArrowRight');
       await sample.waitForSelector('#story[data-chapter=' + id + ']');
       await shot(sample, id);
     }
-    console.log('Review the eight JPEGs in ' + shots + ' before copying them to dist/assets.');
+    for (const [name, route] of Object.entries({ data: 'home', champions: 'c', honors: 'overview&vault=case' })) {
+      const preview = await viewer.newPage();
+      await preview.goto(report + route);
+      if (name === 'honors') await preview.waitForSelector('dialog[open]');
+      await shot(preview, name);
+      await preview.close();
+    }
+    console.log('Review the twelve JPEGs in ' + shots + ' before copying them to dist/assets.');
   } finally {
     await browser.close();
   }
