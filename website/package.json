@@ -1,0 +1,11 @@
+{
+  "name": "lolreport-website",
+  "private": true,
+  "scripts": {
+    "sample": "go run -mod=readonly sample.go dist",
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

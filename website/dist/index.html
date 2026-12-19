@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOLReport — Your League of Legends year in review</title>
+  <meta name="description" content="Turn your League of Legends matches into a personal year in review. Explore an interactive demo or download LOLReport for Windows.">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://lolreport.pro/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LOLReport — Your year in League">
+  <meta property="og:description" content="A season of favorite champions, big plays and games with friends. Try the interactive sample report.">
+  <meta property="og:url" content="https://lolreport.pro/">
+  <meta property="og:image" content="https://lolreport.pro/assets/story.jpg">
+  <meta property="og:image:alt" content="The opening chapter of a sample LOLReport year in review">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/poro.webp">
+  <link rel="preload" href="assets/Ahri.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0"><defs>
+    <symbol viewBox="0 0 24 24" id="Star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Menu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol viewBox="0 0 24 24" id="X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="BookOpen"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Trophy"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="ChartNoAxesCombined"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Swords"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></symbol>
+    <symbol viewBox="0 0 24 24" id="ScanLine"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Plus"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol viewBox="0 0 24 24" id="Expand"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></symbol>
+    <symbol id="GitHub" viewBox="0 0 24 24"><path d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"></path></symbol>
+  </defs></svg>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#overview" aria-label="LOLReport home"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#preview">Report preview</a>
+        <a href="#start">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button nav-star" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub"><svg class="icon github" aria-hidden="true"><use href="#GitHub"/></svg><span>Star<span class="on-github"> on GitHub</span></span><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg></a>
+      <button class="toggle" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true"><use href="#Menu"/></svg><svg class="icon x" aria-hidden="true"><use href="#X"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="headline">
+      <div class="artwork" aria-hidden="true">
+        <img class="portrait current" data-art="Ahri" src="assets/Ahri.webp" alt="" fetchpriority="high">
+        <img class="portrait" data-art="Jinx" data-src="assets/Jinx.webp" alt="" decoding="async">
+        <img class="portrait" data-art="Braum" data-src="assets/Braum.webp" alt="" decoding="async">
+        <img class="portrait" data-art="Lux" data-src="assets/Lux.webp" alt="" decoding="async">
+        <div class="shade"></div>
+        <div class="stardust"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="flourish"></span>League of Legends <i></i> Year in review</div>
+          <h1 id="headline">Your year in <em>League.</em></h1>
+          <p>Relive your biggest plays, favorite champions, and late-night games with friends in a personal, interactive report.</p>
+          <div class="actions">
+            <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
+            <a class="button glass" href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg>View sample report</a>
+          </div>
+          <div class="requirements">
+            <a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">v0.58.0</a><i></i>
+            <span>Windows 10 &amp; 11 · x64</span><i></i><span>EUW &amp; EUNE</span>
+          </div>
+        </div>
+        <div class="champions" role="group" aria-label="Choose a cover champion">
+          <div class="caption" aria-live="polite" aria-atomic="true"><strong>Ahri</strong><span>The Nine-Tailed Fox</span></div>
+          <div class="picks">
+            <button type="button" aria-label="Ahri" data-champion="Ahri" data-title="The Nine-Tailed Fox" aria-pressed="true"><img width="52" height="52" src="assets/Ahri-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Jinx" data-champion="Jinx" data-title="The Loose Cannon" aria-pressed="false"><img width="52" height="52" src="assets/Jinx-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Braum" data-champion="Braum" data-title="The Heart of the Freljord" aria-pressed="false"><img width="52" height="52" src="assets/Braum-portrait.webp" alt=""></button>
+            <button type="button" aria-label="Lux" data-champion="Lux" data-title="The Lady of Luminosity" aria-pressed="false"><img width="52" height="52" src="assets/Lux-portrait.webp" alt=""></button>
+          </div>
+        </div>
+      </div>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="wrap features" id="features" aria-label="LOLReport features">
+      <article class="feature">
+        <div class="feature-copy">
+          <div class="eyebrow"><span class="flourish"></span>Report center</div>
+          <h2>Every season in one place</h2>
+          <p>Scan your match history to see which modes you played and who you picked most. Reopen saved seasons offline, compare two years or back up your entire archive.</p>
+        </div>
+        <figure>
+          <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge report center screenshot">
+            <img src="assets/center.jpg" width="1360" height="840" loading="lazy" alt="Report center showing 96 matches across four modes and Ahri as the most played champion">
+          </button>
+          <figcaption>
+            <div class="views" role="group" aria-label="Report center screenshots">
+              <button type="button" data-view="center" aria-pressed="true" data-alt="Report center showing 96 matches across four modes and Ahri as the most played champion">Overview</button>
+              <button type="button" data-view="archive" aria-pressed="false" data-alt="Year archive with six example seasons from 2021 to 2026, each featuring a different champion">Year archive</button>
+              <button type="button" data-view="manage" aria-pressed="false" data-alt="Manage data showing local storage use, 350 games and a backup ready to restore">Backups</button>
+            </div>
+            <button type="button" class="enlarge" aria-label="Enlarge selected report center screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div class="feature-copy">
+          <div class="eyebrow"><span class="flourish"></span>Year story</div>
+          <h2>The games you still talk about</h2>
+          <p>Revisit the game that earned you a pentakill, see who joined you most and celebrate your annual awards. The chapters and soundtrack follow your season.</p>
+        </div>
+        <figure>
+          <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge pentakill screenshot">
+            <img src="assets/pentas.jpg" width="1360" height="840" loading="lazy" alt="Jinx pentakill on October 5 with the match score and item build">
+          </button>
+          <figcaption>
+            <div class="views" role="group" aria-label="Year story screenshots">
+              <button type="button" data-view="pentas" aria-pressed="true" data-alt="Jinx pentakill on October 5 with the match score and item build">Pentakill</button>
+              <button type="button" data-view="friends" aria-pressed="false" data-alt="Shared memories with two friends and a chart of the months they played together">Friends</button>
+              <button type="button" data-view="awards" aria-pressed="false" data-alt="Annual awards showing the trophy room, earned medals and the Hall of Honors shortcut">Awards</button>
+            </div>
+            <button type="button" class="enlarge" aria-label="Enlarge selected year story screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div class="feature-copy">
+          <div class="eyebrow"><span class="flourish"></span>Report builder</div>
+          <h2>Share a season without the names</h2>
+          <p>Pick a year and the modes you want to include. Export highlights or the full story as one interactive HTML file. The anonymous edition removes player names, region and exact minutes.</p>
+        </div>
+        <figure>
+          <button type="button" class="shot" aria-haspopup="dialog" aria-label="Enlarge story and privacy screenshot">
+            <img src="assets/share.jpg" width="1360" height="840" loading="lazy" alt="Story and privacy settings with Full report, Anonymous and English selected">
+          </button>
+          <figcaption>
+            <div class="views" role="group" aria-label="Report builder screenshots">
+              <button type="button" data-view="modes" aria-pressed="false" data-alt="Report builder with ARAM, ARAM Mayhem, Ranked and Normal selected beside the cover preview">Game modes</button>
+              <button type="button" data-view="share" aria-pressed="true" data-alt="Story and privacy settings with Full report, Anonymous and English selected">Story &amp; privacy</button>
+            </div>
+            <button type="button" class="enlarge" aria-label="Enlarge selected report builder screenshot" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#Expand"/></svg></button>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <dialog id="gallery" aria-labelledby="gallery-title" aria-describedby="gallery-note">
+      <div class="gallery-head">
+        <h2 id="gallery-title" aria-live="polite"></h2>
+        <button type="button" class="close-gallery" aria-label="Close screenshots" autofocus><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+      </div>
+      <div class="gallery-viewport">
+        <button type="button" class="gallery-zoom" aria-label="Zoom in"><img alt=""></button>
+      </div>
+      <div class="gallery-footer">
+        <p id="gallery-note"><span>LOLReport for Windows · </span>Sample data</p>
+        <div class="gallery-arrows">
+          <button type="button" class="zoom-toggle">Zoom in</button>
+          <button type="button" class="previous" aria-label="Previous screenshot"></button>
+          <span class="gallery-count"></span>
+          <button type="button" class="next" aria-label="Next screenshot"></button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="wrap preview" id="preview" aria-labelledby="inside">
+      <div class="section-head">
+        <h2 id="inside">Try the interactive report</h2>
+        <p>Explore 96 fictional matches across four modes. Open any chapter in your browser.</p>
+      </div>
+      <div class="showcase">
+        <div class="chapters" role="group" aria-label="Preview a report chapter">
+          <button type="button" data-tab="data" aria-controls="screen" aria-pressed="true" data-link="sample.html#lang=en&amp;page=home" data-alt="Sample dashboard showing the win rate, monthly trend and most played champions">
+            <svg class="icon chartnoaxescombined" aria-hidden="true"><use href="#ChartNoAxesCombined"/></svg><span><b>Match analysis</b><span class="summary">Filter by month, queue or champion. Follow a change in win rate back to individual games.</span></span>
+          </button>
+          <button type="button" data-tab="champions" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=c" data-alt="Champion statistics with Ahri, Braum and Lux leading the sample">
+            <svg class="icon swords" aria-hidden="true"><use href="#Swords"/></svg><span><b>Your champions</b><span class="summary">See who you picked most, compare builds, and revisit your best game on each champion.</span></span>
+          </button>
+          <button type="button" data-tab="story" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=story" data-alt="Opening chapter of the sample year story, with 96 games across four modes">
+            <svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><span><b>Year story</b><span class="summary">From the opening game to the last win, replay the moments that shaped your season.</span></span>
+          </button>
+          <button type="button" data-tab="honors" aria-controls="screen" aria-pressed="false" data-link="sample.html#lang=en&amp;page=overview&amp;vault=case" data-alt="Sample Hall of Honors with a medal, a trophy and a champion card">
+            <svg class="icon trophy" aria-hidden="true"><use href="#Trophy"/></svg><span><b>Hall of Honors</b><span class="summary">Collect medals and personal records. Open a trophy to find the match that earned it.</span></span>
+          </button>
+        </div>
+        <figure id="screen">
+          <a class="shot" href="sample.html#lang=en&amp;page=home" target="_blank" rel="noopener" aria-label="Open Match analysis in the sample report">
+            <img src="assets/data.jpg" alt="Sample dashboard showing the win rate, monthly trend and most played champions" width="1360" height="840" loading="lazy">
+            <span><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg></span>
+          </a>
+          <figcaption>
+            <span aria-live="polite" class="selected-title">Match analysis</span>
+            <a href="sample.html#lang=en&amp;page=home" target="_blank" rel="noopener"><svg class="icon play" aria-hidden="true"><use href="#Play"/></svg>Open interactive sample</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="setup" id="start" aria-labelledby="setup-title">
+      <div class="wrap">
+        <div class="eyebrow"><span class="flourish"></span>How it works</div>
+        <h2 id="setup-title">Build your own recap</h2>
+        <ol>
+          <li><svg class="icon download" aria-hidden="true"><use href="#Download"/></svg><div><h3>Download and extract</h3><p>Unzip the Windows package into a writable folder and open <strong>LOLReport.exe</strong>.</p></div></li>
+          <li><svg class="icon scanline" aria-hidden="true"><use href="#ScanLine"/></svg><div><h3>Scan your matches</h3><p>Sign in to League on EUW or EUNE. From the lobby, select <strong>Check League</strong> in LOLReport, then <strong>Start scan</strong>.</p></div></li>
+          <li><svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><div><h3>Choose your year</h3><p>Open your private report or build an anonymous copy with the modes you want to share.</p></div></li>
+        </ol>
+        <div class="actions">
+          <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
+          <a class="inline" href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap questions" id="faq" aria-labelledby="faq-title">
+      <div>
+        <div class="eyebrow"><span class="flourish"></span>FAQ</div>
+        <h2 id="faq-title">Before you play it back</h2>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>Can I try it without installing anything?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p>Yes. <a href="sample.html#lang=en&amp;page=overview" target="_blank" rel="noopener">Open the sample report</a> in your browser. It uses fictional data and never connects to your League account.</p>
+        </details>
+        <details>
+          <summary>Which systems and regions are supported?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p>The desktop app runs on 64-bit Windows 10 and 11. It detects EUW and EUNE accounts. Live scans have been verified on EUW. EUNE testing is still in progress.</p>
+          <p>The current build is unsigned. The <a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0" target="_blank" rel="noopener noreferrer">GitHub release</a> includes the ZIP and its SHA-256 checksum.</p>
+        </details>
+        <details>
+          <summary>Will every match appear in my report?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p>LOLReport combines the matches available through League with your local history. Older games may be unavailable. Scan again as you play to build your archive. Custom games are excluded.</p>
+        </details>
+        <details>
+          <summary>What stays on my computer?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p>The app requests match history from Riot and reads the client’s friends list. Your archive and reports stay on your computer. Private reports and backups can contain player names.</p>
+        </details>
+        <details>
+          <summary>How do I share a recap without player names?<svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p>In <strong>Build report</strong>, select <strong>Anonymous</strong>. The resulting HTML removes names, region and exact minutes. It keeps dates, hours and match details, so review it before sharing.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="support" aria-labelledby="star-title">
+      <div class="wrap">
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <h2 id="star-title">Enjoyed the recap?</h2>
+        <p>Help more players find LOLReport. Open the repository and select <strong>Star</strong> on GitHub.</p>
+        <a class="button gold" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer"><svg class="icon star" aria-hidden="true"><use href="#Star"/></svg>Star on GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview" aria-label="LOLReport home"><img src="assets/poro.webp" alt="" width="200" height="133">LOLReport</a>
+      <p>LOLReport is an independent fan project. Riot Games does not endorse it. League of Legends and Riot Games are trademarks of Riot Games, Inc.</p>
+      <a class="repo" href="https://github.com/zhiyuan-ni/lolreport" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#GitHub"/></svg>zhiyuan-ni/lolreport</a>
+    </div>
+  </footer>
+</body>
+</html>

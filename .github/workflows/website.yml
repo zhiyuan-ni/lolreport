@@ -1,0 +1,80 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'annual/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/website.yml'
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'annual/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      packaged: ${{ steps.package.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Assemble static files and generate an English sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          public="$RUNNER_TEMP/public"
+          mkdir -p "$public/assets"
+          cp website/dist/{index.html,style.css,app.js} "$public/"
+          cp website/dist/assets/*.{jpg,webp,woff2,txt} "$public/assets/"
+          go run -mod=readonly website/sample.go "$public"
+      - name: Check the assembled site in Chrome
+        run: |
+          npm ci --prefix website --ignore-scripts --no-audit --no-fund
+          node website/check.cjs "file://$RUNNER_TEMP/public/index.html"
+      - name: Upload the verified site for Pages
+        id: package
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.LOLREPORT_PAGES_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: verify
+    if: needs.verify.outputs.packaged == 'success' && vars.LOLREPORT_PAGES_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
