@@ -1,0 +1,28 @@
+1 ICON "LOLReport.ico"
+
+1 VERSIONINFO
+FILEVERSION VERSION_NUMBER
+PRODUCTVERSION VERSION_NUMBER
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE 1
+FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "LOLReport - Annual report center\0"
+      VALUE "FileVersion", "VERSION_STRING\0"
+      VALUE "InternalName", "LOLReport\0"
+      VALUE "OriginalFilename", "LOLReport.exe\0"
+      VALUE "ProductName", "LOLReport\0"
+      VALUE "ProductVersion", "VERSION_STRING\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

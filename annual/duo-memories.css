@@ -1,0 +1,137 @@
+/* The active mode supplies the light around both champions and the timeline. */
+#guide.social-dialog:has(.duo-content) {
+  background: var(--night);
+  border-color: color-mix(in srgb, var(--trim) 38%, transparent);
+}
+#guide:has(.duo-content) .guide-top {
+  background: var(--night);
+  border-bottom: 1px solid var(--hairline);
+}
+.duo-actions { flex-wrap: wrap; }
+.duo-actions button[data-duo-save] { background: var(--accent); color: var(--night); }
+.duo-content {
+  --duo-line: color-mix(in srgb, var(--accent) 25%, transparent);
+  padding-top: 1.1em;
+}
+.duo-content .duo-summary {
+  border-radius: .6em;
+  border-color: var(--duo-line);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 11%, transparent), transparent);
+  color: var(--mist);
+}
+.duo-summary div + div { border-color: var(--duo-line); }
+.duo-summary b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.duo-intro {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  gap: 1.8em;
+  padding: 1.8em 0;
+  background: radial-gradient(ellipse at 5% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%);
+}
+.duo-intro strong { font-size: 1.52em; line-height: 1.2; }
+.duo-words { display: block; margin-top: .4em; color: var(--mist); overflow-wrap: anywhere; }
+.duo-intro svg { flex: none; width: 1.1em; height: 1.1em; color: var(--accent); margin-left: auto; }
+button.duo-intro { padding-right: .65em; }
+button.duo-intro:hover { color: var(--accent); background-color: var(--panel); }
+.duo-intro b { color: var(--trim); }
+.duo-medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding-inline: .5em;
+}
+.duo-medallion .portrait.c {
+  width: 4.7em;
+  height: 4.7em;
+  border: .12em solid var(--trim);
+  box-shadow: 0 0 0 .22em var(--night), 0 0 0 .29em var(--duo-line);
+}
+.duo-medallion .portrait.c + .portrait.c { margin-left: -.6em; border-color: var(--accent); }
+.duo-timeline { padding: 0; margin: 0 0 1.4em; list-style: none; }
+.duo-timeline li { position: relative; }
+.duo-timeline li::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 6.46em;
+  width: 1px;
+  background: var(--duo-line);
+}
+.duo-timeline li:first-child::before { top: 50%; }
+.duo-timeline li:last-child::before { bottom: 50%; }
+.duo-timeline button {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 6.5em 5.2em minmax(0, 1fr) 1.3em;
+  align-items: center;
+  gap: 1.3em;
+  text-align: left;
+  padding: .8em .6em .8em 0;
+  border-top: 1px solid var(--hairline);
+}
+.duo-timeline button::before {
+  content: '';
+  position: absolute;
+  left: 6.46em;
+  top: 50%;
+  width: .44em;
+  height: .44em;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--night);
+  border: 1px solid var(--trim);
+}
+.duo-timeline li:is(:first-child,:last-child) button::before,
+.duo-timeline button:hover::before {
+  background: var(--trim);
+  box-shadow: 0 0 .8em color-mix(in srgb, var(--trim) 55%, transparent);
+}
+.duo-timeline button:is(:hover, :focus-visible) { background: var(--panel); color: var(--accent); }
+.duo-timeline time { color: var(--trim); font-weight: 650; }
+.duo-timeline small { margin-top: .18em; line-height: 1.4; }
+.duo-timeline b { overflow-wrap: anywhere; font-size: 1.08em; }
+.duo-timeline svg { width: 1.1em; height: 1.1em; color: var(--accent); }
+.duo-timeline .duo-icons .portrait.c { width: 2.45em; height: 2.45em; }
+.duo-content .duo-stats { grid-template-columns: repeat(auto-fit, minmax(min(11em,100%), 1fr)); }
+.duo-content :is(.duo-stats button, .duo-picks button, .duo-year > div) {
+  background: var(--panel);
+  border-color: var(--duo-line);
+}
+.duo-content :is(.duo-stats button:hover:enabled, .duo-picks button:hover) { border-color: var(--accent); }
+.duo-content :is(.duo-stats b, .duo-picks button span:last-child) { color: var(--accent); }
+.duo-content .duo-picks button span:last-child { white-space: normal; text-align: right; }
+.duo-content .calendar-area summary { cursor: pointer; color: var(--trim); font-size: 1.15em; font-weight: 700; }
+@media (max-width: 680px) {
+  .duo-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo-actions button { min-height: 3.3em; }
+  .duo-actions [data-duo-save] { margin-left: 0; }
+  .duo-actions [data-duo-save]:nth-child(3) { grid-column: 1 / -1; }
+  .duo-content .duo-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1em; }
+  .duo-summary div:nth-child(odd) { border-left: none; }
+  .duo-intro { gap: .9em; padding-block: 1.3em; }
+  .duo-intro strong { font-size: 1.2em; }
+  .duo-words { font-size: .92em; }
+  .duo-medallion .portrait.c { width: 3.4em; height: 3.4em; }
+  .duo-timeline li::before, .duo-timeline button::before { left: .4em; }
+  .duo-timeline button {
+    grid-template-columns: 3.75em minmax(0, 1fr) 1em;
+    column-gap: .6em;
+    row-gap: .24em;
+    padding-left: 1.6em;
+  }
+  .duo-timeline .duo-icons { grid-row: 1 / 3; grid-column: 1; }
+  .duo-timeline time { font-size: .82em; }
+  .duo-timeline .duo-icons .portrait.c { width: 2em; height: 2em; }
+  .duo-timeline svg { grid-column: 3; grid-row: 1 / 3; }
+  .duo-timeline b { font-size: 1em; }
+  .duo-content .duo-picks button { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .3em .8em; }
+  .duo-picks .duo-icons { grid-row: 1 / 3; }
+  .duo-content .duo-picks button span:last-child { text-align: left; }
+}
+@media (max-width: 380px) {
+  .duo-medallion .portrait.c { width: 2.85em; height: 2.85em; }
+  .duo-content .duo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo-content .duo-stats button { font-size: .89em; }
+}

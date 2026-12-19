@@ -1,0 +1,167 @@
+/* Native controls remain stationary while the chapter or artwork moves. */
+#story .story-tools [data-motion-toggle] svg { display: block; }
+#story .story-tools [data-motion-toggle][aria-pressed=true] {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@media (max-width: 1150px) {
+  #story .story-tools .privacy span { display: none; }
+}
+@media (max-width: 1020px) {
+  #story .story-tools .mode-switch span { display: none; }
+  #story .story-tools .mode-switch svg { display: block; }
+}
+@media (max-width: 480px) {
+  .top .brand { font-size: 0; }
+  .top .brand img { width: 35px; }
+  #mode-slot .mode-switch { max-width: 34vw; }
+}
+@media (max-width: 410px) {
+  #story .story-tools [data-contents] span { display: none; }
+  #story .story-tools button[data-contents] svg { display: block; }
+  #story .story-tools button { justify-content: center; min-width: 31px; min-height: 34px; }
+}
+@media (max-width: 350px) {
+  #mode-slot .mode-switch { max-width: 31vw; }
+  #story .story-tools { gap: .16em; }
+  #story .story-tools button { padding-inline: .33em; }
+}
+
+:root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after {
+  transition: none;
+  animation: none;
+}
+:root[data-motion=on] {
+  --settle: cubic-bezier(.18,.76,.24,1);
+}
+/* Drift the engraved dial independently of the portrait crop. */
+:root[data-motion=on] .year-orbit { animation: camera-drift 14s ease-in-out infinite alternate; }
+:root[data-motion=on]:has(dialog[open]) .year-orbit { animation-play-state: paused; }
+@keyframes camera-drift {
+  to { transform: translate(-51%, -49%) rotate(9deg) scale(1.045); }
+}
+:root[data-motion=on] .year-modes button > svg { transition: transform .24s; }
+:root[data-motion=on] .year-modes button:hover > svg { transform: translate(2px, -2px) rotate(-45deg); }
+:root[data-motion=on] .year-portraits button { transition: transform .22s, border-color .22s; }
+:root[data-motion=on] .year-portraits button:hover { transform: translateY(-4px); }
+
+[data-enter] { --entry-x: clamp(14px, 2.4vw, 42px); }
+[data-enter=back] { --entry-x: clamp(-42px, -2.4vw, -14px); }
+[data-enter] .year-intro, [data-enter] .explorer-head h1 {
+  animation: lift-in .42s var(--settle) backwards;
+}
+[data-enter] .story-lead { animation: chapter-in .46s var(--settle) backwards; }
+[data-enter] .story-detail { animation: lift-in .46s .08s var(--settle) backwards; }
+[data-enter] .story-progress [aria-current]::after {
+  animation: extend .5s var(--settle) backwards;
+  transform-origin: left center;
+}
+[data-enter=back] .story-progress [aria-current]::after { transform-origin: right center; }
+@keyframes chapter-in {
+  from { transform: translateX(var(--entry-x)); opacity: 0; }
+}
+@keyframes lift-in {
+  from { transform: translateY(14px); opacity: 0; }
+}
+@keyframes art-in {
+  from { opacity: .25; }
+}
+
+/* The reel is decorative. Its endpoint has the exact size of the real text. */
+.number-roll {
+  display: inline-block;
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+.number-roll > i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  white-space: nowrap;
+  overflow: visible clip;
+  pointer-events: none;
+  font: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+.number-roll [data-digit] {
+  position: relative;
+  flex: none;
+}
+/* Reserve the final glyph width while the strip travels vertically. */
+.number-roll [data-digit]::after {
+  content: attr(data-digit);
+  visibility: hidden;
+}
+.number-roll [data-digit]::before {
+  position: absolute;
+  inset: 0 0 auto;
+  text-align: center;
+  white-space: pre;
+  content: attr(data-frames);
+  animation: number-roll var(--digit-duration) var(--digit-delay) cubic-bezier(.22,.4,.32,1) both;
+}
+.number-roll [data-symbol]::before {
+  display: block;
+  content: attr(data-symbol);
+  animation: symbol-in .09s var(--digit-delay) ease-out backwards;
+}
+@keyframes symbol-in { from { opacity: 0; } }
+@keyframes number-roll {
+  from { transform: translateY(1lh); }
+  to { transform: translateY(calc(1lh - 100%)); }
+}
+[data-reveal=shown] :is(.bar, .monthly .time-bars i) {
+  transform-origin: center bottom;
+  animation: rise .56s var(--delay, 0ms) var(--settle) backwards;
+}
+[data-reveal=shown] .bar b { animation: art-in .22s calc(.34s + var(--delay, 0ms)) ease-out backwards; }
+[data-reveal=shown] :is(.meter i, .classes i, .rate-track i, .class-coverage em, .solo-bars em, .mode-list i) {
+  transform-origin: left center;
+  animation: extend .64s var(--delay, 0ms) var(--settle) backwards;
+}
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes extend { from { transform: scaleX(0); } }
+
+/* Only awarded badges carry a flare. Reuse each tier's metallic colors. */
+.medal-preview button { --reveal-at: .24s; }
+.medal-preview button:nth-child(2) { --reveal-at: .39s; }
+.medal-preview button:nth-child(3) { --reveal-at: .54s; }
+.medal-preview button:nth-child(4) { --reveal-at: .69s; }
+.trophy-grid button:nth-child(even) { --reveal-at: .12s; }
+:root[data-motion=on] :is([data-reveal=shown], #guide[open]) .medal-icon:not(.dim) {
+  animation: medal-in .66s var(--reveal-at, 0s) var(--settle) backwards;
+}
+.medal-flare { position: absolute; inset: 0; pointer-events: none; }
+:root[data-motion=on] :is([data-reveal=shown], #guide[open]) .medal-flare::before,
+:root[data-motion=on] :is([data-reveal=shown], #guide[open]) .medal-flare::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--rim);
+  opacity: 0;
+  animation: medal-ring .65s calc(var(--reveal-at, 0s) + .2s) ease-out;
+}
+:root[data-motion=on] :is([data-reveal=shown], #guide[open]) .medal-flare::after {
+  inset: 48%;
+  background: var(--shine);
+  border: none;
+  box-shadow: 0 -2.2em var(--rim), 1.6em -1.6em var(--shine), 2.2em 0 var(--rim), 1.6em 1.6em var(--shine),
+    0 2.2em var(--rim), -1.6em 1.6em var(--shine), -2.2em 0 var(--rim), -1.6em -1.6em var(--shine);
+  animation-name: medal-sparks;
+}
+@keyframes medal-in {
+  0% { opacity: 0; transform: scale(.38) rotate(-22deg); }
+  52% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  78% { transform: scale(.97) rotate(-1deg); }
+  100% { transform: none; }
+}
+@keyframes medal-ring {
+  0% { opacity: .9; transform: scale(.8); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes medal-sparks {
+  0% { opacity: 0; transform: rotate(-15deg) scale(.76); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(12deg) scale(1.4); }
+}

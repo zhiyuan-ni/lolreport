@@ -1,0 +1,22 @@
+/dist/
+/reports/
+/private-cache/
+/backups/
+/assets-cache/
+/LOLReport.settings.json
+/.lolreport-settings-*
+/output/
+/HANDOFF.md
+*.zip
+*.sqlite
+*.sqlite-*
+*.log
+*.pyc
+__pycache__/
+.env
+.env.*
+lockfile
+*.exe
+
+# Public League client certificate from static.developer.riotgames.com
+!/riot-root.pem

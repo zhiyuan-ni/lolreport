@@ -1,0 +1,189 @@
+/* Monthly traces share one scale and flexible columns across the three views. */
+.memory-strip, .memory-head {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  gap: 2em;
+}
+.memory-strip {
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr) auto;
+  border-block: 1px solid var(--hairline);
+  padding-block: 1.6em;
+  color: #fff;
+}
+.memory-strip, .memory-head, .memory-chapter { min-width: 0; }
+.memory-strip:not(:has(.memory-plot)) { grid-template-columns: 1fr auto; }
+.memory-strip h2 { font-size: clamp(24px, 2.2vw, 40px); margin-block: .2em; }
+.memory-strip small, .memory-head small, .memory-chapter > small {
+  color: var(--trim);
+  font-size: .88em;
+  font-weight: 640;
+}
+.memory-strip p, .memory-head p { color: var(--mist); line-height: 1.6; }
+.memory-strip p b, .memory-head p b { color: var(--accent); }
+.memory-strip .year-link { justify-self: end; }
+.memory-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  height: clamp(105px, 14vh, 166px);
+  margin-top: 1.15em;
+  font-size: .92em;
+  font-variant-numeric: tabular-nums;
+}
+.memory-plot > svg, #story .memory-plot > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.memory-plot polyline { fill: none; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.memory-plot button { box-shadow: none; position: relative; font-size: .95em; color: var(--mist); }
+.memory-plot button:disabled { opacity: .46; cursor: default; }
+.memory-plot button:not(:disabled)::before {
+  content: '';
+  position: absolute;
+  top: var(--level);
+  left: 50%;
+  bottom: 24%;
+  border-left: 1px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.memory-plot button:is(:hover:enabled,[aria-pressed=true]) {
+  color: var(--trim);
+  background: linear-gradient(transparent, #ffffff12);
+}
+.memory-plot i {
+  position: absolute;
+  top: var(--level);
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: .68em;
+  height: .68em;
+  color: var(--accent);
+  border: 2px solid;
+  background: var(--night);
+  border-radius: 100%;
+}
+.memory-plot i.peak, .memory-plot button:is(:hover,[aria-pressed=true]) i {
+  color: var(--trim);
+  transform: translate(-50%,-50%) rotate(45deg);
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 0 .85em currentColor;
+}
+.memory-plot b, .memory-plot span { position: absolute; left: 50%; transform: translateX(-50%); }
+.memory-plot b { white-space: nowrap; color: white; font-size: .96em; bottom: calc(100% - var(--level) + .62em); }
+.memory-plot .peak + b { color: var(--trim); }
+.memory-plot span { top: 84%; font-size: .92em; }
+#story .memory-link { display: inline-flex; color: var(--accent); margin: .55em 1.5em 0 0; }
+#story .social-page .memory-link { margin: .45em 0 0 1.3em; }
+#story .memory-chapter .duo-entry { min-width: 0; }
+#story .memory-chapter .duo-entry strong { font-size: 1em; }
+#story .memory-chapter .memory-plot { margin-bottom: 1.15em; }
+#story .memory-chapter .album-link { margin-top: .65em; }
+#guide:has(.memory-book) {
+  background: var(--night);
+  border-color: color-mix(in srgb, var(--trim) 40%, transparent);
+}
+#guide:has(.memory-book) .guide-top { background: var(--night); border-bottom: 1px solid var(--hairline); }
+.memory-tabs, .memory-duo, .memory-find, .memory-row, .memory-games, .memory-faces,
+.memory-tabs button, .memory-find button { display: flex; align-items: center; }
+.memory-tabs { gap: 1.5em; padding-inline: 1.8em; }
+.memory-tabs button {
+  padding: .8em 0;
+  font-weight: 640;
+  color: var(--mist);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.memory-tabs button[aria-pressed=true] { box-shadow: none; background: transparent; border-color: currentColor; color: var(--accent); }
+.memory-tabs button:hover, .memory-find button:hover, .memory-duo:hover, .memory-clear:hover { color: white; }
+.memory-tabs [data-net] { margin-left: auto; color: var(--trim); }
+.memory-book { padding: 0 1.8em 1.3em; }
+.memory-head {
+  margin: 0 -1.8em;
+  padding: 1.65em 1.8em;
+  background: radial-gradient(ellipse at 70% 120%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 80%);
+  border-bottom: 1px solid var(--hairline);
+  grid-template-columns: minmax(0, .67fr) minmax(0, 1fr);
+}
+.memory-head:not(:has(.memory-plot)) { grid-template-columns: 1fr; }
+.memory-head h3 { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.14; margin: .18em 0; font-weight: 760; }
+.memory-head p { font-size: .98em; text-wrap: pretty; }
+.memory-clear { font-weight: 630; color: var(--trim); padding-block: .6em; }
+.memory-find { justify-content: space-between; gap: .6em; margin-block: .85em; }
+.memory-find button, .memory-duo { gap: .55em; color: var(--accent); min-height: 42px; font-weight: 630; }
+.memory-find input {
+  border-radius: 6px;
+  padding: .6em .9em;
+  width: min(52%, 20em);
+  min-width: 0;
+  background: #ffffff09;
+  border: 1px solid var(--hairline);
+  color: white;
+  font: inherit;
+}
+.memory-tabs svg, .memory-book svg:not(.memory-plot svg) {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+.memory-tabs svg { margin-left: .35em; }
+.memory-row { border-top: 1px solid var(--hairline); }
+.memory-row:hover { background: #ffffff06; }
+.memory-games { flex: 1; min-width: 0; text-align: left; gap: 1em; padding: 1em .2em; }
+.memory-games:hover b, .memory-games:hover svg { color: var(--accent); }
+.memory-faces .contact-mark { box-shadow: 0 0 0 2px var(--night); }
+.memory-faces .contact-mark + .contact-mark { margin-left: -.55em; }
+.memory-name { min-width: 0; flex: 1; }
+.memory-name b { display: block; overflow-wrap: anywhere; }
+.memory-name small, .memory-value small { display: block; text-wrap: pretty; color: var(--mist); font-size: .87em; }
+.memory-value { text-align: right; white-space: nowrap; }
+.memory-value b { color: var(--trim); }
+.memory-games > svg { color: var(--mist); }
+.memory-duo { padding-inline: 1.3em 0; margin-left: 1.4em; border-left: 1px solid var(--hairline); font-size: .95em; }
+.memory-roster, .memory-roster > span { display: flex; align-items: center; flex-wrap: wrap; }
+.memory-roster {
+  grid-column: 1 / -1;
+  gap: .75em 1.6em;
+  color: var(--mist);
+  font-size: .84em;
+}
+.memory-roster strong { color: var(--trim); }
+.memory-roster > span { gap: .38em; min-width: 0; overflow-wrap: anywhere; }
+.memory-roster .contact-mark, .memory-roster .portrait.c { width: 2em; height: 2em; border-radius: 50%; }
+.memory-roster b { color: white; }
+.memory-list > p { padding-block: 1em; }
+@media (max-width: 960px) {
+  .memory-strip { grid-template-columns: 1fr auto; gap: .65em; }
+  .memory-strip .memory-plot { grid-area: 2 / 1 / 3 / -1; }
+  .memory-head { gap: 1em; }
+}
+@media (max-width: 720px) {
+  .memory-head { grid-template-columns: minmax(0,1fr); margin: 0 -1em; padding: 1.2em 1em; }
+  .memory-tabs { gap: 1em; padding-inline: 1em; font-size: .92em; flex-wrap: wrap; row-gap: 0; }
+  .memory-tabs [data-net] svg { display: none; }
+  .memory-book { padding-inline: 1em; }
+  .memory-row { flex-wrap: wrap; }
+  .memory-games { padding-block: .8em; gap: .6em; }
+  .memory-games .contact-mark { font-size: .84em; }
+  .memory-faces:has(:nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; }
+  .memory-faces .contact-mark + .contact-mark { margin-left: -.1em; }
+  .memory-duo { gap: .25em; padding-left: .85em; margin-left: .7em; }
+  .memory-plot { font-size: 12px; }
+}
+@media (max-width: 530px) {
+  .memory-strip, .memory-strip:not(:has(.memory-plot)) { grid-template-columns: minmax(0,1fr); }
+  .memory-strip .year-link { justify-self: start; }
+  .memory-row:has(.memory-duo) { display: block; }
+  .memory-row .memory-games { width: 100%; }
+  .memory-duo { margin: -.55em 0 .3em; padding-left: 2.7em; border: 0; }
+  .memory-tabs { font-size: .9em; gap: 0 .84em; }
+  .memory-games .memory-value small { font-size: .78em; }
+  .memory-plot b { font-size: clamp(9px, 2.8vw, 11px); }
+  .memory-tabs { justify-content: space-between; }
+  .memory-tabs [data-net] { margin-left: 0; }
+  .memory-name small { line-height: 1.5; }
+}

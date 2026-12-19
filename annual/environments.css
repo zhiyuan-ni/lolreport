@@ -1,0 +1,58 @@
+/* Frame the subject at the same anchor used for the illustration or rig.
+   The plate and horizon remain visible at the edges of the new landscape. */
+#prologue svg.mode-scenery,
+.year-backdrop svg.mode-scenery,
+#story svg.mode-scenery,
+#ceremony svg.mode-scenery {
+  position: absolute;
+  pointer-events: none;
+  left: var(--center-x, 72%);
+  top: var(--center-y, 47%);
+  width: min(86vw, 138vh, 1510px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  opacity: .44;
+  mask-image: radial-gradient(ellipse 52% 54%, #000 65%, transparent);
+}
+.year-cover[data-live] .year-backdrop .mode-scenery { opacity: .88; }
+#story[data-live] .mode-scenery { opacity: .62; }
+#story.opening .mode-scenery { opacity: .63; }
+#story.opening[data-live] .mode-scenery { opacity: .85; }
+#story.opening .scene-atmosphere:has(~ .mode-scenery) { opacity: .52; }
+#ceremony svg.mode-scenery {
+  z-index: -2;
+  left: 30%;
+  top: 49%;
+  width: min(82vw, 126vh);
+  opacity: .39;
+}
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story:is(.layout-ranking,.layout-comparison,.layout-collection,
+            .layout-record:has(.record-wall,.moment-grid),.layout-cover:not(.opening)) .mode-scenery {
+    width: min(72vw, 104vh);
+    mask-image: radial-gradient(ellipse 52% 43% at 50% 40%, black 47%, transparent);
+    opacity: .46;
+  }
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  #story svg.mode-scenery {
+    left: 50%;
+    top: 20svh;
+    width: min(134vw, 82svh);
+    mask-image: radial-gradient(ellipse 56% 42%, black 49%, transparent 90%);
+  }
+  #ceremony svg.mode-scenery { left: 50%; top: 28svh; width: min(137vw, 82svh); }
+}
+@media (max-width: 720px) {
+  .year-backdrop svg.mode-scenery { left: 50%; top: 45%; width: min(138vw, 840px); }
+  #prologue svg.mode-scenery { left: 50%; top: 29%; width: 140vw; }
+}
+
+/* Animate a single group at a time and leave the geometry still. */
+:root[data-motion=on] .world-glimmer { animation: world-pulse 4.8s ease-in-out infinite alternate; }
+:root[data-motion=on] .world-snow { animation: world-flurry 12s ease-in-out infinite alternate; }
+:root[data-motion=on]:has(dialog[open]) :is(.year-backdrop,.story-scene) .mode-scenery g,
+:root[data-motion=on] #story[data-sleep] .mode-scenery g { animation-play-state: paused; }
+@keyframes world-pulse { from { opacity: .48; } to { opacity: 1; } }
+@keyframes world-flurry { from { transform: translate(22px,-46px); } to { transform: translate(-18px,46px); } }

@@ -1,0 +1,7 @@
+# Keep the embedded viewer, assets and launch scripts byte-identical across checkouts.
+* -text
+*.webp binary
+*.woff2 binary
+*.glb binary
+*.ico binary
+*.syso binary

@@ -1,0 +1,122 @@
+/* The two canvases are the actual PNG sources. Keep their resolution independent of layout. */
+#memoir[data-section=card] .memoir-content { padding-block: 1em; }
+#memoir[data-section=card] .memoir-identity { padding-bottom: .85em; margin-bottom: .5em; }
+.collector-studio {
+  --metal: #f4d296;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  grid-template-columns: minmax(0, clamp(170px, calc(52svh - 92px), 405px)) minmax(0, 372px);
+  gap: clamp(32px, 7vw, 106px);
+  padding-block: .7em;
+  perspective: 1300px;
+}
+.collector-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 27 / 40;
+  transform-style: preserve-3d;
+  border-radius: 6%;
+}
+.collector-card.flipped { transform: rotateY(180deg); }
+:root[data-motion=on] .collector-card { transition: transform .64s cubic-bezier(.27,.75,.22,1); }
+.collector-card canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 7% / 5%;
+  box-shadow: 0 1.4em 3.8em #01061673, 0 0 3em #c291441a;
+  backface-visibility: hidden;
+}
+.collector-card canvas[data-card-face=back] { transform: rotateY(180deg); }
+.collector-controls {
+  min-width: 0;
+  color: #fff9ec;
+  font-size: clamp(15px, 1.32vw, 19px);
+}
+.collector-tier, .collector-count, .collector-steps, .collector-actions button {
+  display: flex;
+  align-items: center;
+}
+.collector-tier {
+  gap: .72em;
+  color: var(--metal);
+  text-transform: uppercase;
+  font-size: .9em;
+  font-weight: 680;
+  letter-spacing: .1em;
+}
+.collector-tier svg, .collector-actions svg { width: 1.28em; height: 1.28em; flex: none; }
+.collector-controls h3 {
+  margin: .35em 0 1em;
+  font-weight: 770;
+  font-size: 2.3em;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.collector-count { justify-content: space-between; gap: .55em; }
+.collector-count span { color: #cdd7ea; }
+.collector-steps {
+  position: relative;
+  justify-content: space-between;
+  margin: .88em 0 2.2em;
+  color: #afbbce;
+  font-size: .85em;
+}
+.collector-steps::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  inset: .5em .9em auto;
+  background: #d3b3776b;
+}
+.collector-steps span { width: 1.8em; text-align: center; }
+.collector-steps span::before {
+  content: '';
+  display: block;
+  width: .73em;
+  height: .73em;
+  background: #101629;
+  border: 1px solid #c8b08c;
+  margin: .08em auto .56em;
+  transform: rotate(45deg);
+}
+.collector-steps .earned { color: var(--metal); }
+.collector-steps .earned::before { background: linear-gradient(135deg,#fff1ce,#d1973b); }
+.collector-steps span[aria-current]::before { box-shadow: 0 0 0 3px #101629,0 0 0 4px var(--metal); }
+.collector-actions {
+  display: grid;
+  grid-template-columns: .87fr 1.13fr;
+  gap: .7em;
+}
+.collector-actions button {
+  min-height: 46px;
+  padding: .8em .48em;
+  gap: .5em;
+  justify-content: center;
+  border: 1px solid #f6d79d61;
+  border-radius: .45em;
+  background: #efc0760a;
+  font-weight: 650;
+}
+.collector-actions button[data-card-save] {
+  color: #271b0e;
+  background: linear-gradient(115deg,#ffeac1,#edbf6d);
+}
+.collector-actions button:disabled { opacity: .6; }
+.collector-actions button:enabled:hover { border-color: var(--metal); filter: brightness(1.1); }
+.collector-status { margin-top: 1em; text-align: center; color: #b6c4df; font-size: .82em; }
+.collector-status button { color: var(--metal); text-decoration: underline; }
+@media (max-width: 700px) {
+  .collector-studio { grid-template-columns: minmax(0, 355px); gap: 1.35em; }
+  .collector-card { justify-self: center; width: min(94%, clamp(170px, calc(62svh - 264px), 315px)); }
+  .collector-controls { display: grid; grid-template-columns: 1fr auto; }
+  .collector-count span, .collector-controls h3 { display: none; }
+  .collector-steps, .collector-actions, .collector-status { grid-column: 1 / -1; }
+  .collector-steps { margin: .65em 0 1em; }
+  .collector-actions { gap: .55em; }
+  .collector-status { margin-top: .65em; }
+}

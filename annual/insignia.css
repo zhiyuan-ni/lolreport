@@ -1,0 +1,56 @@
+/* The dial remains legible over both the local stage and the illustrated backdrop. */
+svg.personality-chart, #story svg.personality-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  fill: none;
+  --brass: color-mix(in srgb, #f8c677 75%, var(--trim, #fff));
+}
+#story svg.personality-chart { max-height: 50svh; }
+.dial-rim { stroke: var(--brass); stroke-width: 1.1; }
+.dial-rim circle:first-child { fill: var(--night, #081321); fill-opacity: .78; }
+.dial-rim circle:nth-child(3), .dial-rim path:first-of-type { stroke-opacity: .73; }
+.dial-rim path[transform] { fill: var(--brass); stroke: var(--night); }
+.dial-grid { stroke: #e4f0ff4d; stroke-width: 1.15; }
+.dial-grid polygon:last-of-type { stroke: #f1f7ff80; }
+.dial-trace {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: var(--accent);
+  fill-opacity: .28;
+}
+.dial-marks circle:first-child { fill: var(--night, #081321); stroke: var(--accent); stroke-width: 1.4; }
+.dial-marks circle:last-child { fill: #fff; }
+.personality-chart text {
+  fill: #f4f7ff;
+  font-size: 18px;
+  font-weight: 610;
+  letter-spacing: -.015em;
+  text-shadow: 0 1px 5px #020613;
+}
+.personality-chart tspan { fill: var(--accent); font-size: 21px; font-weight: 780; }
+.personality-chart .unobserved, .personality-chart .unobserved tspan { fill: var(--soft); }
+svg.personality-seal, #story svg.personality-seal {
+  flex: none;
+  width: var(--seal-size, 2em);
+  height: var(--seal-size, 2em);
+  vertical-align: middle;
+  stroke: #f1cd83;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.personality-seal path:first-child { fill: var(--night, #081321); stroke-width: 1.4; }
+.personality-seal path:nth-child(2) { stroke-opacity: .55; }
+.personality-seal path:last-child { stroke: var(--accent); stroke-width: 1.9; }
+:root[data-motion=on] .personality-chart .dial-rim,
+:root[data-motion=on] .personality-chart .dial-values {
+  transform-origin: center;
+  animation: dial-arrival .68s cubic-bezier(.2,.82,.22,1) backwards;
+}
+:root[data-motion=on] .personality-chart .dial-values { animation-name: dial-reading; animation-delay: .17s; }
+@keyframes dial-arrival { from { transform: rotate(-24deg); opacity: 0; } }
+@keyframes dial-reading { from { transform: scale(.2); opacity: 0; } }

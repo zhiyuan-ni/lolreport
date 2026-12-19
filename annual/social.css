@@ -1,0 +1,467 @@
+/* Friends & rivals */
+.privacy-notice {
+  position: fixed;
+  pointer-events: none;
+  bottom: 1.2em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  z-index: 20;
+  border-radius: 0.9em;
+  padding: 0.8em 1.15em;
+  color: #fff;
+  background: #0e2147;
+  text-align: center;
+  font-size: clamp(13px, 1vw, 17px);
+  box-shadow: 0 4px 20px #0002;
+}
+.social-page {
+  overflow-wrap: anywhere;
+}
+.social-page .sheet {
+  margin-bottom: 0.65em;
+}
+.social-preview {
+  display: grid;
+  gap: 0.45em;
+  margin: var(--space) 0 0.58em;
+}
+.social-row,
+.partner-name,
+.connection,
+.connection button,
+.privacy {
+  display: flex;
+  align-items: center;
+}
+.social-row,
+.partner-name {
+  background: #ffffffde;
+  gap: 0.76em;
+  text-align: left;
+  width: 100%;
+  border-radius: 0.8em;
+  border: 1px solid transparent;
+  padding: 0.68em 0.92em;
+  line-height: 1.28;
+}
+.social-row:hover,
+.partner-name:hover {
+  background: white;
+  border-color: var(--blue);
+}
+.social-row em {
+  font-weight: 760;
+  color: var(--blue, #b5cafa);
+  font-style: normal;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.55em;
+}
+.social-row span,
+.partner-name b,
+.connection b {
+  flex: 1;
+  min-width: 0;
+}
+.social-row b,
+.partner-name b,
+.circle-person b,
+.connection b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.social-row small {
+  display: block;
+  color: #344a6e;
+  margin-top: 0.17em;
+  font-size: 0.8em;
+}
+.social-row strong {
+  color: var(--blue, #c7e3ff);
+  font-size: 1.26em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.partner-name {
+  margin: var(--space) 0 0.45em;
+  padding: 0.57em 0.8em;
+  max-width: 24em;
+}
+.partner-name b {
+  font-size: 1.4em;
+  font-weight: 820;
+  color: var(--blue);
+}
+.contact-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.55em;
+  height: 2.55em;
+  border-radius: 50%;
+  font-weight: 820;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  background: #6042cf;
+  box-shadow:
+    inset 0 0 0 0.14em #fff7,
+    0 0.17em 0.44em #1424541c;
+}
+.tone-0 {
+  background: #1b5bcd;
+}
+.tone-1 {
+  background: #a0366c;
+}
+.tone-2 {
+  background: #00867c;
+}
+.tone-3 {
+  background: #a64e18;
+}
+.tone-4 {
+  background: #7040bc;
+}
+.privacy {
+  gap: 0.4em;
+  flex: none;
+  white-space: nowrap;
+}
+.story-tools .privacy[aria-pressed='true'] {
+  background: #183aa8;
+}
+.circle-caption {
+  margin-top: 0.7em;
+  font-weight: 660;
+}
+.circle-caption b {
+  color: var(--blue);
+}
+.circle-map {
+  position: relative;
+  width: 100%;
+  height: min(38vh, 17em);
+  background: #ffffffbd;
+  border: 1px solid #fff;
+  border-radius: 1em;
+  margin: 0.75em 0 0.3em;
+}
+#story .circle-map svg,
+.circle-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.circle-map line {
+  stroke: #8758dd;
+  opacity: 0.5;
+}
+.circle-map .spoke {
+  stroke: #6843c3;
+  opacity: 0.44;
+}
+.circle-map .bridge {
+  stroke: #217da9;
+  opacity: 0.55;
+}
+.circle-person {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 31%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14em;
+  font-size: 0.83em;
+  line-height: 1.16;
+}
+.circle-person span {
+  display: flex;
+  gap: 0.25em;
+  font-size: 0.91em;
+  padding: 0.18em 0.49em;
+  border-radius: 0.54em;
+  max-width: 100%;
+  background: #fff;
+  color: #35466e;
+  font-weight: 650;
+  align-items: center;
+  box-shadow: 0 0.14em 0.35em #20125610;
+}
+.circle-person b {
+  color: #122858;
+}
+.circle-person.hub i {
+  font-size: 1.29em;
+  box-shadow:
+    0 0 0 0.28em #b8a8ff63,
+    inset 0 0 0 0.1em #fff;
+}
+.circle-person:enabled:hover i {
+  outline: 2px solid #7153e7;
+  outline-offset: 2px;
+}
+.solo-bars {
+  display: grid;
+  gap: 0.3em;
+  margin: var(--space) 0 0.3em;
+}
+.solo-bars > * {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 6em minmax(0, 1fr) 4em 4.8em;
+  gap: 0.64em;
+  text-align: right;
+  padding: 0.41em 0.8em;
+  line-height: 1.18;
+  font-weight: 650;
+  font-size: 0.92em;
+}
+.solo-bars > div {
+  color: #41557b;
+  white-space: nowrap;
+  font-size: 0.91em;
+}
+.solo-bars button {
+  background: #ffffffcf;
+  border-radius: 0.62em;
+}
+.solo-bars button:enabled:hover {
+  box-shadow: 0 0 0 1px var(--blue);
+  background: #fff;
+}
+.solo-bars span {
+  text-align: left;
+}
+.solo-bars small {
+  font-size: 1em;
+  color: inherit;
+}
+.solo-bars i {
+  display: block;
+  height: 0.5em;
+}
+.solo-bars button i {
+  border-radius: 1em;
+  background: #d9e3f4;
+  overflow: hidden;
+}
+.solo-bars em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}
+.solo-bars button[data-size='0'] em {
+  background: #7353d4;
+}
+.solo-bars button:disabled {
+  opacity: 0.64;
+  cursor: default;
+}
+.social-dialog .guide-head > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.social-dialog .guide-head .privacy {
+  font-size: 0.87em;
+  padding: 0.68em 0.92em;
+  background: #24395b;
+  border-radius: 3em;
+  font-weight: 650;
+}
+.privacy svg {
+  width: 1.22em;
+  height: 1.22em;
+}
+#guide.social-dialog:has(.social-list) {
+  width: min(650px, 94vw);
+}
+.social-dialog .guide-head p {
+  color: #bed1f5;
+  margin-top: 0.35em;
+}
+.social-search,
+.social-list,
+.network-panel {
+  padding: 0 1.65em 1.2em;
+  margin-top: 0;
+}
+.social-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+}
+.social-list .social-row {
+  background: #1c2b49;
+}
+.social-list .social-row:hover,
+.connection button:hover,
+.network-home:hover,
+.return-link:hover,
+.social-more:hover {
+  background: #304871;
+}
+.social-list .social-row small {
+  color: #c0d0ef;
+}
+.network-panel {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 1.25em;
+  align-items: start;
+}
+.network-panel > div:first-child {
+  position: sticky;
+  top: 8.7em;
+}
+.network-panel .circle-map {
+  margin-top: 0;
+  background: #1f3052;
+  border-color: #485689;
+  height: 22em;
+}
+.network-panel .circle-map .bridge {
+  stroke: #6fdfdd;
+}
+.network-panel .circle-map .spoke {
+  stroke: #ad95ff;
+}
+.network-panel p {
+  font-size: 0.9em;
+  color: #c4d2ec;
+  line-height: 1.5;
+}
+.connections {
+  min-width: 0;
+}
+.connection {
+  gap: 0.3em;
+  border-bottom: 1px solid #ffffff24;
+}
+.connection button {
+  gap: 0.7em;
+  min-width: 0;
+  padding: 0.6em 0.38em;
+  border-radius: 0.53em;
+  flex: 1;
+}
+.connection button:last-child {
+  flex: none;
+  color: #b9daff;
+  font-weight: 680;
+  white-space: nowrap;
+}
+.connection i {
+  font-size: 0.81em;
+}
+.connection b {
+  text-align: left;
+}
+.return-link,
+.network-home,
+.social-more {
+  background: #25395c;
+  display: inline-flex;
+  font-weight: 670;
+  padding: 0.54em 1em;
+  border-radius: 2em;
+  margin-bottom: 0.8em;
+  font-size: 0.91em;
+}
+.return-link {
+  margin-left: 1.65em;
+}
+.social-more:not([hidden]) {
+  display: flex;
+  margin: 0 auto 1.6em;
+}
+.social-more[hidden] {
+  display: none;
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  .story-tools .privacy span {
+    display: none;
+  }
+  #story .privacy svg {
+    display: block;
+  }
+  .social-page .circle-map {
+    height: clamp(195px, 29svh, 19em);
+  }
+  .social-page .social-row {
+    font-size: 0.95em;
+  }
+  .social-page .sheet > div {
+    padding: 0.64em;
+  }
+  .social-page .note {
+    font-size: 0.83em;
+  }
+  .social-row {
+    gap: 0.54em;
+    padding: 0.6em 0.72em;
+  }
+  .solo-bars > * {
+    gap: 0.35em;
+    grid-template-columns: 5.7em minmax(0, 1fr) 3.9em 4.6em;
+  }
+}
+@media (max-width: 680px) {
+  .social-dialog .privacy span {
+    display: none;
+  }
+  .social-dialog .guide-head .privacy {
+    font-size: 1em;
+    padding: 0.68em;
+  }
+  .social-dialog .guide-head {
+    gap: 0.45em;
+  }
+  .network-panel {
+    display: block;
+  }
+  .network-panel > div:first-child {
+    position: static;
+  }
+  .network-panel .circle-map {
+    height: 18em;
+  }
+  .social-search,
+  .social-list,
+  .network-panel {
+    padding: 0 1em 1em;
+  }
+  .social-list .social-row {
+    font-size: 0.9em;
+  }
+  .network-home {
+    margin-top: 0.8em;
+  }
+  .return-link {
+    margin-left: 1em;
+  }
+  .social-row strong {
+    font-size: 1.15em;
+  }
+  .social-preview {
+    margin: 0.75em 0 0.32em;
+  }
+  .partner-name {
+    margin: 0.76em 0 0.45em;
+  }
+}
+@media (max-width: 350px) {
+  .social-page .circle-map {
+    font-size: 0.91em;
+  }
+}

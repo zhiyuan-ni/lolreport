@@ -1,0 +1,145 @@
+/* The overview ribbon shares its columns with the compact chapter links. */
+.persona-banner, .persona-open, .persona-actions, .persona-poster, .persona-intro h3 {
+  display: flex;
+  align-items: center;
+}
+.persona-banner {
+  gap: clamp(18px, 3.5vw, 60px);
+  padding-block: 1.3em;
+  color: #f4f8ff;
+  border-bottom: 1px solid var(--hairline);
+  font-size: clamp(14px, 1.13vw, 20px);
+}
+.persona-open {
+  --seal-size: 3.6em;
+  gap: .9em;
+  text-align: left;
+  min-height: 48px;
+}
+.persona-open b { display: block; font-size: 1.28em; }
+.persona-open small { font-size: .84em; color: var(--trim); }
+.persona-open svg:last-child, .traits button > svg, .axis-row svg, .persona-poster svg {
+  color: var(--accent);
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.persona-open:hover b { color: var(--accent); }
+.traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2em;
+}
+.traits button {
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: .93em 0;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+  color: #f2f6ff;
+  line-height: 1.38;
+}
+.traits button:only-child { grid-column: 1 / -1; }
+.traits span { min-width: 0; overflow-wrap: anywhere; }
+.traits b { font-weight: 625; }
+.traits small { display: block; color: var(--mist); font-size: .86em; }
+.traits strong { margin-left: auto; font-size: 1.08em; color: var(--accent); white-space: nowrap; }
+.traits button > svg, #story .traits button > svg, .axis-row svg {
+  width: 1.05em;
+  color: #faf6ea91;
+  transition: transform .18s;
+}
+.traits button:hover, button.axis-row:hover { color: var(--accent); background: #ffffff09; }
+.traits button:hover > svg, #story .traits button:hover > svg, .axis-row:hover svg {
+  transform: translateX(2px);
+  color: var(--accent);
+}
+.persona-banner .traits { flex: 1; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 0; }
+.persona-banner .traits button { border-top: 0; border-left: 1px solid var(--hairline); padding: 0 1.4vw; display: grid; grid-template-columns: 1fr auto; gap: 0 .4em; }
+.persona-banner .traits strong { font-size: 1.28em; grid-row: 2; margin-left: 0; }
+.persona-banner .traits svg { grid-area: 1/2/3/3; }
+#story[data-chapter="personality"] .story-lead h1 { font-size: clamp(36px, 4.65vw, 88px); text-wrap: balance; }
+#story[data-chapter="personality"] .radar-card { padding: 0; margin-top: 0; }
+#story .traits {
+  margin-top: 1.2em;
+  font-size: .87em;
+  column-gap: 1.5em;
+}
+#story .traits button { padding: .85em 0; text-shadow: 0 1px 5px #030816; }
+.persona-actions { justify-content: center; gap: 2em; }
+.persona-poster, #story .persona-actions .text-action {
+  gap: .5em;
+  min-height: 44px;
+  font-size: .9em;
+  color: var(--accent);
+  font-weight: 650;
+}
+.persona-poster:hover { color: white; }
+#guide.profile-notes {
+  width: min(840px, 94vw);
+  background: linear-gradient(132deg, color-mix(in srgb, var(--accent) 10%, var(--night)), var(--night) 60%);
+  border: 1px solid color-mix(in srgb, var(--trim) 38%, transparent);
+}
+.profile-notes .guide-top { background: var(--night); }
+.persona-report { padding: .8em 2em 1.3em; }
+.persona-intro { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1em; align-items: center; padding-bottom: .8em; }
+.persona-intro h3 { gap: .7em; color: var(--trim); font-size: 1.18em; }
+.persona-intro p { margin: .7em 0; line-height: 1.7; font-size: 1.08em; text-wrap: pretty; overflow-wrap: anywhere; }
+.persona-intro b { color: var(--accent); }
+.persona-intro .persona-poster {
+  padding: 0 1em;
+  font-size: 1em;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 6px;
+}
+.axis-details { border-top: 1px solid var(--hairline); }
+.axis-details summary { color: var(--trim); padding-block: 1em; font-weight: 650; cursor: pointer; }
+.axis-row {
+  display: grid;
+  grid-template-columns: 6em 4.5em 5.5em 1fr 1.5em;
+  padding: .8em 0;
+  width: 100%;
+  gap: .5em;
+  text-align: left;
+  align-items: center;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.5;
+}
+.axis-row strong { color: var(--accent); }
+.axis-row small, .axis-row span, .axis-details p { color: var(--mist); font-size: .9em; }
+.axis-details p { line-height: 1.6; margin-top: 1em; }
+@media (max-width: 1000px) {
+  .persona-banner { display: block; }
+  .persona-banner .traits { margin-top: 1em; }
+  .persona-banner .traits button { padding-inline: 1.3em; }
+  .persona-banner .traits button:first-child { padding-left: 0; border-left: none; }
+  #story .traits { column-gap: 1em; }
+}
+@media (max-width: 700px) {
+  .persona-banner .traits { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9em 0; }
+  .persona-banner .traits button { padding: 0 .9em; }
+  .persona-banner .traits button:nth-child(odd) { padding-left: 0; border-left: none; }
+  .persona-banner .traits button:nth-child(even) { padding-right: 0; }
+  .persona-intro, .persona-report .traits { grid-template-columns: 1fr; }
+  .persona-report { padding: 1.2em; }
+  .persona-intro { gap: 0; }
+  .persona-intro p { font-size: 1em; }
+  .persona-intro .personality-chart { max-width: 390px; }
+  .persona-intro .persona-poster { padding: 0; border: 0; }
+  .axis-row { grid-template-columns: minmax(0, 1fr) auto auto 1.12em; column-gap: .6em; }
+  .axis-row b { overflow-wrap: anywhere; }
+  .axis-row small { font-size: .82em; }
+  .profile-notes .guide-head h2 { overflow-wrap: anywhere; line-height: 1.1; }
+  .axis-row span { grid-row: 2; grid-column: 1 / -1; }
+  #story .traits button { flex-wrap: wrap; display: grid; grid-template-columns: 1fr auto; gap: 0; }
+  #story .traits strong { grid-row: 2; margin-left: 0; }
+  #story .traits svg { grid-area: 1/2/3/3; }
+  #story[data-chapter="personality"] .story-lead h1 { font-size: clamp(32px, 9.2vw, 52px); }
+  #story[data-chapter="personality"] .chapter { gap: .6em; }
+  .persona-actions { gap: 1.2em; }
+}
+
+#story .story-lead .profile-tags button:hover { color: var(--accent); border-color: var(--accent); }

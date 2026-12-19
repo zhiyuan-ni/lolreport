@@ -1,0 +1,50 @@
+/* Year letter and streak recap. */
+.letter-mark, .year-letter button, .run-chart button, .run-row, .run-row > div {
+  display: flex;
+  align-items: center;
+}
+.letter-mark {
+  justify-content: space-between;
+  padding-bottom: .86em;
+  border-bottom: 1px solid currentColor;
+  color: var(--light);
+  font-size: .79em;
+  font-weight: 780;
+  letter-spacing: .12em;
+}
+#story .letter-mark svg { width: 2em; height: 2em; }
+.year-letter h2 { margin: 1.05em 0 .65em; font-size: 1.38em; line-height: 1.2; }
+.year-letter p { margin: .85em 0; font-size: 1.04em; line-height: 1.68; text-wrap: pretty; }
+.year-letter b, .run-chart button { color: var(--light); }
+.year-letter button, .run-chart button {
+  width: 100%;
+  gap: .85em;
+  text-align: left;
+  border-top: 1px dashed var(--tile-line);
+  padding-top: 1.1em;
+  margin-top: 1.35em;
+}
+.year-letter button span { min-width: 0; }
+.year-letter button small { display: block; font-size: .84em; margin-top: .25em; }
+#story .story-detail :is(.year-letter,.run-chart) small { color: var(--text-muted); opacity: 1; }
+.year-letter button .portrait { flex: none; width: 2.95em; height: 2.95em; border-radius: 50%; }
+.year-letter button svg, .run-chart button svg { margin-left: auto; color: var(--light); }
+.year-letter button:hover b, .run-chart button:hover { text-decoration: underline; }
+.run-row { gap: .7em; justify-content: space-between; margin-block: 1.25em; }
+.run-row b { flex: none; color: #ffa4b4; font-size: 1.23em; }
+.run-row + .run-row b { color: #69ebc1; }
+.run-row > div { gap: .34em; flex-wrap: wrap; justify-content: flex-end; }
+.run-row .portrait { width: clamp(24px, 3.2vw, 58px); height: auto; aspect-ratio: 1; border-radius: 50%; }
+.run-row small { font-weight: 700; }
+.run-chart button { font-weight: 740; }
+@media (min-width: 861px) {
+  #story .chapter:has(.year-letter,.run-chart) { grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: 6%; }
+  #story .chapter:has(.year-letter,.run-chart) h1 { font-size: 3.4em; }
+  #story .chapter:has(.run-chart) .story-lead { padding-top: 12vh; }
+}
+@media (max-width: 480px) {
+  .run-row { gap: .4em; }
+  .run-row > div { gap: .18em; }
+  .run-row b { font-size: 1em; }
+  .year-letter p { font-size: 1em; }
+}

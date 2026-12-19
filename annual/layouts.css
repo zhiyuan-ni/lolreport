@@ -1,0 +1,229 @@
+/* Shared stage. Navigation stays in the same place across short chapters. */
+#story {
+  --veil: color-mix(in srgb, var(--night) 87%, transparent);
+  --glass: color-mix(in srgb, var(--panel) 90%, transparent);
+  --rule: 1px solid #ffffff30;
+  --bottom: max(3.8vh, env(safe-area-inset-bottom));
+}
+#story .story-actions { margin: 0 var(--edge) var(--bottom); }
+#story .paging { bottom: var(--bottom); }
+#story .more:hover { text-decoration: underline; background: transparent; }
+#story .story-lead, .story-detail { min-width: 0; overflow-wrap: anywhere; }
+.story-lead { max-width: min(46%, 34em); }
+.story-detail > :first-child { margin-top: 0; }
+.story-detail > :last-child { margin-bottom: 0; }
+.story-lead > .pick, .story-detail > .pick { margin-top: var(--space); }
+.story-lead .note, .story-detail .note { opacity: .9; }
+.story-lead .figure { font-size: 5.2em; letter-spacing: -.04em; }
+.story-lead .figure span { font-size: .29em; }
+.story-lead .storyline { max-width: 31em; }
+.story-lead .partner-name, .story-lead .pick, .story-lead .board .pick {
+  background: var(--glass);
+  border: var(--rule);
+}
+.story-lead .pick:hover, .story-lead .partner-name:hover { border-color: var(--accent); }
+.story-lead .pick small { color: var(--soft); }
+.story-lead .profile-tags button { background: var(--night); border: var(--rule); }
+.story-detail .statline div { padding-inline: .85em; }
+.story-detail .statline div:first-child { padding-left: 0; }
+
+/* An illustrated lead and a facing panel for dense results. */
+:is(.layout-ranking,.layout-comparison,.layout-record,.layout-collection,.layout-cover:not(.opening)) .chapter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: 7%;
+}
+.chapter:has(.story-detail) .story-lead { max-width: none; }
+:is(.layout-comparison,.layout-collection,.layout-cover,.layout-record) .story-detail:not(:has(.radar-card)) {
+  padding: clamp(18px, 2.2vw, 46px);
+}
+.layout-cover .story-detail:has(.radar-card) { text-align: center; }
+.layout-cover .story-detail .radar-card { background: transparent; border: 0; }
+.layout-cover .story-detail .radar-card:hover { background: #ffffff09; }
+.layout-cover .story-detail .sheet > div { background: none; border-bottom: 1px solid #15243b25; border-radius: 0; }
+.layout-cover:not(.opening) .story-lead h1 { font-size: 4.1em; }
+
+/* Large figures anchor a full-width row of supporting statistics. */
+.layout-number .story-lead .figure { font-size: 9em; line-height: .96; }
+.layout-number .story-lead .figure span { font-size: .21em; }
+.layout-number .story-lead:has(.partner-name) .figure { font-size: 5.4em; }
+.layout-number .story-lead:has(.partner-name) .figure span { font-size: .29em; }
+.layout-number .story-lead:has(.partner-name) + .story-detail { margin-top: 1em; }
+.layout-number .chapter:has(.partner-name) { padding-block: 1.6vh; }
+.layout-number .story-detail { margin-top: 2em; }
+.layout-number .sheet {
+  display: flex;
+  margin: 0;
+  border-block: var(--rule);
+  padding-block: 1em;
+}
+.layout-number .sheet > div {
+  padding: 0 1em;
+  background: none;
+  border-radius: 0;
+  flex: 1;
+  border-left: var(--rule);
+}
+.layout-number .sheet > div:first-child { padding-left: 0; border: none; }
+.layout-number .sheet b { font-size: 2.2em; }
+.layout-number .sheet span { color: var(--soft); }
+.layout-number .ribbon { gap: .55em; }
+.layout-number .ribbon .portrait { width: 3.6em; height: 3.6em; border: var(--rule); }
+
+/* Champion spread. Keep the illustration clear of the equipment row. */
+.layout-hero .story-lead { max-width: min(48%, 34em); }
+.layout-hero .story-lead h1 { font-size: 5.7em; }
+.layout-hero .story-lead > .pick { width: fit-content; padding: 0 1.3em 0 0; border-radius: 4em; }
+.layout-hero .story-lead > .pick .portrait { width: 3.7em; height: 3.7em; border-radius: 50%; border: 2px solid var(--trim); }
+.layout-hero .story-lead > .note { margin-top: 1.8em; }
+.layout-hero .board { margin-top: .65em; }
+
+/* Leaderboards use rank, portrait and result as aligned columns. */
+.layout-ranking .story-detail { padding: 1.35em; }
+.layout-ranking :is(.pick,.social-row,.duo-entry) {
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  border-bottom: var(--rule);
+}
+.layout-ranking :is(.pick,.social-row,.duo-entry):hover { background: var(--panel); }
+.layout-ranking :is(.pick,.social-row,.duo-entry) small { color: var(--soft); }
+.layout-ranking .ranked .pick b { color: var(--soft); font-variant-numeric: tabular-nums; }
+.layout-ranking .social-row:first-child {
+  background: color-mix(in srgb, var(--trim) 12%, transparent);
+  border-left: .18em solid var(--trim);
+}
+.layout-ranking .social-row:first-child em { color: var(--trim); }
+.layout-ranking .ranked .pick .portrait { width: 3em; height: 3em; }
+.layout-ranking .ranked .pick:first-child .portrait { outline: 2px solid var(--trim); }
+.layout-ranking .social-row:first-child:hover { background: var(--panel); }
+.layout-ranking .classes > div { background-image: linear-gradient(var(--line),var(--line)); }
+.layout-ranking .statline div { border-color: var(--line); }
+
+/* Collection previews link directly to the recorded games. */
+.album-preview { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .33em; margin-bottom: 1.3em; }
+.album-preview .portrait { width: 100%; height: auto; aspect-ratio: 1; border-radius: .4em; border: none; }
+.album-preview .portrait.a { background: var(--night); }
+.album-preview button:hover { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: .4em; }
+.layout-collection .story-lead .album-number { font-size: 2em; }
+.layout-collection .class-coverage button { padding: 1.05em; }
+.layout-collection .class-coverage i { height: .44em; }
+
+/* The marker uses the same denominator as the printed yearly win rate. */
+.rate-track { position: relative; margin: 1em 0 1.5em; background: #16245324; height: .65em; border-radius: 1em; }
+.rate-track i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.rate-track em { position: absolute; top: -.32em; bottom: -.32em; border-left: 3px solid var(--ink); }
+.layout-comparison .pair .pick, .layout-comparison .encounter {
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 1.3em .65em;
+}
+.layout-comparison .pair .portrait, .layout-comparison .encounter .portrait { width: 4.4em; height: 4.4em; }
+.layout-comparison .encounter { display: inline-flex; width: 49%; margin-top: 0; vertical-align: top; }
+.layout-comparison .encounter + .encounter { margin-left: 2%; }
+.layout-comparison .encounter strong { margin: 0; }
+
+/* Time can be inspected with a pointer or the arrow keys. */
+.layout-timeline .story-detail { margin-top: 1em; }
+.layout-timeline .story-detail .storyline { display: inline-block; margin: 0 1em 0 0; }
+
+/* Match details read like a scorecard. Multi-record chapters get a larger gallery. */
+.layout-record .gamecard { background: transparent; padding: 0; }
+.layout-record .gamecard .pick { padding-bottom: 1em; border-bottom: 1px dashed #28345555; border-radius: 0; }
+.layout-record .gamecard .pick .portrait { width: 3.5em; height: 3.5em; }
+.layout-record .gamecard .pick span { font-size: 1.28em; }
+.layout-record .gamecard .pick small { font-size: .7em; line-height: 1.55; }
+.layout-record .strip { gap: .5em; margin-top: 1em; }
+.layout-record .strip .portrait { width: 2.55em; height: 2.55em; }
+.layout-record .record-wall button { padding: .8em; }
+
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story:not(.opening) .artwork {
+    left: 0;
+    mask-image: none;
+    background:
+      linear-gradient(180deg, #040810bd, transparent 24%, transparent 52%, var(--night) 99%),
+      linear-gradient(90deg, var(--night), var(--veil) 26%, transparent 79%),
+      var(--art) var(--focus) 24% / cover no-repeat;
+  }
+  #story:is(.layout-number,.layout-timeline) .artwork {
+    mask-image: linear-gradient(black 17%, #000a 47%, transparent 76%);
+  }
+  #story[data-centered]:is(.layout-hero,.layout-record:has(.gamecard),.layout-number:has(.ribbon)) .story-scene .artwork {
+    left: 36%;
+    background:
+      linear-gradient(180deg, #040810ab, transparent 26%, transparent 43%, var(--night) 96%),
+      var(--art) var(--focus) 25% / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 43%);
+  }
+  #story:is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:has(.record-wall,.moment-grid),.layout-cover:not(.opening)) .artwork {
+    left: 29%;
+    right: auto;
+    width: 82%;
+    transform: translateX(calc(-1 * var(--focus)));
+    background:
+      linear-gradient(180deg, #030916a8, transparent 26%, var(--veil) 78%, var(--night)),
+      var(--art) var(--focus) 24% / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 16% 82%, transparent);
+  }
+  :is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:has(.record-wall,.moment-grid),.layout-cover:not(.opening)) .story-lead {
+    padding-top: 16vh;
+    text-shadow: 0 2px 12px #020617aa;
+  }
+  #story:is(.layout-number,.layout-timeline) .story-lead { max-width: 65%; }
+  .layout-record .chapter:has(.record-wall,.moment-grid) { grid-template-columns: minmax(0,.62fr) minmax(0,1.15fr); gap: 4%; }
+  .layout-record .chapter:has(.gamecard) { display: block; }
+  .layout-record .chapter:has(.gamecard) .story-lead { max-width: 62%; }
+#story.layout-record .story-detail:has(.gamecard) { margin-top: 1.8em; padding: 1em 1.35em; }
+  .layout-record .gamecard {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    align-items: center;
+    gap: .6em 2em;
+  }
+  .layout-record .gamecard .pick { grid-row: span 2; padding: 0; border: 0; }
+  .layout-record .gamecard .pick small { color: var(--soft); }
+  .layout-record .strip { margin: 0; }
+  .layout-record .strip .portrait { width: 2.25em; height: 2.25em; }
+  .layout-record .story-detail .storyline { font-size: 1em; margin-top: 1.2em; }
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  #story { --bottom: max(16px, env(safe-area-inset-bottom)); }
+  #story .chapter { display: block; margin-top: clamp(106px, 24svh, 52vw); padding-bottom: 1.5em; }
+  #story.opening .chapter { margin-top: clamp(122px, 29svh, 67vw); }
+  #story .story-lead { max-width: none; }
+  #story .story-detail { margin-top: 1.35em; }
+  #story:not(.opening) .artwork { background: var(--night); mask-image: linear-gradient(black 29%, transparent 88%); }
+  #story .paging { right: var(--edge); }
+  .paging span { font-size: .92em; }
+  .layout-hero .story-lead h1 { font-size: 4.1em; }
+  .layout-cover:not(.opening) .story-lead h1 { font-size: 2.9em; }
+  .story-lead .figure { font-size: 4.1em; }
+  .layout-number .story-lead .figure { font-size: 6.4em; }
+  .layout-number .sheet { display: grid; row-gap: 1.3em; }
+  .layout-number .sheet > div:nth-child(4) { padding-left: 0; border: none; }
+  .layout-number .ribbon .portrait { width: 2.8em; height: 2.8em; }
+  .layout-collection .story-lead .album-number { font-size: 1.5em; }
+  .layout-record .strip .portrait { width: 2.12em; height: 2.12em; }
+  .story-detail .statline div { padding-inline: .54em; }
+  .layout-ranking .ranked .pick .portrait { width: 2.4em; height: 2.4em; }
+  .story-detail:has(.record-wall,.moment-grid) { padding: .5em; }
+  #story .story-actions { gap: .6em; }
+  #story .forward { padding: 0 1.2em; }
+  .reading .privacy-notice { top: 5em; bottom: auto; }
+}
+@media (max-width: 560px) {
+  #story .paging { position: static; padding: 0 var(--edge) var(--bottom); }
+  #story .story-actions { margin-bottom: 1.2em; }
+  #story .story-detail { padding: .9em; }
+  #story .story-detail:has(.record-wall,.moment-grid) { padding: .45em; }
+  .layout-collection .class-coverage button { padding: .72em .55em; }
+  .layout-record .record-wall button { padding: .58em .42em; }
+  .layout-record .strip span { min-width: 0; width: 100%; }
+  .layout-record .strip { gap: .36em; }
+  .layout-number .sheet b { font-size: 1.62em; }
+  .layout-number .sheet > div { padding: 0 .45em; }
+  .layout-hero .board:not(.ranked) .pick { flex-direction: row; align-items: center; }
+}

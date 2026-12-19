@@ -1,0 +1,385 @@
+/* A champion's profile keeps the current year, mode and story underneath it. */
+.history-hero-actions, .history-hero-actions [data-memoir] { display: flex; align-items: center; gap: .75em; flex-wrap: wrap; }
+.history-hero-actions { margin-top: 1em; }
+.history-hero-actions [data-preview-hero] { margin: 0; }
+.history-hero-actions [data-memoir] {
+  color: #ffe0aa;
+  background: #101729bf;
+  padding: .5em .85em;
+  font-size: .9em;
+  border: 1px solid #fbd48a8a;
+  border-radius: .5em;
+}
+.history-hero-actions [data-memoir]:hover { border-color: #ffde98; }
+.history-hero-actions [data-memoir] svg { width: 1.15em; }
+#memoir, #memoir-extra {
+  --brass: #f3cf92;
+  --seam: 1px solid #ecd6ad36;
+  --quiet: #bbc8da;
+  font-size: 16px;
+  color: #f9f8f2;
+  background: #0a1422;
+  scrollbar-color: #425570 #0a1422;
+  scrollbar-width: thin;
+}
+#memoir {
+  width: 100%; height: 100%; max-height: none; max-width: none;
+  margin: 0; inset: 0; border: 0; border-radius: 0;
+  overflow: hidden;
+  --edge: clamp(24px, 4.8vw, 100px);
+}
+#memoir[open] { display: flex; flex-direction: column; }
+#memoir::backdrop { background: #07101f; }
+#memoir button, #memoir-extra button { touch-action: manipulation; }
+.memoir-head, .memoir-rail {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  background: #091221;
+  padding: 0 var(--edge);
+  flex: none;
+}
+.memoir-head { border-bottom: var(--seam); min-height: clamp(68px, 9.5vh, 105px); }
+.memoir-head b, .memoir-tabs, .memoir-tools, .memoir-poses, .memoir-poses button:not([hidden]),
+.memoir-copy h3, .memoir-links, .memoir-links button, .memoir-rail button, .memoir-choices,
+.memoir-faces, .memoir-identity, .memoir-identity button, .memoir-extra-head,
+.memoir-peaks :is(span,small), .memoir-find, .memoir-roster button {
+  display: flex; align-items: center;
+}
+.memoir-head b { gap: .62em; font-size: clamp(16px,1.43vw,25px); letter-spacing: .04em; color: var(--brass); }
+.memoir-head b svg { width: 1.38em; height: 1.38em; stroke-width: 1.45; }
+.memoir-tabs { gap: clamp(22px, 3.2vw, 64px); align-self: stretch; }
+.memoir-tabs button {
+  position: relative;
+  height: 100%;
+  color: var(--quiet);
+  font-size: clamp(15px,1.23vw,21px);
+  font-weight: 580;
+}
+.memoir-tabs button:is(:hover,[aria-current]) { color: #ffdea4; }
+.memoir-tabs button[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0; height: 2px;
+  background: var(--brass);
+  box-shadow: 0 -3px 14px #fad78e66;
+}
+.memoir-tools { justify-content: flex-end; gap: .65em; }
+.memoir-tools button, .memoir-close, .memoir-choices [data-memoir-shift] {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+  border-radius: 50%; border: var(--seam); color: #f2e7d4;
+}
+.memoir-tools button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: transparent; box-shadow: none; }
+.memoir-tools button:hover, .memoir-close:hover, .memoir-choices [data-memoir-shift]:hover { color: var(--brass); border-color: currentColor; }
+.memoir-tools svg, .memoir-close svg, .memoir-rail svg, .memoir-links svg, .memoir-identity button svg,
+.memoir-peaks svg, .memoir-dates svg, .memoir-extra-head svg { width: 1.24em; height: 1.24em; flex: none; }
+.memoir-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #426085 #091322;
+  background:
+    radial-gradient(ellipse at 74% 40%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 60%),
+    linear-gradient(120deg,#09101e,var(--night) 53%,#12243b);
+}
+.memoir-scene {
+  display: grid;
+  min-height: 100%;
+  grid-template-columns: 48% 52%;
+  position: relative; isolation: isolate;
+  align-items: center;
+  overflow: clip;
+}
+.memoir-visual { position: absolute; inset: 0 0 0 44%; z-index: -1; }
+.memoir-scene[data-art] .memoir-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1% 0 -25%;
+  background: linear-gradient(0deg,#060c1db8,transparent 30%), var(--scene) var(--crop) 29% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #0003 13%, #000 47%);
+}
+.memoir-scene[data-live] .memoir-visual::before { opacity: .14; }
+.memoir-visual .mode-scenery {
+  position: absolute;
+  width: min(151%, 130svh);
+  left: 49%; top: 50%; transform: translate(-50%, -50%);
+  color: var(--accent);
+  opacity: .2;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 74%);
+}
+.memoir-scene[data-live] .mode-scenery { opacity: .64; }
+.memoir-seal {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  display: grid; justify-items: center; align-content: center;
+  width: min(45%,36svh); aspect-ratio: 1;
+  border: 1px solid var(--brass); border-radius: 50%;
+  outline: 1px dashed #f3cf92a1; outline-offset: 10px;
+  color: var(--brass); background: radial-gradient(#28425b,#091221);
+  box-shadow: 0 0 0 18px #edc7810a,0 0 75px #ffdb8830;
+}
+.memoir-seal svg { width: 27%; height: auto; stroke-width: 1; }
+.memoir-seal b { font-size: clamp(24px, min(5vw,7svh),80px); }
+.memoir-actor { position: absolute; inset: 0; pointer-events: none; }
+.memoir-actor .champion-canvas { width: 120%; height: 100%; left: -10%; top: -1%; }
+:root[data-motion=on] .memoir-scene[data-live]:has([data-memoir-pose]:not([hidden])) .champion-canvas { height: 94%; }
+.memoir-poses { display: none; }
+:root[data-motion=on] .memoir-scene[data-live] .memoir-poses {
+  display: flex;
+  position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%);
+  border: var(--seam); border-radius: 3em;
+  padding: 4px; background: #06101ecc; white-space: nowrap;
+}
+.memoir-poses button:not([hidden]) { gap: .4em; border-radius: 2em; font-size: .88em; padding: .55em 1em; }
+.memoir-poses svg { width: 1.15em; height: 1.15em; }
+.memoir-poses [aria-pressed=true] { color: var(--brass); background: #edd28d1a; box-shadow: none; }
+.memoir-poses button:hover { color: #ffd890; }
+.memoir-copy {
+  grid-column: 1;
+  margin: 2.2em 0 2.2em clamp(36px,7vw,175px);
+  font-size: clamp(16px, min(1.47vw, 2.5svh), 27px);
+  overflow-wrap: anywhere;
+}
+.memoir-kicker { color: var(--accent); font-size: .83em; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.memoir-copy h2 {
+  margin: .23em 0;
+  font-size: clamp(42px,min(7.7vw,13svh),150px);
+  line-height: 1.08; font-weight: 800;
+  letter-spacing: -.035em; text-wrap: balance;
+  color: #fff7e2; text-shadow: 0 5px 35px #0e162a6b;
+}
+.memoir-copy h2:lang(zh-CN) { letter-spacing: -.015em; }
+.memoir-copy h2[data-long] { font-size: clamp(32px, min(5.8vw,10svh),116px); }
+.memoir-copy h3 { margin: 0; gap: .47em; font-size: 1.42em; color: var(--brass); }
+.memoir-copy h3 svg { width: 1em; height: 1em; stroke-width: 1.6; }
+.memoir-copy p { margin: .76em 0 0; color: #dde4ee; font-size: 1.02em; line-height: 1.65; text-wrap: pretty; }
+.memoir-metrics {
+  display: flex; align-items: flex-start; flex-wrap: wrap; gap: .75em min(2.6vw, 2.6em); padding: 1.12em 0;
+  margin: 1.7em 0;
+  background: linear-gradient(90deg,#fbd89387,transparent) top left / 100% 1px no-repeat,
+              linear-gradient(90deg,#fbd89345,transparent) bottom left / 100% 1px no-repeat;
+}
+.memoir-metrics button { text-align: left; white-space: nowrap; }
+.memoir-metrics strong { display: block; font-size: 1.8em; line-height: 1.24; color: #fff3da; letter-spacing: -.025em; }
+.memoir-metrics span { display: block; color: var(--quiet); font-size: .84em; margin-top: .2em; }
+.memoir-metrics button:hover :is(strong,span) { color: var(--accent); }
+.memoir-links { gap: .9em 1.36em; flex-wrap: wrap; }
+.memoir-links button { gap: .65em; }
+.memoir-log {
+  background: linear-gradient(115deg,#ffe9b7,#eab862);
+  color: #221909; padding: .83em 1.35em; font-size: .92em; font-weight: 740;
+  border-radius: .36em; box-shadow: 0 8px 26px #e6b95918;
+}
+.memoir-log:hover { filter: brightness(1.1); }
+.memoir-range { color: var(--quiet); font-size: .81em; }
+.memoir-range:hover, .memoir-identity button:hover { color: var(--brass); }
+.memoir-rail { min-height: clamp(84px, 12.7svh, 142px); border-top: var(--seam); }
+.memoir-rail button { justify-content: center; }
+.memoir-index { gap: .6em; color: var(--brass); justify-self: start; font-size: 1em; min-height: 44px; }
+.memoir-index span { color: #eeebdf; }
+.memoir-index:hover span { color: var(--brass); }
+.memoir-rail > span { justify-self: end; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.memoir-choices { gap: 1.1em; }
+.memoir-faces {
+  position: relative; gap: clamp(8px,1vw,18px);
+  padding: 11px 6px; overflow-x: auto; scrollbar-width: none;
+  max-width: 55vw; scroll-snap-type: x proximity;
+}
+.memoir-faces button {
+  width: clamp(42px,4vw,70px); aspect-ratio: 1; position: relative;
+  border-radius: 50%; box-shadow: 0 0 0 1px #e9d8b15c; padding: 3px; flex: none;
+  scroll-snap-align: center;
+}
+.memoir-faces button:is(:hover,[aria-current]) { box-shadow: 0 0 0 2px var(--brass),0 0 1em #d9b67040; }
+.memoir-faces button[aria-current]::before {
+  content: ''; position: absolute; width: 7px; height: 7px;
+  top: -5px; background: var(--brass); transform: rotate(45deg);
+}
+.memoir-faces .portrait { width: 100%; height: auto; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: none; }
+.memoir-faces button:not([aria-current],:hover) .portrait { opacity: .72; }
+
+.memoir-panel { position: relative; min-height: 100%; isolation: isolate; display: flex; }
+.memoir-panel[data-art]::before {
+  content: ''; pointer-events: none; position: absolute; z-index: -1;
+  inset: 0 0 0 34%;
+  background: var(--scene) var(--crop) 25% / cover no-repeat;
+  opacity: .13; mask-image: linear-gradient(90deg, transparent, black);
+}
+.memoir-content { margin: auto; width: min(1120px,90%); padding: 1.65em 0; min-width: 0; }
+.memoir-identity { gap: .8em; margin-bottom: 1.6em; padding-bottom: 1.25em; border-bottom: var(--seam); }
+.memoir-identity .portrait { width: 3.2em; height: 3.2em; border: 1px solid var(--brass); }
+.memoir-identity h2 { font-size: 1.75em; overflow-wrap: anywhere; }
+.memoir-identity small { color: var(--quiet); font-size: .93em; }
+.memoir-identity button { margin-left: auto; gap: .4em; flex: none; padding: .5em 0; color: var(--brass); }
+.memoir-peaks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(30%,20em),1fr)); gap: 1em; }
+.memoir-peaks button {
+  position: relative; text-align: left; padding: clamp(14px,2.4svh,30px) 1.6em;
+  background: linear-gradient(115deg,#182c43e0,#07132296);
+  border: var(--seam); border-radius: .65em; color: #ffefd5;
+}
+.memoir-peaks button:hover { border-color: var(--brass); background: #16283f; }
+.memoir-peaks span { gap: .65em; color: #e4ecfc; }
+.memoir-peaks span svg { color: var(--brass); }
+.memoir-peaks strong { display: block; font-size: clamp(28px,min(3vw,4.7svh),54px); margin: .1em 0; }
+.memoir-peaks small { justify-content: space-between; color: var(--quiet); font-size: .9em; }
+.memoir-peaks button:hover small { color: var(--brass); }
+.memoir-timeline {
+  display: grid; align-items: center;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  gap: 6%; margin: min(5vh,3em) 0;
+}
+.memoir-chart h3 { margin: 0; color: var(--brass); font-weight: 600; }
+.memoir-chart > div {
+  display: grid; grid-template-columns: repeat(12,minmax(0,1fr));
+  height: clamp(144px,27svh,270px); margin: 2.4em 0 1.9em;
+  border-bottom: var(--seam);
+  background: repeating-linear-gradient(#ffffff16 0 1px, transparent 1px 25%);
+}
+.memoir-chart button { color: #dae3ef; font-size: .88em; height: 100%; line-height: 1.5; white-space: nowrap; }
+.memoir-chart button:disabled { opacity: .42; cursor: default; }
+.memoir-chart span { display: flex; align-items: flex-end; justify-content: center; height: 100%; margin-bottom: .7em; }
+.memoir-chart i {
+  font-style: normal;
+  position: relative; display: block; width: 48%;
+  background: linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,transparent));
+  border-radius: 2px 2px 0 0;
+}
+.memoir-chart button:enabled i { min-height: 3px; }
+.memoir-chart b { position: absolute; left: 50%; bottom: calc(100% + .26em); transform: translateX(-50%); }
+.memoir-chart button:enabled:hover i { color: var(--brass); background: var(--brass); }
+.memoir-dates button {
+  display: grid; grid-template-columns: 1fr 1.5fr auto; text-align: left; position: relative;
+  padding: 1.1em 0 1.55em 1.7em; gap: .8em; align-items: center;
+  width: 100%; line-height: 1.4;
+}
+.memoir-dates button::before, .memoir-dates button::after {
+  content: ''; position: absolute; left: .34em; top: 50%; height: 100%;
+  border-left: var(--seam);
+}
+.memoir-dates button:last-child::before { display: none; }
+.memoir-dates button::after {
+  height: .6em; width: .6em; transform: translate(-50%,-50%) rotate(45deg);
+  border: 1px solid var(--brass); background: #1b2535;
+}
+.memoir-dates button:hover::after { background: var(--brass); }
+.memoir-dates b, .memoir-dates button:hover { color: var(--brass); }
+#memoir-extra { width: min(930px,94vw); max-height: 88svh; border: var(--seam); }
+#memoir-extra::backdrop { background: #030916bf; backdrop-filter: blur(9px); }
+.memoir-extra-head {
+  position: sticky; top: 0; z-index: 1; background: #0a1422; border-bottom: var(--seam);
+  justify-content: space-between; gap: 1em; padding: 1em 1.5em;
+}
+.memoir-extra-head h2 { overflow-wrap: anywhere; font-size: 1.36em; }
+.memoir-extra-head [data-memoir-reset] { display: inline-flex; gap: .45em; align-items: center; font-size: .72em; color: var(--brass); margin-right: 1em; }
+.memoir-find { justify-content: space-between; gap: 1em; padding: 1.2em 1.5em 0; }
+.memoir-find input { flex: 1; min-width: 0; max-width: 420px; }
+.memoir-roster, #memoir-extra .highlight-list { padding: 1.4em; }
+.memoir-roster { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(180px,100%),1fr)); gap: .75em; }
+.memoir-roster button { gap: .75em; text-align: left; padding: .6em; border: var(--seam); border-radius: .5em; overflow-wrap: anywhere; }
+.memoir-roster button[aria-current], .memoir-roster button:hover { border-color: var(--brass); color: var(--brass); }
+.memoir-roster .portrait { width: 2.9em; height: 2.9em; }
+:root[data-motion=on] :is(.memoir-copy,.memoir-content) { animation: memoir-arrival .46s var(--settle) backwards; }
+@keyframes memoir-arrival { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 1080px) {
+  #memoir { --edge: 2.7vw; }
+  .memoir-head b { font-size: 15px; }
+  .memoir-head b svg { width: 1.1em; height: 1.1em; }
+  .memoir-tabs { gap: 2.15vw; }
+  .memoir-copy { margin-left: 4.5vw; }
+  .memoir-metrics { gap: 1.8vw; }
+  .memoir-metrics strong { font-size: 1.53em; }
+  .memoir-choices { gap: .5em; }
+  .memoir-tools button, .memoir-choices [data-memoir-shift] { width: 38px; height: 38px; }
+}
+@media (max-width: 860px) {
+  #memoir, #memoir-extra { font-size: 14px; }
+  .memoir-head { grid-template-columns: 1fr auto; padding: .7em 4vw 0; row-gap: .25em; }
+  .memoir-tabs { grid-column: 1/-1; grid-row: 2; justify-content: space-between; width: min(100%,560px); margin: auto; gap: .5em; height: 44px; }
+  .memoir-tabs button { font-size: 1em; }
+  .memoir-metrics strong { font-size: 1.32em; }
+  .memoir-rail { display: flex; gap: 1em; min-height: 72px; }
+  .memoir-rail > span { display: none; }
+  .memoir-choices { flex: 1; min-width: 0; justify-content: center; }
+  .memoir-faces { max-width: none; }
+  .memoir-peaks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memoir-timeline { display: block; }
+  .memoir-chart > div { height: min(20svh, 165px); margin-bottom: 3.6em; }
+  .memoir-dates button { padding-block: .9em; }
+}
+@media (min-width: 560px) and (max-height: 520px) {
+  .memoir-head { grid-template-columns: 1fr auto; min-height: 50px; padding: 0 3vw; }
+  .memoir-head b { display: none; }
+  .memoir-tabs { grid-column: 1; grid-row: 1; margin: 0; height: auto; width: min(100%,520px); }
+  .memoir-tools { margin-left: 1.3em; }
+  .memoir-copy { margin-block: 1em; font-size: 13px; }
+  .memoir-copy h2 { font-size: 2.55em; }
+  .memoir-copy h2[data-long] { font-size: 2em; }
+  .memoir-copy h3 { font-size: 1.2em; }
+  .memoir-copy p { margin-top: .35em; line-height: 1.36; }
+  .memoir-metrics { margin-block: .72em; padding-block: .58em; }
+  .memoir-links { gap: .45em; }
+  .memoir-log { padding: .6em .8em; }
+  .memoir-poses button:not([hidden]) { padding: .38em .7em; }
+  .memoir-rail { min-height: 58px; }
+  .memoir-faces button { width: 36px; }
+}
+@media (max-width: 559px), (max-width: 700px) and (min-height: 521px), (max-aspect-ratio: 9/10) {
+  .memoir-scene { display: flex; flex-direction: column; justify-content: center; }
+  .memoir-visual { position: relative; inset: auto; width: 100%; flex: 1; min-height: clamp(190px,33svh,470px); }
+  .memoir-scene[data-art] .memoir-visual::before {
+    inset: 0;
+    background-position: center, var(--crop) 23%;
+    mask-image: linear-gradient(180deg,black 56%,transparent);
+  }
+  .memoir-visual .mode-scenery { width: 100%; }
+  .memoir-actor .champion-canvas { left: 0; width: 100%; top: 0; }
+  :root[data-motion=on] .memoir-scene[data-live]:has([data-memoir-pose]:not([hidden])) .champion-canvas { height: 88%; }
+  :root[data-motion=on] .memoir-scene[data-live] .memoir-poses { bottom: 1.5%; }
+  .memoir-poses button:not([hidden]) { padding: .4em .8em; }
+  .memoir-copy { width: min(92%,520px); margin: .85em 0 1.38em; text-align: center; }
+  .memoir-copy h2 { font-size: clamp(34px,10.5vw,62px); margin: .18em 0; }
+  .memoir-copy h2[data-long] { font-size: clamp(30px,8.5vw,57px); }
+  .memoir-copy h3 { font-size: 1.19em; }
+  .memoir-copy h3, .memoir-links, .memoir-metrics { justify-content: center; }
+  .memoir-copy p { margin-top: .55em; font-size: .92em; line-height: 1.48; }
+  .memoir-metrics { gap: .75em 4.45vw; margin: 1em 0; padding: .85em 0; border-top: var(--seam); border-bottom: var(--seam); background: none; }
+  .memoir-metrics button { text-align: center; }
+  .memoir-metrics strong { font-size: clamp(17px,5.25vw,25px); }
+  .memoir-metrics span { font-size: .77em; }
+  .memoir-log { padding: .7em 1em; }
+  .memoir-links { gap: .68em; }
+  .memoir-range { font-size: .78em; }
+}
+@media (max-width: 540px) {
+  .memoir-rail { gap: .6em; }
+  .memoir-index { gap: .4em; padding: 0 4px; }
+  .memoir-index span { display: none; }
+  .memoir-faces button { width: 40px; }
+  .memoir-head b { font-size: 1.04em; }
+  .memoir-tools { gap: .38em; }
+  .memoir-tools button { width: 34px; height: 34px; }
+  .memoir-identity { flex-wrap: wrap; gap: .2em .6em; padding-bottom: 1em; margin-bottom: 1em; }
+  .memoir-identity small { order: 4; width: 100%; }
+  .memoir-identity .portrait { width: 2.6em; height: 2.6em; }
+  .memoir-identity h2 { font-size: 1.4em; max-width: 50%; }
+  .memoir-content { padding: 1em 0; }
+  .memoir-peaks { gap: .65em; }
+  .memoir-peaks button { padding: 1em .82em; }
+  .memoir-peaks strong { font-size: clamp(20px,6.6vw,32px); }
+  .memoir-peaks span { font-size: .9em; gap: .42em; }
+  .memoir-chart button { font-size: 2.65vw; }
+  .memoir-extra-head { padding: .75em 1em; }
+  .memoir-find { padding: 1em .9em 0; }
+  .memoir-roster, #memoir-extra .highlight-list { padding: .9em; }
+  .memoir-roster { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55em; }
+  .memoir-roster .portrait { width: 2.25em; height: 2.25em; }
+}
+@media (max-width: 420px) {
+  .memoir-tabs button { font-size: clamp(12px,3.35vw,14px); }
+  .memoir-tabs button:lang(zh-CN) { font-size: 14px; }
+  .memoir-copy { margin-block: .65em 1em; }
+}

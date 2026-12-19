@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LOLReport</title>
+<meta name="description" content="LOLReport is an independent project and is not endorsed by Riot Games.">
+<link rel="icon" href="data:image/webp;base64,__PORO__">
+<style>
+@font-face{font-family:Outfit;src:url(data:font/woff2;base64,__FONT__) format('woff2');font-weight:100 900;font-display:swap}
+:root{--cover:url(data:image/webp;base64,__COVER__)}
+__STYLE__
+__STORY_STYLE__
+__FEATURES__
+__SOCIAL_STYLE__
+__CELEBRATION__
+__LAB_STYLE__
+__OVERVIEW_STYLE__
+__THEMES_STYLE__
+__LAYOUTS_STYLE__
+__EXPLORER_STYLE__
+__NARRATIVE_STYLE__
+__CEREMONY_STYLE__
+__POSTERS_STYLE__
+__SHARE_STYLE__
+__MOTION_STYLE__
+__AUDIO_STYLE__
+__PROLOGUE_STYLE__
+__SCENE_STYLE__
+__CINEMA_STYLE__
+__VISUALS_STYLE__
+__SHOWCASE_STYLE__
+__BACKGROUND_STYLE__
+__CURATION_STYLE__
+__ENVIRONMENT_STYLE__
+__MODE_STORY_STYLE__
+__INSIGNIA_STYLE__
+__PERSONALITY_STYLE__
+__DUO_MEMORIES_STYLE__
+__MEMORIES_STYLE__
+__MEMOIR_STYLE__
+__MEMOIR_PLAY_STYLE__
+__MEMOIR_CARD_STYLE__
+__CHRONICLE_STYLE__
+__GALLERY_STYLE__
+__ANALYSIS_STYLE__
+__COMPARE_STYLE__
+__VAULT_STYLE__
+__LOBBY_STYLE__
+__STORY_INDEX_STYLE__
+__DASHBOARD_STYLE__
+</style>
+</head>
+<body>
+<section id="story" hidden></section>
+<header><div class="top">
+<button class="brand" data-page="overview"><img src="data:image/webp;base64,__PORO__" alt="">LOLReport</button>
+<nav id="nav"></nav>
+<div class="languages"><span id="mode-slot"></span><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="en" lang="en">EN</button><span id="privacy-slot"></span><span id="motion-slot"></span><span id="audio-slot"></span><span id="screen-slot"></span></div>
+</div><nav id="data-nav" hidden></nav></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<template id="marquee-template">__MARQUEE__</template>
+<template id="cup-template">__CUP__</template>
+<template id="horizon-template">__HORIZON__</template>
+__SCENE_ART__
+<dialog id="prologue" aria-labelledby="prologue-title"></dialog>
+<dialog id="vault" aria-labelledby="vault-title"></dialog>
+<dialog id="vault-extra" aria-labelledby="vault-extra-title"></dialog>
+<dialog id="compare" aria-labelledby="compare-title"></dialog>
+<dialog id="analysis" aria-labelledby="analysis-title"></dialog>
+<dialog id="gallery" aria-labelledby="gallery-title"></dialog>
+<dialog id="chronicle" aria-labelledby="chronicle-title"></dialog>
+<dialog id="memoir" aria-labelledby="memoir-title"></dialog>
+<dialog id="memoir-extra" aria-labelledby="memoir-extra-title"></dialog>
+<dialog id="ceremony"></dialog>
+<dialog id="guide" aria-labelledby="guide-title"></dialog>
+<dialog id="detail"></dialog>
+<dialog id="showcase" aria-labelledby="showcase-name"></dialog>
+__SHARE_FRAME__
+<script id="data" type="application/json">__DATA__</script>
+<script>__MODES__
+__JS__
+__STORY__
+__CHAPTERS__
+__COLLECTIONS__
+__HONOURS__
+__SOCIAL__
+__TROPHIES__
+__DUO__
+__LAB__
+__OVERVIEW__
+__CREST__
+__THEMES__
+__LAYOUTS__
+__EXPLORER__
+__HISTORY__
+__DASHBOARD_FACTS__
+__DASHBOARD__
+__NARRATIVE__
+__CURATION__
+__MOTION__
+__AWARDS__
+__CEREMONY__
+__POSTERS__
+__SHARE__
+__SCORE__
+__MOVEMENTS__
+__SOUNDTRACK__
+__AUDIO__
+__PROLOGUE__
+__SCENES__
+__CINEMA__
+__ENVIRONMENTS__
+__MODE_STORIES__
+__INSIGNIA__
+__PERSONALITY__
+__MEMORIES__
+__MEMOIR_FACTS__
+__MEMOIR_PLAY__
+__MEMOIR_CARD__
+__MEMOIR__
+__CHRONICLE_FACTS__
+__CHRONICLE__
+__GALLERY_FACTS__
+__GALLERY__
+__ANALYSIS_FACTS__
+__ANALYSIS_CHARTS__
+__ANALYSIS__
+__COMPARE_FACTS__
+__COMPARE_VIEWS__
+__COMPARE__
+__VAULT_FACTS__
+__VAULT_ART__
+__VAULT_VIEWS__
+__VAULT_PRINT__
+__VAULT__
+__LOBBY_FACTS__
+__LOBBY__
+__STORY_ARC__
+__STORY_INDEX__
+function loadSceneEngine() {
+/* __ENGINE_LICENSE__ */
+__ENGINE__
+return RecapEngine;
+}
+__OWL__
+__FOUNDRY__
+__PARTICLES__
+__STAGE_DESIGN__
+__STUDIO__
+__STAGE__
+__SHOWCASE__
+__BACKGROUNDS__
+followChampions();
+followSoundtrack();
+applyModeTheme();
+syncMotion();
+if (page === 'overview' && (pageOptions.has('preview') || document.documentElement.hasAttribute('data-preview'))) {
+  render(false);
+  openShowcase(previewChampion(Number(pageOptions.get('preview') || document.documentElement.dataset.preview) || undefined));
+} else if (shouldOpenPrologue()) {
+  render(false);
+  openPrologue(true);
+} else {
+  render();
+  if (pageOptions.has('soundtrack')) openAudio();
+  else if (pageOptions.has('vault')) openVault(pageOptions.get('vault'));
+  else if (pageOptions.has('compare') && page !== 'story') openComparison(pageOptions);
+  else if (pageOptions.has('analysis') && page !== 'story') openAnalysis(pageOptions.get('analysis'));
+}
+</script>
+<!-- __OFL__ -->
+</body></html>

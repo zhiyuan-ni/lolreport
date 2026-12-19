@@ -1,0 +1,119 @@
+<svg class="marquee-frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="marquee-brass" x1=".13" x2=".91" y2="1">
+      <stop stop-color="#b07733"/><stop offset=".18" stop-color="#ffe4a8"/>
+      <stop offset=".34" stop-color="#bc7c34"/><stop offset=".54" stop-color="#ffe8ae"/>
+      <stop offset=".7" stop-color="#d49240"/><stop offset="1" stop-color="#82512a"/>
+    </linearGradient>
+    <linearGradient id="marquee-gilt" x1="0" x2=".85" y1=".35" y2=".6">
+      <stop stop-color="#e4a857"/><stop offset=".28" stop-color="#fff3ba"/>
+      <stop offset=".63" stop-color="#df9c48"/><stop offset="1" stop-color="#8f5021"/>
+    </linearGradient>
+    <linearGradient id="marquee-fold" x2=".72" y2=".48">
+      <stop stop-color="#ffdd8f"/><stop offset=".45" stop-color="#c38237"/>
+      <stop offset="1" stop-color="#6f3a18"/>
+    </linearGradient>
+    <linearGradient id="marquee-etch" x2="0" y2="1">
+      <stop stop-color="#ffd389"/><stop offset=".7" stop-color="#dd8d44" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ffcf84" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="marquee-bloom">
+      <stop stop-color="#ffefbb" stop-opacity=".9"/><stop offset=".25" stop-color="#ffb745" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#e3831f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="marquee-aura">
+      <stop offset=".24" stop-color="#f8cb86" stop-opacity=".17"/>
+      <stop offset=".74" stop-color="#efac49" stop-opacity=".02"/>
+      <stop offset=".88" stop-color="#ffba58" stop-opacity=".067"/>
+      <stop offset="1" stop-color="#ffae51" stop-opacity="0"/>
+    </radialGradient>
+    <path id="marquee-ray" fill="url(#marquee-etch)" d="M300 88 303 114 300 239 297 114Z"/>
+    <g id="marquee-fan">
+      <use href="#marquee-ray"/>
+      <use href="#marquee-ray" transform="rotate(5 300 300)" y="10"/>
+      <use href="#marquee-ray" transform="rotate(10 300 300)"/>
+      <use href="#marquee-ray" transform="rotate(15 300 300)" y="10"/>
+      <use href="#marquee-ray" transform="rotate(20 300 300)"/>
+      <use href="#marquee-ray" transform="rotate(25 300 300)" y="10"/>
+    </g>
+    <g id="marquee-quadrant">
+      <use href="#marquee-fan"/><use href="#marquee-fan" transform="rotate(30 300 300)"/>
+      <use href="#marquee-fan" transform="rotate(60 300 300)"/>
+    </g>
+    <g id="marquee-star">
+      <circle r="42" fill="url(#marquee-bloom)" opacity=".55"/>
+      <path d="M0-34 7-7 28 0 7 7 0 34-7 7-28 0-7-7Z" fill="url(#marquee-brass)" stroke="#ffdf98"/>
+      <path d="M0 0V-34L7-7ZM0 0H28L7 7ZM0 0V34L-7 7ZM0 0H-28L-7-7Z" fill="#fff3bf"/>
+      <path d="M0-15 2-2 14 0 2 2 0 15-2 2-14 0-2-2Z" fill="#fffef0"/>
+    </g>
+    <g id="marquee-trim">
+      <path d="M262 43A260 260 0 0 0 44 345M215 44A271 271 0 0 0 31 293" stroke="url(#marquee-etch)" fill="none"/>
+      <path d="M300 48A252 252 0 0 0 51 338Q32 223 122 121Q196 48 300 48" fill="url(#marquee-brass)" opacity=".8"/>
+      <path d="M269 50A252 252 0 0 0 48 298M274 61A240 240 0 0 0 60 290" stroke="url(#marquee-brass)" fill="none"/>
+      <path d="M282 67A234 234 0 0 0 66 302" stroke="#efbc6c" stroke-dasharray="1 6" stroke-width="2.6" fill="none" opacity=".8"/>
+      <path d="M273 76A226 226 0 0 0 78 258Q123 77 273 76Z" fill="url(#marquee-brass)"/>
+      <path d="M168 86 122 122 89 165 118 118Z" fill="url(#marquee-gilt)"/>
+      <path d="M115 115 131 119 133 133 119 131Z" fill="#162137" stroke="#edb85d"/>
+      <path d="M119 119 128 122 129 129 122 128Z" fill="#ffdd94"/>
+      <path d="M300 108 263 68 200 47 267 60Z" fill="url(#marquee-brass)"/>
+      <path d="M300 108 263 68 200 47 263 63Z" fill="#ffe1a0"/>
+      <path d="M300 88 277 53 239 34 281 46Z" fill="url(#marquee-brass)"/>
+      <path d="M300 118 258 80 228 77 256 84Z" fill="url(#marquee-brass)"/>
+      <path d="M187 104 200 116 203 134 190 120Z" fill="url(#marquee-gilt)"/>
+      <path d="M187 104 200 116 203 134Z" fill="#ffe1a0"/>
+      <use href="#marquee-star" transform="translate(40 300) scale(.8)"/>
+      <path d="M40 241 43 253 40 278 37 253ZM40 322 43 340 40 355 37 340Z" fill="url(#marquee-brass)"/>
+    </g>
+    <g id="marquee-leaf">
+      <path d="M0 0Q-25-27-70 0Q-39 24 0 0" fill="url(#marquee-gilt)" stroke="#fac676" stroke-width=".8"/>
+      <path d="M0 0Q-32-3-70 0Q-39 24 0 0" fill="url(#marquee-fold)"/>
+      <path d="M-2 0Q-32-3-70 0Q-39-5-2 0" fill="#ffe9a4"/>
+    </g>
+    <g id="marquee-branch">
+      <path d="M333 551C191 510 73 447 80 284C70 441 180 514 322 553Z" fill="url(#marquee-brass)"/>
+      <path d="M310 545Q110 490 86 359" stroke="#ffdf8c" fill="none"/>
+      <use href="#marquee-leaf" transform="translate(251 524) rotate(-12) scale(1.13)"/>
+      <use href="#marquee-leaf" transform="translate(251 524) rotate(44)"/>
+      <use href="#marquee-leaf" transform="translate(207 504) rotate(2) scale(1.09)"/>
+      <use href="#marquee-leaf" transform="translate(207 504) rotate(59) scale(.96)"/>
+      <use href="#marquee-leaf" transform="translate(167 478) rotate(14)"/>
+      <use href="#marquee-leaf" transform="translate(167 478) rotate(76) scale(.91)"/>
+      <use href="#marquee-leaf" transform="translate(131 443) rotate(29) scale(.94)"/>
+      <use href="#marquee-leaf" transform="translate(131 443) rotate(92) scale(.86)"/>
+      <use href="#marquee-leaf" transform="translate(104 402) rotate(46) scale(.87)"/>
+      <use href="#marquee-leaf" transform="translate(104 402) rotate(107) scale(.82)"/>
+      <use href="#marquee-leaf" transform="translate(87 355) rotate(70) scale(.79)"/>
+      <use href="#marquee-leaf" transform="translate(87 355) rotate(122) scale(.76)"/>
+      <use href="#marquee-leaf" transform="translate(80 310) rotate(99) scale(.81)"/>
+      <path d="M251 542Q220 553 199 548Q220 560 251 542M207 526Q176 525 145 510Q178 533 207 526" fill="url(#marquee-brass)"/>
+      <path d="M300 570 278 548 237 543 279 553Z" fill="url(#marquee-gilt)"/>
+    </g>
+  </defs>
+  <circle cx="300" cy="300" r="286" fill="url(#marquee-aura)"/>
+  <g class="marquee-radiance" opacity=".24">
+    <use href="#marquee-quadrant"/><use href="#marquee-quadrant" transform="rotate(90 300 300)"/>
+    <use href="#marquee-quadrant" transform="rotate(180 300 300)"/><use href="#marquee-quadrant" transform="rotate(270 300 300)"/>
+  </g>
+  <g class="marquee-rim">
+    <use href="#marquee-trim"/><use href="#marquee-trim" transform="translate(600) scale(-1 1)"/>
+    <use href="#marquee-star" transform="translate(300 48) scale(1.2)"/>
+  </g>
+  <g class="marquee-wreath">
+    <use href="#marquee-branch"/><use href="#marquee-branch" transform="translate(600) scale(-1 1)"/>
+    <path d="M300 510 326 539 300 570 274 539Z" fill="url(#marquee-brass)" stroke="#fdd895"/>
+    <path d="M300 515 319 539 300 563 281 539Z" fill="#151c2d" stroke="#6b411d" stroke-width="2"/>
+    <g class="marquee-gem">
+      <path d="M300 521 313 539 300 557 287 539Z" fill="var(--accent, #8ee4ff)" stroke="#ffdc99"/>
+      <path d="M300 521V537L287 539Z" fill="#fff" opacity=".84"/>
+      <path d="M300 557V537L313 539Z" fill="#071325" opacity=".58"/>
+      <path d="M300 557 287 539 300 537Z" fill="#12203b" opacity=".3"/>
+    </g>
+    <path d="M300 574 303 580 300 594 297 580Z" fill="url(#marquee-brass)"/>
+  </g>
+  <g class="marquee-sparkles">
+    <use href="#marquee-star" transform="translate(127 211) scale(.34)"/>
+    <use href="#marquee-star" transform="translate(389 120) scale(.23)"/>
+    <use href="#marquee-star" transform="translate(464 330) scale(.41)"/>
+    <use href="#marquee-star" transform="translate(186 394) scale(.3)"/>
+  </g>
+</svg>

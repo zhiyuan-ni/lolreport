@@ -1,0 +1,215 @@
+/* Keep the reading surface and its controls outside the camera move. */
+#story[data-cut] {
+  --side: 1;
+  --cut-length: calc(var(--strike) * 2);
+}
+#story[data-cut][data-enter=back] { --side: -1; }
+#story[data-cut][data-enter] .story-scene {
+  animation: establish var(--cut-length) var(--settle) backwards;
+}
+#story[data-cut=page][data-enter] .story-scene { animation-name: follow-shot; }
+#story[data-cut=section][data-enter] .scene-atmosphere {
+  animation: var(--arrival) var(--cut-length) var(--settle) backwards;
+}
+#story[data-cut][data-enter] .story-lead { animation-delay: calc(var(--strike) * .28); }
+#story[data-cut][data-enter] .story-detail { animation-delay: calc(var(--strike) * .62); }
+.cinema-cut, .cinema-shutter, .cinema-old, .cinema-old div, .cinema-beam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cinema-cut { z-index: -1; }
+.cinema-old { animation: depart var(--cut-length) both; }
+#story[data-cut=section] .cinema-shutter {
+  --slant: min(17vh, 39vw);
+  animation: wipe-right var(--cut-length) cubic-bezier(.36,.14,.64,.86) both;
+}
+#story[data-cut=section][data-enter=back] .cinema-shutter { animation-name: wipe-left; }
+#story[data-cut=section] .cinema-old { animation-name: recede; }
+@keyframes wipe-right {
+  from { clip-path: polygon(calc(-58% + var(--slant)) 0, 100% 0, 100% 100%, calc(-58% - var(--slant)) 100%); }
+  to { clip-path: polygon(calc(158% + var(--slant)) 0, 100% 0, 100% 100%, calc(158% - var(--slant)) 100%); }
+}
+@keyframes wipe-left {
+  from { clip-path: polygon(0 0, calc(158% + var(--slant)) 0, calc(158% - var(--slant)) 100%, 0 100%); }
+  to { clip-path: polygon(0 0, calc(-58% + var(--slant)) 0, calc(-58% - var(--slant)) 100%, 0 100%); }
+}
+@keyframes recede {
+  from { opacity: 1; }
+  to { opacity: .65; transform: translateX(calc(-4% * var(--side))) scale(1.05); }
+}
+.cinema-old canvas { position: absolute; }
+.cinema-old div {
+  background-size: cover;
+  mask-image: radial-gradient(ellipse at 68% 37%, #000a, transparent 63%);
+}
+.cinema-beam {
+  inset: -35% -25%;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent 30%, color-mix(in srgb, var(--tone) 9%, transparent) 45%,
+    transparent 47%, color-mix(in srgb, var(--tone) 23%, transparent) 49.9%,
+    #fff7dc66 50%, transparent 50.15%, transparent 52%, #ffdc8c26 52.08%, transparent 57%);
+  animation: pass-light var(--cut-length) cubic-bezier(.36,.14,.64,.86) both;
+}
+#story[data-cut=page] .cinema-beam { opacity: .46; }
+@keyframes depart {
+  0% { opacity: 1; }
+  41% { opacity: .6; }
+  90%, 100% { transform: translateX(calc(-4% * var(--side))) scale(1.055); opacity: 0; }
+}
+@keyframes pass-light {
+  from { transform: translateX(calc(-72% * var(--side))) skew(-19deg); }
+  to { transform: translateX(calc(72% * var(--side))) skew(-19deg); }
+}
+@keyframes establish {
+  from { transform: translateX(calc(4% * var(--side))) scale(1.1); opacity: .4; }
+}
+@keyframes follow-shot {
+  from { transform: translateX(calc(1.5% * var(--side))) scale(1.036); opacity: .62; }
+}
+
+/* The light and particles follow the hero anchor, including tall screens. */
+#story[data-chapter=signature] .story-scene { color: var(--tone); }
+.story-scene [class^=atmosphere-] {
+  position: absolute;
+  top: var(--center-y);
+  left: var(--center-x);
+  width: min(81vw, 104vh);
+  height: min(76vw, 98vh);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  color: var(--tone);
+}
+.story-scene [class^=atmosphere-] > i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffce5;
+  box-shadow: 0 0 4px 1px currentColor, 0 0 18px 4px currentColor;
+  opacity: .56;
+}
+.story-scene [class^=atmosphere-] > i:nth-child(3n) { width: 1px; height: 1px; }
+.atmosphere-rays::before, .atmosphere-gold::before {
+  content: '';
+  position: absolute;
+  inset: -24% -12% 0;
+  background: conic-gradient(from 139deg at 62% -3%, transparent 14deg, currentColor 24deg,
+    transparent 26deg 28deg, currentColor 44deg, transparent 48deg 52deg,
+    currentColor 58deg, transparent 62deg 68deg, currentColor 75deg, transparent 79deg);
+  opacity: .22;
+  mask-image: linear-gradient(black, transparent 84%);
+}
+.atmosphere-moon::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  top: 24%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 39%, #fff, #b8dbff 70%);
+  box-shadow: 0 0 32px #8dbeff91, 0 0 94px 44px #548aff42;
+  mask-image: radial-gradient(circle at 68% 33%, transparent 43%, #000e 45%);
+}
+.atmosphere-moon::after, .atmosphere-warm::before, .atmosphere-afterglow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 52% 11% at 37% 69%, #92c1ff40, transparent),
+    radial-gradient(ellipse 38% 9% at 66% 64%, #92bfff36, transparent);
+}
+.atmosphere-warm::before { background: radial-gradient(ellipse, #fcaf724d, transparent 66%); }
+.atmosphere-afterglow::before { background: radial-gradient(ellipse, #85b7ff3d, transparent 62%); }
+.story-scene .atmosphere-burst { color: var(--light); }
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story:is(.layout-number,.layout-timeline,.layout-record:has(.gamecard))[data-live] .story-scene {
+    --center-x: 77%;
+    --center-y: calc(8% + min(27.5vh, var(--headroom, 55vh) / 2));
+  }
+  #story[data-live] .atmosphere-moon::before { top: 31%; left: 19%; }
+}
+.story-scene .atmosphere-burst > i, .atmosphere-burst::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 86%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor, transparent 38%, transparent 54%, currentColor 62%,
+    transparent 63%, currentColor 63.35%, transparent 64%);
+  box-shadow: none;
+  opacity: 0;
+}
+:root[data-motion=on] .story-scene .atmosphere-burst > i,
+:root[data-motion=on] #story[data-enter]:not([data-rig]) .atmosphere-burst::before {
+  animation: pressure-wave .82s cubic-bezier(.14,.66,.23,1) both;
+}
+:root[data-motion=on] #story[data-enter]:not([data-rig]) .atmosphere-burst::before {
+  content: '';
+  animation-delay: .68s;
+}
+:root[data-motion=on] :is(.atmosphere-rays,.atmosphere-gold,.atmosphere-afterglow) i {
+  animation: embers var(--life) var(--wait) linear infinite;
+}
+:root[data-motion=on] .atmosphere-gold i { height: 6px; border-radius: 1px; }
+:root[data-motion=on] .atmosphere-moon i {
+  animation: firefly var(--life) var(--wait) ease-in-out infinite alternate;
+}
+:root[data-motion=on] .atmosphere-moon::after { animation: mist 11s ease-in-out infinite alternate; }
+:root[data-motion=on] #story[data-chapter=card] .scene-atmosphere,
+:root[data-motion=on] #story[data-chapter=card] .atmosphere-afterglow {
+  animation: nightfall 8s ease-in-out both;
+}
+:root[data-motion=on] #story[data-chapter=cover][data-live] .champion-canvas {
+  animation: opening-portrait 1.48s var(--settle) backwards;
+}
+@keyframes nightfall { from { opacity: 1; } to { opacity: .27; } }
+@keyframes opening-portrait { from { opacity: 0; filter: brightness(.28); } }
+@keyframes pressure-wave {
+  from { transform: translate(-50%,-50%) scale(.09); opacity: .02; }
+  20% { opacity: .68; }
+  to { transform: translate(-50%,-50%) scale(1.22); opacity: 0; }
+}
+@keyframes embers {
+  from { transform: translateY(14vh) rotate(0deg); opacity: 0; }
+  37% { opacity: .84; }
+  to { transform: translate(2vw,-23vh) rotate(130deg); opacity: 0; }
+}
+@keyframes firefly {
+  from { transform: translate(-24px, 30px); opacity: .14; }
+  44% { opacity: .82; }
+  to { transform: translate(19px, -20px); opacity: .3; }
+}
+@keyframes mist { from { transform: translateX(-6%); } to { transform: translateX(10%); } }
+
+#story[data-partner] .artwork, #story[data-live] .paired-art { display: none; }
+.paired-art {
+  position: absolute;
+  width: min(55vw, 91vh);
+  height: min(46vw, 80vh);
+  left: var(--center-x);
+  top: var(--center-y);
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse, black 12%, transparent 71%);
+}
+.paired-art::before, .paired-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 47% 0 0;
+  background: var(--art) var(--focus) 22% / cover;
+}
+.paired-art::after {
+  inset: 0 0 0 44%;
+  background: var(--other) var(--other-focus, 62%) 22% / cover;
+  mask-image: linear-gradient(90deg, transparent, black 18%);
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  #story .story-scene { --center-x: 50%; --center-y: 21svh; }
+  .story-scene [class^=atmosphere-] { width: 105vw; height: 46svh; }
+  .paired-art { width: 108vw; height: 43svh; }
+}

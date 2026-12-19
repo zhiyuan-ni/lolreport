@@ -1,0 +1,99 @@
+/* One visual layer moves between the active page and its foreground dialog. */
+#motion-slot { display: contents; }
+#story .story-tools [data-rigs] svg { display: block; }
+#story [data-replay-cast][hidden], :root[data-motion=off] #story [data-replay-cast] { display: none; }
+#story [data-replay-cast] { color: var(--light); background: var(--night); border-width: 1px; }
+#story [data-replay-cast]:hover { color: var(--night); background: var(--light); border-color: var(--light); }
+#story .story-tools [data-rigs][aria-pressed=true], #ceremony [data-rigs][aria-pressed=true] {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.champion-canvas {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+  --stage-anchor: .5;
+}
+[data-live] .champion-canvas { visibility: visible; }
+:root[data-motion=on] [data-live] .champion-canvas { animation: champion-in .42s ease-out backwards; }
+@keyframes champion-in { from { opacity: 0; transform: translateY(6px); } }
+.year-cover[data-live] .year-backdrop {
+  background: radial-gradient(ellipse at 70% 41%, color-mix(in srgb, var(--stage-haze, var(--accent)) 82%, var(--night)), var(--panel) 39%, var(--night) 73%);
+}
+#story[data-rig] .artwork { opacity: .17; }
+#story[data-live] .artwork { opacity: 0; visibility: hidden; }
+:root[data-motion=on] #story[data-live] .artwork { transition: opacity .32s ease, visibility .32s; }
+#story[data-rig] .story-scene {
+  background: radial-gradient(ellipse 42% 65% at var(--center-x) var(--center-y), color-mix(in srgb, var(--stage-haze, var(--panel)) 66%, var(--panel)), var(--night));
+}
+#story[data-live] .scene-plate { opacity: .21; }
+.story-scene .champion-canvas {
+  left: 44%;
+  top: var(--stage-top, 8%);
+  width: 56%;
+  height: min(85svh, var(--headroom, 83svh));
+  mask-image: linear-gradient(transparent, black 5% 95%, transparent);
+}
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story:is(.layout-number,.layout-timeline,.layout-record:has(.gamecard)) .champion-canvas {
+    left: 54%;
+    width: 46%;
+    height: min(57svh, var(--headroom, 55svh));
+  }
+  #story:is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:not(:has(.gamecard)),.layout-cover:not(.opening)) .champion-canvas {
+    left: 1%;
+    width: 46%;
+    height: min(45svh, var(--headroom, 44svh));
+  }
+  #story:is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:not(:has(.gamecard)),.layout-cover:not(.opening))[data-rig] .story-lead {
+    padding-top: 25vh;
+    text-shadow: 0 2px 9px var(--night), 0 2px 22px var(--night);
+  }
+  #story.layout-record:has(.record-wall,.moment-grid) .champion-canvas { left: 0; width: 35%; }
+}
+.ceremony-stage[data-live] .prize-portrait { display: none; }
+.ceremony-stage[data-live] .marquee-frame { opacity: .75; }
+.ceremony-stage[data-live] :is(.marquee-rim,.marquee-gem) { display: none; }
+.ceremony-stage[data-live]::before { opacity: .12; }
+.cup-stage .champion-canvas { width: 131%; height: 108%; left: -15.5%; bottom: -1%; }
+.guide-head[data-live] { position: relative; isolation: isolate; background: var(--panel); }
+.explorer-head[data-live]::before, .detailtop[data-live]::before { opacity: .24; }
+:is(.guide-head,.explorer-head,.detailtop) .champion-canvas {
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 41%;
+  z-index: -1;
+  mask-image: linear-gradient(0deg,transparent,black 21%);
+}
+:is(.detailtop,.guide-head) .champion-canvas { right: 4%; width: 35%; }
+.guide-head .champion-canvas { right: 12%; opacity: .85; }
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  #story [data-replay-cast] {
+    position: absolute;
+    top: calc(56px + clamp(165px, 30svh, 64vw) - 3.6em);
+    right: var(--edge);
+  }
+  #story[data-live] .story-scene { --center-x: 50%; --center-y: 19svh; }
+  .story-scene .champion-canvas {
+    width: 100%; left: 0; top: var(--stage-top,56px);
+    height: min(clamp(165px, 30svh, 64vw),var(--headroom, 30svh));
+  }
+  #story[data-rig] .chapter { margin-top: clamp(156px, 27svh, 64vw); }
+}
+@media (max-width: 720px) {
+  .year-cover[data-live] .year-backdrop { background: radial-gradient(ellipse at 50% 50%, var(--stage-haze, #36596b), var(--night) 78%); }
+  .languages:has([data-rigs]) button { min-width: 30px; padding-inline: 5px; }
+  :is(.detailtop,.guide-head) .champion-canvas { opacity: .55; width: 47%; }
+}
+@media (max-width: 550px) {
+  .top:has([data-rigs]) .brand { font-size: 0; }
+  .languages:has([data-rigs]) #mode-slot .mode-switch { padding-inline: 7px; max-width: 24vw; }
+  .story-tools:has([data-rigs]) { gap: .1em; }
+  #story .story-tools:has([data-rigs]) button { padding-inline: .27em; min-width: 27px; justify-content: center; }
+}
+@media (max-width: 370px) {
+  .languages:has([data-rigs]) { gap: 1px; }
+  .languages:has([data-rigs]) button { min-width: 27px; padding-inline: 3px; }
+  .ceremony-bar:has([data-rigs]) { gap: .32em; }
+}

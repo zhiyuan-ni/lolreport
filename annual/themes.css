@@ -1,0 +1,102 @@
+/* Every report view has one palette. Semantic medal tiers keep their own colors. */
+:root[data-theme] {
+  --base: var(--night);
+  --panel: color-mix(in srgb, var(--accent) 8%, var(--night));
+  --line: color-mix(in srgb, var(--accent) 21%, var(--night));
+  --soft: color-mix(in srgb, var(--accent) 19%, #c0c5d0);
+  --mist: var(--soft);
+  --plot: color-mix(in srgb, var(--accent) 62%, var(--night));
+  --gold: var(--trim);
+  --chapter-paper: color-mix(in srgb, var(--panel) 95%, transparent);
+}
+#mode-slot .mode-switch {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 47%, transparent);
+}
+.year-modes button small { color: var(--swatch); }
+.year-kicker::before { background: var(--trim); }
+.year-intro .year-link svg { transform: rotate(-45deg); }
+.year-records strong { color: var(--accent); }
+.year-links svg:last-child, .year-range, .on-cover footer { color: var(--soft); }
+#guide { background: var(--panel); border-color: var(--line); }
+#guide .mode-list button i { background: var(--swatch); opacity: 1; }
+#guide .mode-list button b, #guide .mode-list button:hover { color: var(--swatch); }
+#guide .mode-list button[aria-current] { box-shadow: inset 0 0 0 2px var(--swatch); }
+#guide .mode-list button > span { flex-wrap: wrap; gap: .25em 1em; }
+#guide .mode-list button { padding: .65em .85em; }
+#guide .mode-list button small { font-size: .82em; white-space: normal; }
+#guide .mode-list [data-year] { --swatch: var(--soft); }
+#guide .mode-list [data-year][aria-current] { --swatch: var(--accent); }
+.spotlight-list {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border-block: 1px solid var(--line);
+}
+.spotlight-list button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 18px 12px;
+  gap: clamp(9px, 1vw, 18px);
+  text-align: left;
+}
+.spotlight-list button:hover, .spotlight-list button:focus-visible { background: var(--panel); }
+.spotlight-list span { min-width: 0; overflow-wrap: anywhere; }
+.spotlight-list b { font-size: clamp(16px, 1.28vw, 22px); line-height: 1.25; }
+.spotlight-list small { font-size: 14px; margin-top: 3px; }
+.spotlight-list svg { color: var(--accent); }
+.spotlight-list svg:first-child { width: 32px; height: 32px; }
+.spotlight-list .portrait { width: clamp(46px, 4vw, 62px); height: auto; aspect-ratio: 1; }
+.spotlight-list .portrait.a { background: var(--panel); }
+.spotlight-list svg:last-child { transform: rotate(-45deg); }
+.spotlight-list button + button { border-left: 1px solid var(--line); }
+@media (max-width: 1120px) {
+  .spotlight-list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spotlight-list button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .spotlight-list button:nth-child(odd) { border-left: none; }
+  .spotlight-list button:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+  .spotlight-list { grid-template-columns: 1fr; }
+  .spotlight-list button { padding: 13px 4px; }
+  .spotlight-list button + button { border-left: none; border-top: 1px solid var(--line); }
+  .year-actions { flex-wrap: wrap; gap: 6px 15px; }
+  .year-intro p { overflow-wrap: anywhere; }
+  .year-heading .year-link { flex: none; }
+  .spotlight .year-heading { flex-wrap: wrap; }
+}
+
+/* The opening uses the illustrated mode cover. Later chapters retain their own artwork. */
+:root[data-theme] #story {
+  --ink: white;
+  --paper: var(--night);
+  --blue: var(--accent);
+}
+#story.opening .kicker { color: var(--accent); }
+#story .statline div { border-color: var(--hairline); }
+#story .forward, #story #autoplay:is(:hover, [aria-pressed=true]) { color: var(--night); }
+#story .story-tools button, #story #autoplay[aria-pressed=false]:not(:hover) { background: #070915ab; }
+#story .story-tools button:hover { background: var(--chapter-ink); }
+#story .paging .round { color: white; border-color: #ffffff66; background: #080f2199; }
+#story .story-progress .passed::after { background: var(--accent); box-shadow: none; }
+#story .story-progress button[aria-current]::after { background: var(--trim); }
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story.opening .artwork {
+    background:
+      linear-gradient(180deg, #040810c9, transparent 24%, transparent 65%, #040810aa),
+      linear-gradient(90deg, var(--night) 4%, color-mix(in srgb, var(--night) 90%, transparent) 29%, color-mix(in srgb, var(--night) 60%, transparent) 46%, transparent 77%),
+      var(--art) var(--mode-focus) 24% / cover no-repeat;
+  }
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  #story.opening .artwork { background: var(--night); mask-image: linear-gradient(black 40%, transparent 98%); }
+  #story.opening .artwork::before { background-position: var(--mode-focus) 20%; }
+  #story .storybar .brand { color: white; }
+}
+
+/* Shared controls and dialog headers. */
+.guide-top { background: var(--panel); }
+input { background-color: var(--line); }
+input, .reset { border-color: var(--plot); }
+.reset[aria-pressed=true] { background: var(--accent); color: var(--night); }

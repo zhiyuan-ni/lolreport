@@ -1,0 +1,118 @@
+.memoir-play {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 2em clamp(2em, 6vw, 6em);
+  font-variant-numeric: tabular-nums;
+}
+.memoir-play.memoir-compare {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+}
+.memoir-breakdown:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 38em);
+  margin-inline: auto;
+}
+.memoir-breakdown h3 {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  margin: 0 0 .45em;
+  color: var(--brass);
+  font-weight: 670;
+  font-size: 1.1em;
+  letter-spacing: .035em;
+}
+.memoir-breakdown h3::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #f8d48a63, transparent);
+}
+.memoir-breakdown button {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  width: 100%;
+  min-height: 3.9em;
+  padding: .76em .25em;
+  text-align: left;
+  border-bottom: 1px solid #d5e5ff26;
+  color: #f5f8ff;
+}
+.memoir-breakdown button:is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+  border-bottom-color: var(--accent);
+}
+.memoir-breakdown button > i {
+  flex: none;
+  background: var(--swatch);
+  width: .56em;
+  height: .56em;
+  transform: rotate(45deg);
+}
+.memoir-breakdown button > svg { flex: none; width: 1em; height: 1em; color: var(--brass); }
+.memoir-gear { display: flex; flex: none; gap: .3em; }
+.memoir-gear img.portrait {
+  width: 2.45em;
+  height: 2.45em;
+  border-radius: .36em;
+  border: 1px solid #ebcd8966;
+}
+.memoir-choice {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.05em;
+  font-weight: 620;
+  line-height: 1.35;
+}
+.memoir-breakdown strong {
+  flex: none;
+  font-size: 1.2em;
+  line-height: 1.2;
+  color: var(--accent);
+  font-weight: 680;
+  text-align: right;
+}
+.memoir-breakdown small {
+  margin-top: .24em;
+  color: #b7c8e0;
+  font-size: max(.78em, 13px);
+  font-weight: 500;
+}
+.memoir-form { display: flex; gap: 3px; margin-top: .65em; }
+.memoir-form i { flex: 1; height: .52em; max-width: 1em; background: #e28e92; }
+.memoir-form i[data-win="1"] { background: #74dece; }
+.memoir-dial {
+  position: relative;
+  width: min(100%, 21em, 46vh);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--brass);
+  container-type: inline-size;
+}
+.memoir-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.memoir-dial b { color: #fff3d4; font-size: 17cqw; line-height: 1; letter-spacing: -.03em; }
+.memoir-dial span { margin-top: .35em; font-weight: 620; font-size: max(12px, 5cqw); }
+@media (max-width: 820px) {
+  .memoir-play { grid-template-columns: minmax(0, 1fr); gap: 1.5em; }
+  .memoir-play.memoir-compare { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 5%; }
+}
+@media (max-width: 600px) {
+  .memoir-play.memoir-compare { grid-template-columns: minmax(0, 1fr); gap: 1em; }
+  .memoir-dial { width: min(54vw, 24svh); }
+  .memoir-breakdown button { gap: .65em; padding-inline: 0; }
+  .memoir-gear img.portrait { width: 2.2em; height: 2.2em; }
+  .memoir-breakdown strong { font-size: 1.06em; }
+}
+@media (max-width: 420px) {
+  .memoir-breakdown button:has(strong) > svg { display: none; }
+  .memoir-gear:has(img + img) { gap: 0; }
+  .memoir-gear img + img { margin-left: -.28em; }
+}

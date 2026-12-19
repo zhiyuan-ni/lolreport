@@ -1,0 +1,568 @@
+/* Year-end medals, highlights and duo recaps */
+.duo-links,
+.duo-entry,
+.duo-actions,
+.duo-icons,
+.duo-picks button,
+.duo-stats small,
+.duo-summary,
+.medal-detail,
+.moment-grid button,
+.trophy-grid button {
+  display: flex;
+  align-items: center;
+}
+.duo-links {
+  gap: 1em;
+}
+.duo-leads {
+  display: grid;
+  gap: 0.62em;
+  margin: var(--space) 0;
+}
+.duo-entry {
+  padding: 0.82em 1em;
+  text-align: left;
+  gap: 0.8em;
+  background: #ffffffdb;
+  border-radius: 0.9em;
+  line-height: 1.26;
+  border: 1px solid transparent;
+}
+.duo-entry span,
+.moment-grid span,
+.duo-picks b {
+  flex: 1;
+  min-width: 0;
+}
+.duo-entry small {
+  color: #345c64;
+  font-weight: 580;
+  font-size: 0.81em;
+}
+.duo-entry b,
+.moment-grid b {
+  display: block;
+  font-size: 1.24em;
+  font-weight: 820;
+}
+.duo-entry b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.duo-entry strong,
+.moment-grid b {
+  color: var(--blue);
+}
+.duo-entry strong {
+  font-size: 1.3em;
+  font-weight: 790;
+}
+.duo-entry:hover,
+.moment-grid button:hover,
+.medal-preview button:hover {
+  border-color: var(--blue);
+  background: #fff;
+}
+.moment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.54em;
+  margin-top: var(--space);
+}
+.moment-grid button {
+  gap: 0.65em;
+  padding: 0.65em 0.7em;
+  background: #ffffffdb;
+  border-radius: 0.82em;
+  font-size: 0.88em;
+  line-height: 1.3;
+  text-align: left;
+  font-weight: 650;
+  border: 1px solid transparent;
+}
+.moment-grid .portrait {
+  width: 2.55em;
+  height: 2.55em;
+  border-radius: 0.55em;
+}
+.moment-grid button:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+.moment-grid button:last-child:nth-child(odd) span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.medal-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space) 0;
+  gap: 0.52em;
+}
+.medal-preview button {
+  border: 1px solid #fff;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #ffffffd8;
+  text-align: center;
+  border-radius: 0.88em;
+  gap: 0.52em;
+  padding: 1.1em 0.3em 0.89em;
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+.medal-preview b {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.medal-preview small {
+  color: #516076;
+  font-weight: 630;
+  font-size: 0.76em;
+  margin-top: auto;
+}
+.medal-0 {
+  --rim: #ffb48c;
+  --shade: #a04b27;
+  --shine: #ffe7c0;
+}
+.medal-1 {
+  --rim: #cfdefa;
+  --shade: #586884;
+  --shine: #fbffff;
+}
+.medal-2 {
+  --rim: #ffce55;
+  --shade: #a35410;
+  --shine: #fff6bd;
+}
+.medal-3 {
+  --rim: #91f5fd;
+  --shade: #6736ba;
+  --shine: #ffd4fa;
+}
+.medal-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+  width: 4.15em;
+  height: 4.15em;
+  color: var(--shine);
+  background: linear-gradient(
+    145deg,
+    var(--shine) 5%,
+    var(--rim) 25%,
+    var(--shade) 54%,
+    var(--rim) 74%,
+    var(--shine)
+  );
+  box-shadow:
+    0 0.28em 0.62em #23152724,
+    inset 0 0 0 0.11em #ffffff5c;
+}
+.medal-icon:before,
+.medal-icon:after {
+  position: absolute;
+  content: '';
+  inset: 9%;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle at 42% 0%, var(--rim), var(--shade) 55%, #1e213d 132%);
+  box-shadow: inset 0 0 0 0.09em var(--shade);
+}
+.medal-icon:after {
+  inset: 16%;
+  background: none;
+  border: 1px dashed var(--rim);
+  box-shadow: none;
+}
+.medal-icon.dim {
+  filter: grayscale(1);
+  opacity: 0.59;
+}
+#story .medal-icon svg,
+.medal-icon svg {
+  width: 2em;
+  height: 2em;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px #25183160);
+}
+.medal-groups,
+.duo-content {
+  padding: 0 1.65em 1.7em;
+}
+.medal-tabs {
+  padding: 0 1.65em 1em;
+}
+.medal-groups h3,
+.duo-content h3 {
+  margin: 0.65em 0;
+  line-height: 1.2;
+  font-size: 1.28em;
+}
+.medal-groups h3 {
+  color: var(--rim);
+}
+.medal-groups h3 span {
+  font-size: 0.77em;
+  color: #bbcae7;
+  margin-left: 0.4em;
+}
+.trophy-grid,
+.duo-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65em;
+}
+.trophy-grid button {
+  gap: 1em;
+  border: 1px solid #354669;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--shade) 24%, #14213e), #192946 80%);
+  border-radius: 0.9em;
+  text-align: left;
+  padding: 0.95em;
+}
+.trophy-grid button:hover {
+  border-color: var(--rim);
+}
+.trophy-grid .locked {
+  background: #172438;
+}
+.trophy-grid b {
+  font-size: 1.04em;
+}
+.trophy-grid small {
+  display: block;
+  font-size: 0.86em;
+  line-height: 1.44;
+  color: #c3d1e9;
+  margin: 0.3em 0;
+}
+.trophy-grid strong,
+.medal-detail p {
+  color: var(--rim);
+  font-size: 0.88em;
+}
+.trophy-grid .locked strong {
+  color: #ced7ed;
+}
+.medal-detail {
+  padding: 0 1.65em 1.12em;
+  gap: 1.12em;
+}
+.medal-detail p {
+  margin-top: 0.25em;
+  font-size: 1.2em;
+  font-weight: 740;
+}
+.medal-empty {
+  padding: 0 1.65em 1.4em;
+}
+.duo-actions {
+  padding: 0 1.65em 1em;
+  gap: 0.7em;
+}
+.duo-actions button {
+  background: #25395c;
+  font-size: 0.88em;
+  padding: 0.6em 1em;
+  font-weight: 670;
+  border-radius: 4em;
+  line-height: 1.2;
+}
+.duo-actions button:last-child,
+.duo-link {
+  background: #9df2dd;
+  color: #092b3c;
+  margin-left: auto;
+}
+.duo-link {
+  margin-left: 0.5em;
+}
+.duo-actions button:hover,
+.duo-link:hover {
+  filter: brightness(1.13);
+}
+.duo-summary {
+  padding: 1.1em 0;
+  background: linear-gradient(110deg, #124d56, #183966);
+  border: 1px solid #44808a;
+  border-radius: 1em;
+  text-align: center;
+  font-size: 0.92em;
+  color: #d4fcfd;
+}
+.duo-summary div {
+  flex: 1;
+}
+.duo-summary div + div {
+  border-left: 1px solid #94eef34d;
+}
+.duo-summary b {
+  display: block;
+  color: white;
+  font-size: 2.25em;
+  line-height: 1.2;
+  margin-bottom: 0.12em;
+  font-weight: 810;
+}
+.duo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.66em;
+  margin: 0.72em 0;
+}
+.duo-stats button,
+.duo-picks button {
+  line-height: 1.3;
+  min-width: 0;
+  text-align: left;
+  background: #1d2e4d;
+  border: 1px solid #324a71;
+  border-radius: 0.8em;
+  padding: 0.78em 1em;
+}
+.duo-stats button:hover:enabled,
+.duo-picks button:hover {
+  background: #26456a;
+  border-color: #79dcd0;
+}
+.duo-stats button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.duo-stats span,
+.duo-stats small {
+  color: #c6d6ee;
+  font-size: 0.85em;
+}
+.duo-stats b {
+  display: block;
+  font-size: 1.48em;
+  color: #a6f4df;
+  margin: 0.08em 0;
+}
+.duo-stats small {
+  gap: 0.55em;
+  min-height: 1.9em;
+}
+.duo-icons {
+  flex: none;
+}
+.duo-icons .portrait.c,
+.duo-ally .portrait.c {
+  width: 2.05em;
+  height: 2.05em;
+}
+.duo-ally {
+  align-items: center;
+  color: #e4edff;
+}
+.duo-icons .portrait + .portrait {
+  margin-left: -0.39em;
+}
+.duo-columns {
+  gap: 1.1em;
+  margin-top: 1.25em;
+}
+.duo-columns > section {
+  min-width: 0;
+}
+.duo-columns > section:only-child {
+  grid-column: 1 / -1;
+}
+.duo-picks {
+  display: grid;
+  gap: 0.35em;
+  max-height: 17em;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.duo-picks button {
+  font-size: 0.86em;
+  padding: 0.68em 0.72em;
+  gap: 0.6em;
+}
+.duo-picks button span:last-child {
+  color: #a7edd8;
+  white-space: nowrap;
+}
+.duo-picks b {
+  overflow-wrap: anywhere;
+}
+.calendar-area {
+  margin-top: 1.6em;
+}
+.duo-year {
+  display: grid;
+  gap: 0.8em;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1em;
+}
+.duo-year > div {
+  background: #152440;
+  border: 1px solid #2c4363;
+  border-radius: 0.7em;
+  padding: 0.65em;
+}
+.duo-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.22em;
+  margin-top: 0.47em;
+}
+.duo-month i,
+.duo-month button {
+  aspect-ratio: 1/1;
+  border-radius: 24%;
+  background: #293b5c;
+}
+.duo-month button {
+  color: #082137;
+  font-size: 0.74em;
+  font-weight: 750;
+}
+.duo-month .heat-1 {
+  background: #74afbc;
+}
+.duo-month .heat-2 {
+  background: #66d7ce;
+}
+.duo-month .heat-3 {
+  background: #89fbd1;
+}
+.duo-month .heat-4 {
+  background: #fff2ab;
+}
+.duo-month button:hover {
+  outline: 2px solid #fff;
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  .medal-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .medal-preview button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.22em 0.55em;
+    text-align: left;
+    padding: 0.7em 0.58em;
+  }
+  .medal-preview .medal-icon {
+    grid-row: span 2;
+    font-size: 0.74em;
+  }
+  .medal-preview b {
+    align-self: end;
+  }
+  .medal-preview small {
+    align-self: start;
+    margin: 0;
+  }
+  .duo-year {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .duo-entry {
+    padding: 0.8em 0.65em;
+    gap: 0.55em;
+  }
+  .moment-grid button {
+    font-size: 0.85em;
+    gap: 0.55em;
+  }
+}
+@media (max-width: 680px) {
+  .duo-content,
+  .medal-groups,
+  .medal-tabs,
+  .medal-detail,
+  .medal-empty {
+    padding-inline: 1em;
+  }
+  .duo-actions {
+    padding: 0 1em 0.9em;
+    gap: 0.4em;
+  }
+  .duo-actions button {
+    font-size: 0.82em;
+    padding: 0.65em 0.7em;
+  }
+  .duo-stats,
+  .duo-year {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+  .duo-stats button {
+    padding: 0.72em;
+  }
+  .duo-stats b {
+    font-size: 1.25em;
+  }
+  .duo-stats small {
+    font-size: 0.78em;
+  }
+  .duo-summary {
+    font-size: 0.79em;
+  }
+  .duo-summary b {
+    font-size: 1.85em;
+  }
+  .duo-columns,
+  .trophy-grid {
+    grid-template-columns: 1fr;
+  }
+  .duo-year > div {
+    padding: 0.48em;
+  }
+  .duo-month {
+    gap: 0.16em;
+  }
+  .duo-month button {
+    font-size: 0.64em;
+  }
+  .medal-tabs button {
+    font-size: 0.82em;
+  }
+  .trophy-grid .medal-icon {
+    font-size: 0.8em;
+  }
+  .guide-head:has(.privacy) h2 {
+    font-size: 1.2em;
+  }
+  .duo-picks button {
+    font-size: 0.82em;
+  }
+}
+@media (max-width: 360px) {
+  .social-row[data-duo] strong {
+    font-size: 0.9em;
+  }
+  .moment-grid button {
+    font-size: 0.78em;
+  }
+  .duo-entry strong {
+    font-size: 1em;
+  }
+  .duo-stats small {
+    flex-wrap: wrap;
+  }
+  .duo-year {
+    grid-template-columns: 1fr;
+  }
+  .duo-actions button {
+    font-size: 0.75em;
+  }
+  .medal-preview button {
+    font-size: 0.82em;
+  }
+}

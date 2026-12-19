@@ -1,0 +1,206 @@
+/* The illustrated layers are independent of the interactive story content. */
+.story-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  z-index: -1;
+  color: var(--light);
+  background: var(--night);
+  --center-x: 75%;
+  --center-y: 40%;
+  --dial: min(57vw, 95vh);
+}
+.scene-atmosphere, .scene-shade, .scene-glow, .scene-dust {
+  position: absolute;
+  inset: 0;
+}
+.scene-atmosphere {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 98% 56%, color-mix(in srgb, currentColor 14%, transparent), transparent 49%);
+}
+#story .scene-plate {
+  position: absolute;
+  top: var(--center-y);
+  left: var(--center-x);
+  width: var(--dial);
+  height: var(--dial);
+  transform: translate(-50%, -50%);
+  opacity: .73;
+  overflow: visible;
+}
+.scene-glow {
+  background:
+    radial-gradient(ellipse 29% 42% at var(--center-x) 0%, color-mix(in srgb, currentColor 46%, transparent), transparent),
+    linear-gradient(117deg, transparent 49%, color-mix(in srgb, currentColor 12%, transparent) 55%, transparent 58%),
+    linear-gradient(117deg, transparent 55%, color-mix(in srgb, currentColor 20%, transparent) 57%, transparent 58%);
+  mix-blend-mode: screen;
+}
+.scene-dust {
+  inset: -10%;
+  background:
+    radial-gradient(circle at 47px 26px, #fffcda 0 1px, transparent 1.7px) 0 0 / 237px 179px,
+    radial-gradient(circle at 93px 96px, currentColor 0 1.4px, transparent 2px) 0 0 / 271px 241px,
+    radial-gradient(circle at 83px 72px, #fff 0 .6px, transparent 1.2px) 0 0 / 169px 117px;
+  opacity: .72;
+  mask-image: radial-gradient(ellipse at var(--center-x) 45%, transparent 3%, black 47%, transparent 75%);
+}
+.scene-shade {
+  background:
+    linear-gradient(180deg, #040811c9, transparent 18%, transparent 68%, #030813d9),
+    linear-gradient(90deg, #0306138c, transparent 55%);
+}
+#story .scene-edge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(24vh, 23vw);
+  opacity: .55;
+  mask-image: linear-gradient(0deg, #0002, black 62%);
+}
+#story .kicker {
+  color: white;
+  gap: .85em;
+  letter-spacing: .085em;
+  text-shadow: 0 1px 5px #000b;
+  flex-wrap: wrap;
+  row-gap: .35em;
+}
+.scene-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  color: var(--light);
+}
+#story .scene-mark::after {
+  content: '';
+  width: 2.15em;
+  height: 1px;
+  margin-left: .25em;
+  background: currentColor;
+  opacity: .8;
+}
+#story .scene-mark svg { width: 1.53em; height: 1.53em; }
+#story .story-lead { text-shadow: 0 2px 12px #020617b0; }
+#story .story-lead button { text-shadow: none; }
+#story .story-lead .note { color: #e8effb; }
+#story .story-lead .figure { color: color-mix(in srgb, var(--accent) 78%, var(--light)); }
+#story .story-progress { gap: clamp(2px, .34vw, 9px); }
+#story .story-progress button::after { height: 3px; }
+#story .story-progress [data-section-start] { margin-left: clamp(2px, .55vw, 12px); }
+#story .story-progress button[aria-current]::after {
+  background: var(--light);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--light) 65%, transparent);
+}
+#story .story-progress button:hover::after { background: white; }
+.section-links {
+  position: absolute;
+  left: 50%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  height: 3.05em;
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, .57vw, 15px);
+}
+.section-links button {
+  position: relative;
+  color: #c1ccdf;
+  width: 2.5em;
+  height: 2.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #070e20b0;
+  border: 1px solid #e6effc40;
+}
+.section-links button:hover, .section-links button[aria-current] {
+  color: var(--light);
+  background: color-mix(in srgb, var(--light) 16%, #070c18);
+  border-color: var(--light);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--light) 23%, transparent);
+}
+.section-links button[aria-current]::after {
+  content: '';
+  width: .44em;
+  height: .44em;
+  background: currentColor;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: -.78em;
+}
+#story .story-lead .profile-tags button { border-color: color-mix(in srgb, var(--light) 38%, transparent); }
+@media (min-width: 861px) and (min-aspect-ratio: 10/11) {
+  #story:is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:has(.record-wall,.moment-grid),.layout-cover:not(.opening)) .story-scene {
+    --center-x: 30%;
+    --center-y: 34%;
+    --dial: min(49vw, 80vh);
+  }
+  #story:is(.layout-ranking,.layout-collection,.layout-comparison,.layout-record:has(.record-wall,.moment-grid),.layout-cover:not(.opening)) .scene-shade {
+    background: linear-gradient(180deg, #030916cf, transparent 23%, #03081579 49%, #050a19dc 91%),
+                linear-gradient(90deg, #03071675, transparent 53%);
+  }
+}
+@media (max-width: 1050px), (max-aspect-ratio: 10/11) {
+  .section-links { display: none; }
+}
+@media (max-width: 860px), (max-aspect-ratio: 10/11) {
+  .scene-atmosphere {
+    --center-x: 53%;
+    --center-y: 46%;
+    --dial: min(82vw, 41svh);
+    height: clamp(240px, 45svh, 96vw);
+    mask-image: linear-gradient(black 54%, transparent 96%);
+  }
+  .scene-shade { background: linear-gradient(#030813a1, transparent 12svh, transparent 18svh, #04091699 31svh, transparent 50svh); }
+  #story .scene-edge { height: 110px; opacity: .37; mask-image: linear-gradient(black, transparent 78%); }
+  #story .kicker { letter-spacing: .045em; gap: .62em; row-gap: .4em; }
+  #story .scene-mark::after { width: 1.45em; }
+  #story .story-progress { gap: .4vw; }
+}
+
+/* Only the scenery moves continuously. A page turn never blocks input. */
+:root[data-motion=on] .scene-dust { animation: dust-rise 16s linear infinite alternate; }
+:root[data-motion=on] .scene-glow { animation: light-pass 10s ease-in-out infinite alternate; }
+:root[data-motion=on] .scene-plate { animation: dial-breathe 7s ease-in-out infinite alternate; }
+:root[data-motion=on] #story:is([data-scene=prism],[data-scene=compass]) .scene-plate {
+  animation: dial-turn 18s ease-in-out infinite alternate;
+}
+:root[data-motion=on] #story[data-scene=current] .scene-edge {
+  animation: current-shift 8s ease-in-out infinite alternate;
+}
+:root[data-motion=on] #story[data-scene=laurel] .scene-glow {
+  background: conic-gradient(from 147deg at 88% -10%, transparent 0deg, #ffdf852e 7deg, transparent 11deg 19deg, #ffc55744 24deg, transparent 35deg);
+}
+:root[data-motion=on] #story[data-scene=stars] .scene-dust { animation: glimmer 3.5s ease-in-out infinite alternate; }
+:root[data-motion=on]:has(dialog[open]) #story :is(.story-scene, .story-scene *),
+:root[data-motion=on] #story[data-sleep] :is(.story-scene, .story-scene *) { animation-play-state: paused; }
+#story[data-enter] .story-scene { animation: var(--arrival) .68s var(--settle) backwards; }
+#story[data-enter][data-same-scene] .story-scene { animation: art-in .42s ease-out backwards; }
+#story[data-enter=back] .story-scene { --origin: 24%; --side: -1; }
+#story[data-enter=forward] .story-scene { --origin: 76%; --side: 1; }
+#story[data-scene=dawn] { --arrival: daybreak; }
+#story[data-scene=summit] { --arrival: pennant; }
+#story[data-scene=prism] { --arrival: refract; }
+#story[data-scene=current] { --arrival: surf; }
+#story[data-scene=stars] { --arrival: starlight; }
+#story[data-scene=laurel] { --arrival: spotlight; }
+#story[data-scene=compass] { --arrival: compass-iris; }
+@keyframes dust-rise { from { transform: translate(-1%, 6%); } to { transform: translate(2%, -7%); } }
+@keyframes light-pass { from { transform: translateX(-7%); opacity: .46; } to { transform: translateX(8%); opacity: .96; } }
+@keyframes dial-breathe { from { opacity: .5; } to { opacity: .84; } }
+@keyframes dial-turn {
+  from { transform: translate(-50%, -50%) rotate(-5deg); }
+  to { transform: translate(-50%, -50%) rotate(5deg); }
+}
+@keyframes current-shift { from { transform: scaleX(1.14) translateX(-5%); } to { transform: scaleX(1.14) translateX(5%); } }
+@keyframes glimmer { from { opacity: .2; } to { opacity: 1; } }
+@keyframes daybreak { from { opacity: .18; transform: translateY(3%) scale(1.06); } }
+@keyframes pennant { from { opacity: .22; transform: translateX(calc(var(--side) * 5%)) skewX(-5deg); } }
+@keyframes refract { from { clip-path: polygon(50% 32%, 65% 50%, 50% 68%, 35% 50%); } to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); } }
+@keyframes surf { from { clip-path: ellipse(78% 6% at var(--origin) 100%); } to { clip-path: ellipse(160% 125% at var(--origin) 100%); } }
+@keyframes starlight { from { opacity: 0; transform: scale(1.1); } }
+@keyframes spotlight { from { clip-path: polygon(46% 0, 54% 0, 67% 100%, 33% 100%); } to { clip-path: polygon(0 0, 100% 0, 120% 100%, -20% 100%); } }
+@keyframes compass-iris { from { clip-path: circle(4% at var(--origin) 45%); } to { clip-path: circle(110% at var(--origin) 45%); } }

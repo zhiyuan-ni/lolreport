@@ -1,0 +1,97 @@
+/* Overview starts a reading directly. The directory switches in place. */
+.year-actions .story-choices,
+.year-range,
+.edition-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65em;
+}
+.year-actions { gap: .75em; }
+.year-actions .story-choices {
+  gap: .5em;
+  flex-wrap: nowrap;
+}
+.story-choices button,
+.edition-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 48px;
+  padding: .8em 1em;
+  border-radius: 7px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.story-choices svg { width: 1.05em; height: 1.05em; flex: none; }
+.story-choices small,
+.edition-picker small {
+  color: inherit;
+  font-size: .79em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  font-weight: 580;
+  opacity: .8;
+}
+.story-choices .story-full {
+  border: 1px solid #b2d8ff66;
+  background: #101e36bd;
+  color: #edfbff;
+}
+.story-choices .story-full:hover { border-color: var(--sky); background: #213758; }
+.year-range { margin-top: .9em; gap: .1em 1.3em; }
+.year-range .year-link { font-size: 1em; gap: .3em; }
+.year-range .year-link svg { width: 1.1em; height: 1.1em; }
+.edition-picker {
+  margin: 0 1.65em .7em;
+  border-bottom: 1px solid #91aac244;
+  flex-wrap: nowrap;
+}
+.edition-picker button {
+  color: #bccee7;
+  padding: .4em .8em .65em;
+  min-height: 40px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: .97em;
+}
+.edition-picker button:hover { color: white; }
+.edition-picker button[aria-pressed=true] {
+  background: none;
+  box-shadow: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.contents .guide-top { padding-bottom: 1px; }
+@media (min-width: 721px) {
+  .contents .edition-picker {
+    position: absolute;
+    top: 50%;
+    right: 5.5em;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+  .contents .guide-head > div { max-width: 42%; }
+  .year-cover:is([data-live],[data-rig]) .year-actions { max-width: 45vw; row-gap: .7em; }
+  .year-actions .story-choices button, .year-actions .ceremony-entry { font-size: clamp(14px, 1.18vw, 18px); }
+  .year-actions .ceremony-entry { min-height: 48px; }
+}
+@media (max-width: 980px) {
+  .year-cover:is([data-live],[data-rig]) .year-actions { max-width: 100%; }
+  .year-actions { row-gap: .75em; }
+}
+@media (max-width: 720px) {
+  .year-actions .story-choices { width: 100%; max-width: 400px; }
+  .year-actions .story-choices button { flex: 1; padding-inline: .5em; font-size: 15px; }
+  .year-actions .ceremony-entry { width: 100%; max-width: 400px; min-height: 44px; }
+  .edition-picker { margin-inline: 1em; gap: 0; }
+  .edition-picker button { flex: 1; padding-inline: .35em; font-size: .9em; }
+  .year-range { margin-top: .4em; }
+}
+@media (max-width: 400px) {
+  .story-choices button svg { display: none; }
+  .year-actions .story-choices button { font-size: 14px; }
+  .edition-picker button { font-size: .84em; }
+}

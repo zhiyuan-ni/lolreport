@@ -1,0 +1,123 @@
+/* One canvas is both the large preview and the PNG source. */
+#guide.posters {
+  width: min(94vw, 950px);
+  background: var(--night);
+  border-color: #ffffff36;
+}
+.posters .guide-top { background: var(--night); }
+.posters .guide-head { padding: 1.25em 1.7em; }
+.posters .guide-head > div { display: flex; align-items: baseline; gap: .9em; flex-wrap: wrap; }
+.posters .guide-head p { margin: 0; color: var(--accent); }
+.poster-studio {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 0 2em;
+  padding: 0 1.7em 1.35em;
+}
+.poster-sheet {
+  position: relative;
+  cursor: zoom-in;
+  display: grid;
+  place-items: center;
+  padding: 1.1em;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #ffffff17, #ffffff08);
+  border: 1px solid #ffffff0f;
+  grid-row: span 2;
+}
+.poster-sheet svg {
+  width: 2.25em;
+  height: 2.25em;
+  position: absolute;
+  bottom: .45em;
+  right: .45em;
+  padding: .44em;
+  background: #070e20cf;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+}
+.poster-studio.enlarged { display: block; }
+.enlarged .poster-sheet { width: 100%; cursor: zoom-out; }
+.enlarged .poster-sheet canvas { width: 100%; }
+.enlarged .poster-sheet svg { display: none; }
+.enlarged .poster-controls, .enlarged .poster-status { display: none; }
+.poster-sheet canvas {
+  width: min(100%, 46svh);
+  aspect-ratio: 27 / 40;
+  height: auto;
+  box-shadow: 0 8px 26px #0007;
+}
+.poster-controls {
+  min-width: 0;
+  display: grid;
+  gap: 1.3em;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  align-self: end;
+}
+.poster-options, .poster-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .65em; }
+.poster-options button { font-size: min(.94em, 1.62vw); font-weight: 650; color: var(--soft); }
+.poster-options canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 27 / 40;
+  height: auto;
+  margin-bottom: .65em;
+  border-radius: .32em;
+  outline: 1px solid #ffffff36;
+  outline-offset: 2px;
+}
+.poster-options button[aria-pressed=true] { color: var(--accent); box-shadow: none; background: none; }
+.poster-options button[aria-pressed=true] canvas { outline: 2px solid currentColor; }
+.poster-options button:hover canvas { outline-color: white; }
+.poster-sizes { grid-template-columns: 1fr 1fr; }
+.poster-sizes button {
+  padding: .62em .2em;
+  font-weight: 630;
+  border: 1px solid var(--hairline);
+  background: #ffffff08;
+  border-radius: .56em;
+}
+.poster-sizes button[aria-pressed=true] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 10%,transparent);
+  box-shadow: none;
+}
+.poster-sizes small { font-size: .86em; font-weight: 450; margin-top: .16em; }
+#guide.posters .poster-controls p { font-size: .93em; line-height: 1.65; margin: 0; color: var(--soft); }
+.poster-save {
+  display: flex;
+  gap: .5em;
+  align-items: center;
+  justify-content: center;
+  padding: .9em .6em;
+  border-radius: .55em;
+  background: var(--accent);
+  color: #080f1c;
+  font-weight: 750;
+}
+.poster-save svg { width: 1.35em; height: 1.35em; }
+.poster-save:hover { filter: brightness(1.1); }
+.poster-controls:disabled { opacity: .56; }
+.poster-status { align-self: start; text-align: center; padding-top: .6em; min-height: 2.2em; color: var(--soft); font-size: .9em; }
+.poster-status button { color: var(--accent); text-decoration: underline; }
+.honors .prize-actions { flex-wrap: wrap; gap: .85em 1.2em; }
+.honors [data-poster] { color: var(--brass); }
+@media (max-width: 700px) {
+  .posters .guide-head { padding: .85em 1em; }
+  .posters .guide-head h2 { font-size: 1.32em; }
+  .posters .guide-head > div { gap: .15em .65em; }
+  .poster-studio { grid-template-columns: 1fr; padding: 0 1em .45em; }
+  .poster-sheet { grid-row: auto; padding: .55em; margin-bottom: 1.1em; }
+  .poster-sheet canvas { width: min(100%, 26svh); }
+  .poster-controls { gap: .9em; }
+  .poster-options { gap: .32em; }
+  .poster-options button { font-size: min(.86em, 3.2vw); }
+  .poster-options canvas { width: min(80%, 6.7svh); margin: 0 auto .6em; }
+  .poster-sizes button { padding: .4em .2em; }
+  #guide.posters .poster-controls p { font-size: .85em; line-height: 1.45; }
+  .poster-save { padding: .7em; }
+}
