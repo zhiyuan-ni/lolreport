@@ -1,6 +1,8 @@
 const $ = s => document.querySelector(s);
 const main = $('#main'), popup = $('#detail');
-let lang = (pageOptions.get('lang') || data.Language)==='en'?'en':'zh', month = -1, query = '';
+const linkLanguage = pageOptions.get('lang');
+let lang = ['en', 'zh'].includes(linkLanguage) ? linkLanguage : data.Language === 'zh' ? 'zh' : 'en';
+let month = -1, query = '';
 const startPage = pageOptions.get('page') || (data.Edition ? 'story' : 'overview');
 let page = ['story','home','c','i','time','a'].includes(startPage) ? startPage : 'overview';
 if(page==='a'&&!hasAugments)page='home';

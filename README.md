@@ -11,7 +11,7 @@ If you are upgrading from AramReport, launch **LOLReport.exe** and update any sh
 
 ### Desktop settings in 0.58.0
 
-Select **Settings** or press **Ctrl + ,** in the center. The close button and Escape return to the previous view.
+The app starts in English on first launch and preserves saved language choices. Select **Settings** or press **Ctrl + ,** in the center to change the language. The close button and Escape return to the previous view.
 
 - **General** sets the interface language, first page, local 3D stage and whether to detect League on launch. A manual start still loads saved profiles. Choose **Check League** to connect. The `-offline` option takes precedence and keeps League detection off throughout the session.
 - **Reports** selects the language for new yearly reports and new custom reports. The default follows the interface. Reading length and privacy apply to new custom reports only. Existing drafts retain their choices. **Open report** always opens the private yearly overview.

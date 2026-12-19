@@ -14,7 +14,7 @@ const request = (path, fields = {}, signal) => fetch('/' + path, {
   body: JSON.stringify(fields),
 });
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-let lang = 'zh', useStage = true, state, selected, year, featured, section = 'home', pending = false;
+let lang = 'en', useStage = true, state, selected, year, featured, section = 'home', pending = false;
 const t = (zh, en) => lang === 'zh' ? zh : en;
 const nameOf = item => esc(item.Names[lang === 'zh' ? 1 : 0] || item.Names[0]);
 const format = n => n.toLocaleString('en-US');

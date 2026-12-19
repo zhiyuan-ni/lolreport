@@ -47,7 +47,7 @@ type centerSettings struct {
 
 func defaultSettings() centerSettings {
 	return centerSettings{
-		Language: "zh", Stage: "auto", Start: "home", Check: "startup", Window: "standard",
+		Language: "en", Stage: "auto", Start: "home", Check: "startup", Window: "standard",
 		Edition: "highlights", Privacy: "private", ReportLanguage: "match",
 	}
 }

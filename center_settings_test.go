@@ -15,7 +15,7 @@ func TestDesktopSettings(t *testing.T) {
 	t.Run("ARAM-237 portable preferences are bounded and strictly typed", func(t *testing.T) {
 		root := t.TempDir()
 		path := filepath.Join(root, settingsFile)
-		if p, bad := readSettings(root); bad || p != defaultSettings() {
+		if p, bad := readSettings(root); bad || p != defaultSettings() || p.Language != "en" || p.ReportLanguage != "match" || p.reportLanguage() != "en" {
 			t.Fatal("missing defaults")
 		}
 		for _, input := range []string{"null", "{}", `{"Window":"--app=foreign"}`, strings.Repeat("x", 1025)} {
@@ -30,7 +30,7 @@ func TestDesktopSettings(t *testing.T) {
 			}
 		}
 		p := defaultSettings()
-		p.Language = "en"
+		p.Language = "zh"
 		p.Check = "manual"
 		p.Privacy = "anonymous"
 		if err := writeSettings(root, p); err != nil {
@@ -48,7 +48,7 @@ func TestDesktopSettings(t *testing.T) {
 				t.Fatal("unexpected preference accepted", field)
 			}
 		}
-		if saved, bad := readSettings(root); bad || saved != p {
+		if saved, bad := readSettings(root); bad || saved != p || saved.reportLanguage() != "zh" {
 			t.Fatal("lost existing settings")
 		}
 		files, _ := os.ReadDir(root)

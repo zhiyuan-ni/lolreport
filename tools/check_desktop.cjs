@@ -1,4 +1,4 @@
-// ARAM-242. Check two real offline launches with a disposable legacy archive.
+// ARAM-242. Check offline restarts with a disposable legacy archive.
 // node tools/check_desktop.cjs <executable> [screenshot-directory]
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -18,11 +18,12 @@ async function main(){
       const tab=name=>click('[data-tab="'+name+'"]');
       const set=(key,value)=>click('[data-setting="'+key+'"][data-value="'+value+'"]');
       assert.equal(await page.locator('.first-steps').count(),0);
+      assert.equal(await page.locator('h1').innerText(),'Report center');
       assert.equal(await page.locator('.banner dd').first().innerText(),'1');
       assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'/favicon.ico');
       await page.keyboard.press('Control+,');
       await page.waitForSelector('#options[open]');
-      await click('[data-lang=en]');
+      assert.equal(await page.locator('[data-lang=en]').getAttribute('aria-pressed'),'true');
       await click('[data-model]');
       await set('Start','builder');
       await set('Check','manual');
@@ -73,16 +74,21 @@ async function main(){
       assert.deepEqual(await page.evaluate(()=>[lang,useStage,section,builderDraft.Edition,builderDraft.Privacy,builderDraft.Language,state.Detection]),
         ['en',false,'builder','full','anonymous','zh','offline']);
       await click('[data-options]:visible');
+      await click('[data-lang=zh]');
+    });
+    await visit(browser,exe,base,async({page,click})=>{
+      assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+      await click('[data-options]:visible');
       await click('[data-defaults]');
-      assert.ok(await page.evaluate(()=>lang==='zh'&&useStage&&prefs.Check==='startup'&&prefs.Window==='standard'));
+      assert.ok(await page.evaluate(()=>lang==='en'&&useStage&&prefs.Check==='startup'&&prefs.Window==='standard'));
       await page.route('**/settings',r=>r.fulfill({status:500}));
-      await click('[data-lang=en]');
+      await click('[data-lang=zh]');
       assert.equal(await page.locator('#options .save-error').count(),1);
-      assert.equal(JSON.parse(fs.readFileSync(config,'utf8')).Language,'zh');
+      assert.equal(JSON.parse(fs.readFileSync(config,'utf8')).Language,'en');
       await click('[data-close]');
       await click('nav [data-section=home]');
       await click('.builder-shortcut');
-      assert.ok(await page.evaluate(()=>builderDraft.Edition==='highlights'&&builderDraft.Privacy==='private'));
+      assert.ok(await page.evaluate(()=>builderDraft.Edition==='highlights'&&builderDraft.Privacy==='private'&&builderDraft.Language==='en'));
     });
     console.log('Branding, window controls, settings, archive compatibility and restarts passed.');
   });

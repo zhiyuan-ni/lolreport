@@ -87,7 +87,7 @@ async function main(){
       await build('next');
       await choose('anonymous');
       await choose('full');
-      await choose('en');
+      assert.equal(await page.locator('[data-build][data-value=en]').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('.print-type h2').innerText(),'Year in review');
       await build('back');
       assert.equal(await page.locator('[data-build=mode][aria-pressed=true]').count(),2);
@@ -102,6 +102,7 @@ async function main(){
       assert.equal(await page.locator('#build-year').inputValue(),'2025');
       assert.equal(await page.locator('[data-build=mode]').count(),1);
       await build('next');
+      await choose('zh');
       await build('create');
       const files=outputs();
       assert.equal(files.length,2);

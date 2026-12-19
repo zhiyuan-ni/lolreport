@@ -77,12 +77,13 @@ async function main(){
       if(shots)await page.screenshot({path:resolve(shots,label+'.png'),fullPage:true});
     };
     assert.equal(await page.locator('.welcome [data-action=scan]').count(),0);
-    await click('[data-welcome-lang=en]');
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('[data-welcome-lang=zh]').count(),1);
     await click('.welcome [data-action=sample]');
     const sample=fs.readdirSync(base).find(file=>file.startsWith('LOLReport-sample-'));
     assert.ok(sample,'No sample file');
     await inspectSample(browser,resolve(base,sample,'LOLReport-Sample.html'));
-    assert.deepEqual(fs.readdirSync(root),['LOLReport.settings.json']);
+    assert.deepEqual(fs.readdirSync(root),[]);
     await click('.welcome [data-section=data]');
     await page.waitForSelector('[data-manage=upload-restore]');
     await click('nav [data-section=home]');
@@ -114,6 +115,7 @@ async function main(){
     }
     assert.equal(notices.size,6);
     await click('[data-welcome-lang=zh]');
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
     state.Profiles=[p]; state.Detection='ready';
     await click('.welcome [data-action=refresh]');
     await shot('welcome-ready');

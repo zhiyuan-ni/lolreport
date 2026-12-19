@@ -32,12 +32,21 @@ function compute(games, contacts = [], inspect = null, extra = {}, hash = '') {
   const result = vm.runInNewContext(
     scripts +
       (inspect
-        ? '\nlang = "en"; JSON.stringify((' + inspect.toString() + ')())'
-        : '\nlang = "en"; JSON.stringify({albums, slotTotals, maxSlots, fullHands, wall: buildWall(), profile: styleProfile(),social,duos:[...duoReports.values()],badges:medals().map(({earned,value})=>({earned,value})),highlights:moments(),masked:(hiddenNames=true,social.people.map(nameOf))})'),
+        ? '\nJSON.stringify((' + inspect.toString() + ')())'
+        : '\nJSON.stringify({albums, slotTotals, maxSlots, fullHands, wall: buildWall(), profile: styleProfile(),social,duos:[...duoReports.values()],badges:medals().map(({earned,value})=>({earned,value})),highlights:moments(),masked:(hiddenNames=true,social.people.map(nameOf))})'),
     { document, location: { hash }, URLSearchParams, TextDecoder },
   );
   return JSON.parse(result);
 }
+
+test('Reports default to English and honor explicit report and link languages', () => {
+  const initial = (Language, hash) => compute([{}], [], () => lang, { Language }, hash);
+  assert.equal(initial(), 'en');
+  assert.equal(initial('zh'), 'zh');
+  assert.equal(initial('zh', '#lang=en'), 'en');
+  assert.equal(initial('en', '#lang=zh'), 'zh');
+  assert.equal(initial('zh', '#lang=invalid'), 'zh');
+});
 
 test('ARAM-21 historical picks stay outside patch coverage and counts use distinct matches', () => {
   const r = compute([{ a: [99, 101, 101], c: 3 }, { a: [99] }]);
