@@ -30,10 +30,59 @@
 [data-share-save]:hover { filter: brightness(1.09); }
 [data-share-save] svg { width: 1.24em; height: 1.24em; flex: none; }
 .share-action small { display: block; margin-top: .75em; font-size: .82em; color: var(--soft); overflow-wrap: anywhere; }
-.share-link { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+.share-link { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: .24em; white-space: nowrap; }
 #guide.share-dialog { width: min(94vw, 560px); background: var(--night); }
 .share-dialog .share-panel { margin: 0; border: 0; padding: 1.6em; grid-template-columns: 1fr; gap: 1.3em; }
 .share-dialog .share-emblem { width: 60px; }
+.project-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.5em;
+  padding: clamp(20px, 2.5vw, 40px) 0;
+  margin-top: clamp(24px, 2.4vw, 44px);
+  border-top: 1px solid var(--hairline);
+}
+.project-links a {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 1.25em;
+  color: inherit;
+  text-decoration: none;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 6px;
+}
+.project-links a:is(:hover, :focus-visible) b { color: var(--accent); }
+.project-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.project-links a svg {
+  flex: none;
+  width: 111px;
+  height: 111px;
+  border-radius: 5px;
+  stroke: none;
+}
+.project-links span { min-width: 0; line-height: 1.35; }
+.project-links b { font-size: 1.1em; font-weight: 680; }
+.project-links i { color: var(--accent); font-style: normal; }
+.project-links small { display: block; margin-top: .35em; color: var(--soft); font-size: .9em; text-wrap: balance; overflow-wrap: anywhere; }
+#guide .project-links {
+  margin: 0 1.6em;
+  padding: 1.2em 0;
+  gap: 1em;
+  font-size: .92em;
+}
+#guide .project-links a { flex-direction: column; text-align: center; gap: .6em; }
+@media (max-width: 890px) {
+  .year-wrap .project-links a { flex-direction: column; text-align: center; gap: .75em; }
+}
+@media (max-width: 510px) {
+  .project-links { gap: .6em; font-size: 14px; align-items: start; }
+  #guide .project-links { margin: 0 .8em; gap: .6em; font-size: 14px; }
+  .project-links b { font-size: 1em; }
+  .project-links i { display: none; }
+}
 @media (max-width: 950px) {
   .share-panel { grid-template-columns: minmax(0, 1fr) 230px; }
   .share-emblem { display: none; }

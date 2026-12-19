@@ -88,6 +88,7 @@ var viewerFiles = map[string]string{
 	"__SCENE_ART__":         "viewer/scenes/scenes.svg",
 	"__VISUALS_STYLE__":     "viewer/scenes/visuals.css",
 
+	"__PROJECT_LINKS__": "viewer/sharing/project.js",
 	"__POSTERS_STYLE__": "viewer/sharing/posters.css",
 	"__POSTERS__":       "viewer/sharing/posters.js",
 	"__SHARE_STYLE__":   "viewer/sharing/share.css",

@@ -57,19 +57,19 @@ function drawVaultPrint(canvas, facts, art) {
   text(facts.year, 540, 117, 52, gold, 600);
   text(facts.title, 540, 205, 70, paper, 940, 720);
   text(facts.mode, 540, 265, 33, silver, 900);
-  for (const y of [308, 1206]) {
+  for (const y of [308, 1122]) {
     line(99, y, 981, y, '#a28355');
     diamond(540, y, 10);
   }
   const slots = [
-    [], [[540, 738]], [[305, 738], [775, 738]],
-    [[540, 533], [305, 949], [775, 949]],
-    [[305, 533], [775, 533], [305, 961], [775, 961]],
+    [], [[540, 730]], [[305, 730], [775, 730]],
+    [[540, 525], [305, 919], [775, 919]],
+    [[305, 525], [775, 525], [305, 919], [775, 919]],
   ][facts.items.length];
   if (slots.length === 4) {
-    line(114, 757, 966, 757, '#425569');
-    line(540, 362, 540, 1152, '#425569');
-    diamond(540, 757, 6);
+    line(114, 704, 966, 704, '#425569');
+    line(540, 340, 540, 1090, '#425569');
+    diamond(540, 704, 6);
   }
   facts.items.forEach((entry, i) => {
     const [x, y] = slots[i];
@@ -88,7 +88,7 @@ function drawVaultPrint(canvas, facts, art) {
     text(entry.caption, 0, 168, 27, gold, 390);
     ctx.restore();
   });
-  text('LOLReport', 540, 1272, 32, gold, 880, 660);
+  drawProjectFooter(ctx, 1218, gold);
 }
 
 async function openVaultPrint(state) {

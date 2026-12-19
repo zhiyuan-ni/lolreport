@@ -133,8 +133,8 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     text(detail, 1008, 98, 33, tint, 500, 680, 'right');
   }
   function footer(color) {
-    line(1480, color + '66');
-    text(year, 1008, 1541, 32, color, 155, 760, 'right');
+    line(1390, color + '66');
+    drawProjectFooter(ctx, 1494, color);
   }
   function metric(i, x, y, color, labelColor, width = 278) {
     text(stats[i][0], x, y, 73, color, width, 780);
@@ -150,9 +150,9 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     glow.addColorStop(1, ink + '00');
     block(0, 0, 1080, 1600, night);
     block(0, 0, 1080, 1600, glow);
-    heading(white, mode, accent);
+    heading(white, year + '    /    ' + mode, accent);
     line(140, trim + '77');
-    text(emblem, cx, 205, 38, trim, 700, 640, 'center');
+    text(emblem + '    /    ' + stats[0][1] + '  ' + stats[0][0], cx, 205, 36, trim, 895, 640, 'center');
     text(name, cx, 316, 98, white, 946, 840, 'center');
     for (let i = 1; i < 160; i++) {
       const x = 26 + i * 307 % 1028, y = 334 + i * i * 43 % 812;
@@ -212,17 +212,16 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     ring(cx, cy, 21, trim, 3);
     ring(cx, cy, 6, white, 12);
 
-    line(1154, trim + '77');
+    line(1144, trim + '77');
     const cols = traits.length === 4 ? 2 : Math.max(1, traits.length);
     const width = 936 / cols;
     traits.forEach(({ label, value }, i) => {
       const x = 72 + (i % cols + .5) * width;
-      const y = traits.length === 4 ? 1217 + 146 * Math.floor(i / cols) : 1290;
-      text(label, x, y, 35, trim, width - 32, 600, 'center');
-      text(value, x, y + 58, 49, white, width - 32, 780, 'center');
+      const y = traits.length === 4 ? 1190 + 116 * Math.floor(i / cols) : 1248;
+      text(label, x, y, 32, trim, width - 32, 600, 'center');
+      text(value, x, y + 51, 46, white, width - 32, 780, 'center');
     });
     footer(soft);
-    text(t('年度人格', 'Play style') + '    /    ' + stats[0][1] + '  ' + stats[0][0], 72, 1541, 32, soft, 720, 600);
   } else if (theme === 'hero') {
     block(0, 0, 1080, 1600, night);
     if (scene) picture(scene, 0, 0, 1080, 860, focus);
@@ -233,20 +232,20 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     text(name, 68, 880, 122, white, 944, 870);
     text(tags, 72, 951, 35, accent, 936, 650);
     line(1003, accent + '80');
-    stats.forEach((_, i) => metric(i, 72 + (i % 3) * 322, 1100 + Math.floor(i / 3) * 163, white, soft));
+    stats.forEach((_, i) => metric(i, 72 + (i % 3) * 322, 1082 + Math.floor(i / 3) * (signature ? 133 : 169), white, soft));
     if (signature) {
       let x = 72;
       if (portrait) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(112, 1403, 40, 0, Math.PI * 2);
+        ctx.arc(112, 1329, 40, 0, Math.PI * 2);
         ctx.clip();
-        picture(portrait, 72, 1363, 80, 80);
+        picture(portrait, 72, 1289, 80, 80);
         ctx.restore();
-        ring(112, 1403, 41, accent, 3);
+        ring(112, 1329, 41, accent, 3);
         x = 180;
       }
-      text(t('本命英雄', 'Signature champion') + '    ' + signature, x, 1418, 40, accent, 1008 - x);
+      text(t('本命英雄', 'Signature champion') + '    ' + signature, x, 1344, 40, accent, 1008 - x);
     }
     footer(soft);
   } else if (theme === 'honors') {
@@ -279,8 +278,8 @@ function paintPoster(canvas, theme, scale, facts, assets) {
       600,
       'center',
     );
-    const height = Math.min(153, 510 / awards.length);
-    const offset = 930 + (510 - height * awards.length) / 2;
+    const height = Math.min(145, 460 / awards.length);
+    const offset = 918 + (460 - height * awards.length) / 2;
     awards.forEach((a, i) => {
       const y = offset + height * i;
       line(y, '#ebc27352');
@@ -306,14 +305,14 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     text(facts.peak, 716, 928, 72, white, 290, 770);
     text(t('开局高峰', 'Peak hour'), 716, 980, 30, soft, 290, 550);
     line(1040, '#ffffff4d');
-    text(t('每月对局', 'Monthly matches'), 72, 1124, 40, white);
+    text(t('每月对局', 'Monthly matches'), 72, 1104, 40, white);
     const high = Math.max(1, ...months);
     months.forEach((n, i) => {
       const x = 72 + i * 79;
-      const h = (184 * n) / high;
-      block(x, 1360 - h, 64, Math.max(h, 2), n === high ? accent : accent + '88');
-      if (n) text(fmt(n), x + 32, 1348 - h, 24, white, 74, 650, 'center');
-      text(pad(i + 1), x + 32, 1416, 27, soft, 64, 530, 'center');
+      const h = (150 * n) / high;
+      block(x, 1309 - h, 64, Math.max(h, 2), n === high ? accent : accent + '88');
+      if (n) text(fmt(n), x + 32, 1297 - h, 24, white, 74, 650, 'center');
+      text(pad(i + 1), x + 32, 1358, 27, soft, 64, 530, 'center');
     });
     footer(soft);
   } else {
@@ -331,7 +330,7 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     text(name, 72, 1063, 93, ink, 936, 790);
     text(tags, 72, 1137, 33, dark, 936, 550);
     line(1201, dark);
-    for (let i = 0; i < 3; i++) metric(i, 72 + i * 322, 1333, dark, ink);
+    for (let i = 0; i < 3; i++) metric(i, 72 + i * 322, 1294, dark, ink);
     footer(dark);
   }
 }
@@ -376,6 +375,7 @@ async function openPosters(theme) {
         <button type="button" class="poster-save">${glyph('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}${t('保存匿名 PNG', 'Save anonymous PNG')}</button>
       </fieldset>
       <div class="poster-status" role="status">${t('正在生成预览…', 'Preparing preview…')}</div>
+      ${projectLinks()}
     </div>`,
     'posters',
   );

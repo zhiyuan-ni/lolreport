@@ -434,22 +434,24 @@ function drawDuoPoster(canvas, facts, portraits, local) {
   ];
   metrics.forEach(([value, name], i) => {
     const x = 216 + i * 324;
-    if (i) block(x - 162, 1081, 2, 108, trim + '55');
-    text(value, x, 1131, 68, white, 296, 'center', 760);
-    text(name, x, 1186, 32, trim, 295, 'center', 550);
+    if (i) block(x - 162, 1052, 2, 108, trim + '55');
+    text(value, x, 1102, 68, white, 296, 'center', 760);
+    text(name, x, 1157, 32, trim, 295, 'center', 550);
   });
-  text(local('同队开局时段', 'Shared start times'), 68, 1307, 37, white, 475, 'left');
+  text(local('同队开局时段', 'Shared start times'), 68, 1221, 35, white, 475, 'left');
   const right = modeCount > 1 && (!known || known === total)
     ? local(modeCount + ' 种模式', modeCount + ' modes')
     : known ? local(`${fmt(wins)} 胜  ·  ${fmt(known - wins)} 负`, `${fmt(wins)} W  ·  ${fmt(known - wins)} L`) : '';
-  text(right, 1012, 1307, 32, accent, 442, 'right');
+  text(right, 1012, 1221, 32, accent, 442, 'right');
   const peak = Math.max(1, ...hours);
   hours.forEach((n, i) => {
-    const h = n ? Math.max(6, Math.round(118 * n / peak)) : 3;
-    block(70 + 39.5 * i, 1473 - h, 32, h, n === peak ? trim : n ? accent : white + '51');
+    const h = n ? Math.max(6, Math.round(91 * n / peak)) : 3;
+    block(70 + 39.5 * i, 1332 - h, 32, h, n === peak ? trim : n ? accent : white + '51');
   });
   for (const h of [0, 6, 12, 18, 24])
-    text(pad(h) + ':00', 66 + h * 39.5, 1528, 28, white, 112, h === 0 ? 'left' : h === 24 ? 'right' : 'center', 530);
+    text(pad(h) + ':00', 66 + h * 39.5, 1371, 26, white, 112, h === 0 ? 'left' : h === 24 ? 'right' : 'center', 530);
+  block(68, 1394, 944, 2, trim + '55');
+  drawProjectFooter(ctx, 1494, white, 68, local('zh', 'en'));
 }
 
 async function saveDuoPoster(d, button) {

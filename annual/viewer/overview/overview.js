@@ -304,5 +304,6 @@ function annualOverview() {
       ${lobbyDirectory(facts, profile, subject, earned, badges.length)}
       ${modeGallery()}${modeStoryOverview()}${feature ? featureSection(feature) : ''}
       ${personaOverview(profile)}${yearHighlights()}${memoryOverview()}${yearShortcuts()}${sharePanel()}
+      ${projectLinks()}
     </div>`;
 }

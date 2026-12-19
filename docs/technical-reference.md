@@ -146,6 +146,21 @@ To check the annual overview offline with Playwright and local Chrome, run `node
 
 To check the Hall of Honors offline with Playwright and local Chrome, run `node tests/annual/check_vault.cjs <private.html> [matching-anonymous.html]`. The optional second file checks that the same exhibits, evidence and printed image are available in both files.
 
+### Sharing checks
+
+The report embeds the website and GitHub QR codes locally. The links use fixed public URLs and open only when selected. The Chinese website code includes the language preference. Neither code includes report data. To change a URL, update the matching QR matrix in `annual/viewer/sharing/project.js` and check the exported images again.
+
+Run these checks from the repository root with Node.js 24, Chrome, Playwright and a current Windows build. Use a fresh fixture folder for each run. The optional decoder check uses Pillow and zxing-cpp in the test environment.
+
+```powershell
+$env:NODE_PATH = (Resolve-Path -LiteralPath 'website/node_modules').Path
+node tests/annual/demo_compare.cjs output/share-test/fixture
+.\LOLReport.exe -mode recap -dir output/share-test/fixture -year 2026 -open=false
+go run -mod=readonly website/sample.go output/share-test
+node tests/annual/check_sharing.cjs output/share-test/sample.html output/share-test/images output/share-test/fixture/LOLReport-2026.html
+python tests/annual/check_sharing_qr.py output/share-test/images
+```
+
 ### Windows resources and viewer bundle
 
 The Windows amd64 build links `desktop_windows_amd64.syso` directly. After changing the version or mascot, regenerate it and the matching icon with `node desktop/resources.cjs` before building. This maintenance step needs Node, sharp and GNU windres for x86-64. The packaged source already includes the compiled resources.

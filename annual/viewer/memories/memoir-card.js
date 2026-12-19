@@ -146,11 +146,11 @@ function drawMemoirCard(canvas, card, { art, icon, focus }, back) {
     line('M116 1112H360L376 1128H704L720 1112H964', gold + '77');
     for (let i = 0; i < 5; i++) gem(408 + i * 66, 1112, 20, i < card.level);
     const pair = card.metrics.slice(0, 2);
-    if (pair.length === 2) line('M540 1196V1344', gold + '77');
+    if (pair.length === 2) line('M540 1160V1308', gold + '77');
     pair.forEach(({ label, value }, i) => {
       const x = pair.length === 1 ? 540 : 318 + 444 * i;
-      text(value, x, 1270, 88, white, 380, 780);
-      text(label, x, 1341, 43, gold, 395, 580);
+      text(value, x, 1234, 88, white, 380, 780);
+      text(label, x, 1305, 43, gold, 395, 580);
     });
   } else {
     text(card.champion, 540, 641, 88, white, 870, 810);
@@ -159,8 +159,8 @@ function drawMemoirCard(canvas, card, { art, icon, focus }, back) {
       text(card.title, 540, 732, 52, gold, 840, 620);
       fields.push({ label: t('收藏等级', 'Card tier'), value: pad(card.level) + ' / 05' });
     }
-    const spacing = Math.min(115, 680 / fields.length);
-    const start = 1070 - spacing * (fields.length - 1) / 2;
+    const spacing = Math.min(108, 562 / fields.length);
+    const start = 1038 - spacing * (fields.length - 1) / 2;
     fields.forEach(({ label, value }, i) => {
       const y = start + i * spacing;
       if (i) line(`M132 ${y - spacing / 2}H948`, gold + '40', 2);
@@ -186,9 +186,9 @@ function drawMemoirCard(canvas, card, { art, icon, focus }, back) {
     ctx.restore();
   }
   text(card.year, 540, 136, 60, gold, 205, 780);
-  line('M143 1426H449L467 1441H613L631 1426H937', metal);
-  gem(540, 1441, 16, true);
-  text(card.mode, 540, 1510, 41, gold, 684, 650);
+  line('M143 1354H294M786 1354H937', metal);
+  text(card.mode, 540, 1366, 34, gold, 448, 650);
+  drawProjectFooter(ctx, 1458, gold, 122);
 }
 
 async function mountMemoirCard(root, facts) {

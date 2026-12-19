@@ -9,7 +9,7 @@ const scripts = [
   'awards/honours.js', 'social/social.js', 'social/duo.js', 'awards/trophies.js', 'stats/lab.js',
   'overview/overview.js', 'core/themes.js', 'core/layouts.js', 'stats/explorer.js',
   'stats/history.js', 'stats/dashboard-facts.js', 'stats/dashboard.js', 'story/narrative.js',
-  'core/motion.js', 'awards/awards.js', 'awards/ceremony.js', 'sharing/posters.js',
+  'core/motion.js', 'awards/awards.js', 'awards/ceremony.js', 'sharing/project.js', 'sharing/posters.js',
   'sharing/share.js', 'audio/score.js', 'audio/movements.js', 'audio/soundtrack.js',
   'audio/audio.js', 'scenes/prologue.js', 'scenes/scenes.js', 'overview/crest.js', 'stage/stage.js',
   'stage/foundry.js', 'stage/showcase.js', 'story/curation.js', 'stage/particles.js',
@@ -1028,6 +1028,22 @@ test('ARAM-63 poster fields never copy player identities, match dates, region or
   assert.doesNotMatch(JSON.stringify(result), /PrivateNickname|SensitiveMatch|2026-05-04|SecretRegion|May 4|undefined|NaN/);
   assert.deepEqual(Object.keys(result[0].awards[0]).sort(), ['icon', 'title', 'winner']);
   assert.equal(result[0].signature, '');
+});
+
+test('Sharing links use only public destinations for both private and anonymous reports', () => {
+  for (const language of ['en', 'zh']) {
+    const links = (anonymous) => compute([{ q: 450 }], [{ friend: true, name: 'PrivateFriend' }],
+      () => projectLinks(), { Language: language, Anonymous: anonymous, Region: 'PrivateRegion' });
+    const markup = links(false);
+    assert.equal(markup, links(true));
+    assert.deepEqual([...markup.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
+      language === 'zh' ? 'https://lolreport.pro/?lang=zh' : 'https://lolreport.pro/',
+      'https://github.com/zhiyuan-ni/lolreport',
+    ]);
+    assert.equal(markup.match(/rel="noopener noreferrer"/g).length, 2);
+    assert.equal(markup.match(/<svg /g).length, 2);
+    assert.doesNotMatch(markup, /PrivateFriend|PrivateRegion|<img|<script/);
+  }
 });
 
 test('ARAM-64 share only approved fields and escape catalog text in the JSON script', () => {

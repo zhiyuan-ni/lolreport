@@ -520,7 +520,9 @@ function chapters() {
       (hasSignature
         ? pick('c', coreID, t('本命英雄', 'Signature champion') + ' · ' + count(coreGames.length))
         : '') +
-      note(`${data.Year} · ${range} · ${reportLabel()}`),
+      note(`${data.Year} · ${range} · ${reportLabel()}` + (data.Anonymous
+        ? ` · <button class="share-link" data-project-info aria-haspopup="dialog">${t('获取 LOLReport', 'Get LOLReport')}</button>`
+        : '')),
   );
   return all;
 }

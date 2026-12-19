@@ -2,13 +2,13 @@
 
 [Current README](README.md) · [Technical reference](docs/technical-reference.md) · [GitHub releases](https://github.com/zhiyuan-ni/lolreport/releases)
 
-These notes preserve the feature descriptions and instructions from the Windows README through 0.58.0, newest first. Older entries describe the controls, file formats and limits of their time.
+These notes cover Windows releases through 0.59.0, newest first. Older entries describe the controls, file formats and limits of their time.
 
 For the original match history probe, see the [design requirements](docs/requirements/history-probe/README.md) and [early EU history comparisons](docs/requirements/history-probe/COMPARISON.md).
 
 | Versions | Section | Topics |
 | --- | --- | --- |
-| 0.58.0 to 0.51.0 | [Desktop and report center](#desktop-and-report-center) | Settings, first scan, custom reports and backups |
+| 0.59.0 to 0.51.0 | [Desktop and report center](#desktop-and-report-center) | Sharing, settings, first scan, custom reports and backups |
 | 0.50.0 to 0.40.0 | [Annual reports and analysis](#annual-reports-and-analysis) | Dashboards, music, 3D stage, honors, year comparisons and champion memoirs |
 | 0.39.0 to 0.32.0 | [Awards and shared memories](#awards-and-shared-memories) | Ceremonies, friends, play styles, mode stories and local history |
 | 0.31.3 to 0.23.0 | [Champion animations and story design](#champion-animations-and-story-design) | Match coverage, local models, spell effects, artwork and sound |
@@ -16,6 +16,13 @@ For the original match history probe, see the [design requirements](docs/require
 | 0.13.0 and earlier | [Game modes and match analysis](#game-modes-and-match-analysis) | Queue support, the augment lab, duo recaps, collections and rankings |
 
 ## Desktop and report center
+
+### Report sharing in 0.59.0
+
+- All five year poster designs, duo posters, both sides of champion cards and showcase prints now include separate QR codes for the website and GitHub. Images retain their original dimensions.
+- Open either destination from the annual overview, the export dialog or the poster studio. Recipients can also select **Get LOLReport** at the end of an anonymous story.
+- The codes work offline and contain only public URLs. Chinese reports link to the Chinese website. Opening a report makes no automatic request to either destination.
+- Generate a new report from your saved history to include the new links. Previously exported files keep their original layout.
 
 ### Open your annual report
 

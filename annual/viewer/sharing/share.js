@@ -128,12 +128,16 @@ function sharePanel() {
 }
 
 document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-project-info]')) {
+    showGuide('LOLReport', '', projectLinks(), 'share-dialog');
+    return;
+  }
   if (data.Anonymous) return;
   if (event.target.closest('[data-share-info]')) {
     showGuide(
       t('匿名版 HTML', 'Anonymous HTML'),
       '',
-      sharePanel(),
+      sharePanel() + projectLinks(),
       'share-dialog',
     );
     return;

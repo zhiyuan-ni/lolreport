@@ -2,7 +2,7 @@
 
 Turn your League of Legends match history into an interactive year in review. Revisit your first pentakill, find your most frequent duo partner and see how your champion pool changed. Saved reports open offline in your browser.
 
-**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip)** · [v0.58.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.58.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.58.0/LOLReport-0.58.0-Windows-x64.zip.sha256)
+**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.59.0/LOLReport-0.59.0-Windows-x64.zip)** · [v0.59.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.59.0/LOLReport-0.59.0-Windows-x64.zip.sha256)
 
 Windows 10 and 11 x64 · English and Simplified Chinese · EUW and EUNE
 
@@ -57,6 +57,8 @@ Live EUNE access remains unverified. Riot may return only part of a year's histo
 | A poster | In **Year posters**, choose a design and select **Save anonymous PNG**. It omits player names and individual match dates. |
 | Specific modes | In [Build report](website/dist/assets/modes.jpg), choose a year and modes. Select **Continue**, choose [Anonymous](website/dist/assets/share.jpg), then **Build and open**. |
 | The whole year | Select **Export anonymous HTML** in the yearly report. It includes every mode in that report, even when viewing just one. |
+
+Posters, champion cards and showcase prints include two QR codes. They open the [LOLReport website](https://lolreport.pro/) and [GitHub repository](https://github.com/zhiyuan-ni/lolreport). The codes contain only public links. In a shared HTML report, find both links at the bottom of the overview or select **Get LOLReport** on the final story page.
 
 Anonymous HTML removes names, account and match IDs, region and exact start minutes. It keeps dates, hours, champions, builds, results and connections between players. People who know your games may still recognize you.
 
