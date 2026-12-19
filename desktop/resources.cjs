@@ -7,10 +7,11 @@ const sharp = require('sharp');
 
 async function build() {
   const root=resolve(__dirname,'..');
-  const source=fs.readFileSync(resolve(root,'main.go'),'utf8');
+  const resources=resolve(__dirname,'resources');
+  const source=fs.readFileSync(resolve(__dirname,'cli.go'),'utf8');
   const version=source.match(/^const version = "(\d+\.\d+\.\d+)"/m)?.[1];
   if(!version)throw Error('Missing product version');
-  const mascot=await sharp(resolve(root,'annual/assets/poro.webp')).trim().png().toBuffer();
+  const mascot=await sharp(resolve(root,'annual/assets/images/poro.webp')).trim().png().toBuffer();
   const sizes=[16,20,24,32,40,48,64,96,128,256];
   const header=Buffer.alloc(6+16*sizes.length);
   header.writeUInt16LE(1,2);
@@ -28,12 +29,12 @@ async function build() {
     chunks.push(data);
     offset+=data.length;
   }
-  fs.writeFileSync(resolve(__dirname,'LOLReport.ico'),Buffer.concat(chunks));
-  const rc=fs.readFileSync(resolve(__dirname,'LOLReport.rc'),'utf8')
+  fs.writeFileSync(resolve(resources,'LOLReport.ico'),Buffer.concat(chunks));
+  const rc=fs.readFileSync(resolve(resources,'LOLReport.rc'),'utf8')
     .replaceAll('VERSION_NUMBER',version.replaceAll('.',',')+',0')
     .replaceAll('VERSION_STRING',version);
   execFileSync('windres',['--target=pe-x86-64','-J','rc','-O','coff','-o',resolve(root,'desktop_windows_amd64.syso')],
-    {cwd:__dirname,input:rc,windowsHide:true});
+    {cwd:resources,input:rc,windowsHide:true});
   console.log('Built Windows resources for LOLReport '+version);
 }
 build().catch(error=>{console.error(error.message);process.exitCode=1;});

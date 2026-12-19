@@ -2,8 +2,6 @@
 package annual
 
 import (
-	"embed"
-	"encoding/base64"
 	"encoding/csv"
 	"encoding/json"
 	"errors"
@@ -17,32 +15,6 @@ import (
 	"time"
 	_ "time/tzdata"
 )
-
-//go:embed assets/* page.html style.css modes.js app.js story.js story.css chapters.js collections.js honours.js features.css social.js social.css trophies.js duo.js celebration.css lab.js lab.css
-//go:embed overview.js overview.css themes.js themes.css layouts.js layouts.css crest.js
-//go:embed lobby-facts.js lobby.js lobby.css
-//go:embed story-arc.js story-index.js story-index.css
-//go:embed explorer.js history.js explorer.css dashboard-facts.js dashboard.js dashboard.css
-//go:embed motion.js motion.css
-//go:embed narrative.js narrative.css curation.js curation.css
-//go:embed awards.js ceremony.js ceremony.css cup.svg marquee.svg
-//go:embed posters.js posters.css
-//go:embed share.js share.css
-//go:embed score.js movements.js soundtrack.js audio.js audio.css
-//go:embed prologue.js prologue.css horizon.svg
-//go:embed scenes.js scenes.css scenes.svg visuals.css cinema.js cinema.css
-//go:embed showcase.js showcase.css stage.js studio.js stage-design.js foundry.js owl.js vendor/renderer.min.js vendor/THREE-LICENSE.txt
-//go:embed backgrounds.js backgrounds.css particles.js
-//go:embed environments.js environments.css mode-stories.js mode-stories.css
-//go:embed memories.js memories.css duo-memories.css
-//go:embed memoir.js memoir.css memoir-facts.js memoir-play.js memoir-play.css memoir-card.js memoir-card.css
-//go:embed gallery.js gallery-facts.js gallery.css
-//go:embed analysis.js analysis-facts.js analysis-charts.js analysis.css
-//go:embed vault.js vault-facts.js vault-art.js vault-views.js vault-print.js vault.css
-//go:embed compare.js compare-facts.js compare-views.js compare.css
-//go:embed chronicle.js chronicle-facts.js chronicle.css
-//go:embed personality.js personality.css insignia.js insignia.css
-var assets embed.FS
 
 type encounter struct{ Ally, Enemy, Self, AllyAP, EnemyAP, SelfAP int }
 
@@ -476,71 +448,12 @@ func (d *recap) writeHTML(dir string, options *ReportOptions) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	var parts []string
-	for key, file := range map[string]string{
-		"__BACKGROUNDS__": "backgrounds.js", "__BACKGROUND_STYLE__": "backgrounds.css",
-		"__PARTICLES__": "particles.js",
-		"__SCENES__":    "scenes.js", "__SCENE_STYLE__": "scenes.css", "__SCENE_ART__": "scenes.svg",
-		"__CINEMA__": "cinema.js", "__CINEMA_STYLE__": "cinema.css",
-		"__ENVIRONMENTS__": "environments.js", "__ENVIRONMENT_STYLE__": "environments.css",
-		"__MODE_STORIES__": "mode-stories.js", "__MODE_STORY_STYLE__": "mode-stories.css",
-		"__VAULT__": "vault.js", "__VAULT_FACTS__": "vault-facts.js", "__VAULT_ART__": "vault-art.js",
-		"__VAULT_VIEWS__": "vault-views.js", "__VAULT_PRINT__": "vault-print.js", "__VAULT_STYLE__": "vault.css",
-		"__COMPARE__": "compare.js", "__COMPARE_FACTS__": "compare-facts.js", "__COMPARE_VIEWS__": "compare-views.js", "__COMPARE_STYLE__": "compare.css",
-		"__ANALYSIS__": "analysis.js", "__ANALYSIS_FACTS__": "analysis-facts.js", "__ANALYSIS_CHARTS__": "analysis-charts.js", "__ANALYSIS_STYLE__": "analysis.css",
-		"__GALLERY__": "gallery.js", "__GALLERY_FACTS__": "gallery-facts.js", "__GALLERY_STYLE__": "gallery.css",
-		"__CHRONICLE__": "chronicle.js", "__CHRONICLE_FACTS__": "chronicle-facts.js", "__CHRONICLE_STYLE__": "chronicle.css",
-		"__MEMOIR__": "memoir.js", "__MEMOIR_STYLE__": "memoir.css", "__MEMOIR_FACTS__": "memoir-facts.js",
-		"__MEMOIR_PLAY__": "memoir-play.js", "__MEMOIR_PLAY_STYLE__": "memoir-play.css",
-		"__MEMOIR_CARD__": "memoir-card.js", "__MEMOIR_CARD_STYLE__": "memoir-card.css",
-		"__MEMORIES__": "memories.js", "__MEMORIES_STYLE__": "memories.css", "__DUO_MEMORIES_STYLE__": "duo-memories.css",
-		"__PERSONALITY__": "personality.js", "__PERSONALITY_STYLE__": "personality.css",
-		"__INSIGNIA__": "insignia.js", "__INSIGNIA_STYLE__": "insignia.css",
-		"__VISUALS_STYLE__": "visuals.css",
-		"__SHOWCASE__":      "showcase.js", "__SHOWCASE_STYLE__": "showcase.css",
-		"__STAGE__": "stage.js", "__OWL__": "owl.js", "__FOUNDRY__": "foundry.js",
-		"__STUDIO__": "studio.js", "__STAGE_DESIGN__": "stage-design.js",
-		"__ENGINE__": "vendor/renderer.min.js", "__ENGINE_LICENSE__": "vendor/THREE-LICENSE.txt",
-		"__PROLOGUE__": "prologue.js", "__PROLOGUE_STYLE__": "prologue.css", "__HORIZON__": "horizon.svg",
-		"__SCORE__": "score.js", "__MOVEMENTS__": "movements.js", "__SOUNDTRACK__": "soundtrack.js", "__AUDIO__": "audio.js", "__AUDIO_STYLE__": "audio.css",
-		"__SHARE_STYLE__": "share.css", "__SHARE__": "share.js",
-		"__STORY_ARC__": "story-arc.js", "__STORY_INDEX__": "story-index.js", "__STORY_INDEX_STYLE__": "story-index.css",
-		"__LOBBY_FACTS__": "lobby-facts.js", "__LOBBY__": "lobby.js", "__LOBBY_STYLE__": "lobby.css",
-		"__OVERVIEW__": "overview.js", "__OVERVIEW_STYLE__": "overview.css",
-		"__CREST__":  "crest.js",
-		"__THEMES__": "themes.js", "__THEMES_STYLE__": "themes.css",
-		"__LAYOUTS__": "layouts.js", "__LAYOUTS_STYLE__": "layouts.css",
-		"__EXPLORER__": "explorer.js", "__HISTORY__": "history.js", "__EXPLORER_STYLE__": "explorer.css",
-		"__DASHBOARD_FACTS__": "dashboard-facts.js", "__DASHBOARD__": "dashboard.js", "__DASHBOARD_STYLE__": "dashboard.css",
-		"__MOTION__": "motion.js", "__MOTION_STYLE__": "motion.css",
-		"__NARRATIVE__": "narrative.js", "__NARRATIVE_STYLE__": "narrative.css",
-		"__CURATION__": "curation.js", "__CURATION_STYLE__": "curation.css",
-		"__AWARDS__": "awards.js", "__CEREMONY__": "ceremony.js", "__CEREMONY_STYLE__": "ceremony.css", "__CUP__": "cup.svg", "__MARQUEE__": "marquee.svg",
-		"__POSTERS__": "posters.js", "__POSTERS_STYLE__": "posters.css",
-		"__LAB__": "lab.js", "__LAB_STYLE__": "lab.css",
-		"__SOCIAL__": "social.js", "__SOCIAL_STYLE__": "social.css",
-		"__DUO__": "duo.js", "__TROPHIES__": "trophies.js", "__CELEBRATION__": "celebration.css",
-		"__COLLECTIONS__": "collections.js", "__HONOURS__": "honours.js", "__FEATURES__": "features.css",
-		"__CHAPTERS__": "chapters.js", "__STORY__": "story.js", "__STORY_STYLE__": "story.css",
-		"__STYLE__": "style.css", "__MODES__": "modes.js", "__JS__": "app.js", "__FONT__": "assets/outfit.woff2", "__COVER__": "assets/cover.webp",
-		"__PORO__": "assets/poro.webp", "__OFL__": "assets/OFL.txt"} {
-		v, e := assets.ReadFile(file)
-		if e != nil {
-			return "", e
-		}
-		s := string(v)
-		if strings.HasSuffix(file, ".webp") || strings.HasSuffix(file, ".woff2") {
-			s = base64.StdEncoding.EncodeToString(v)
-		}
-		parts = append(parts, key, s)
-	}
-	tmpl, err := assets.ReadFile("page.html")
+	frame, err := viewerTemplate()
 	if err != nil {
 		return "", err
 	}
 	// Export from an empty, trusted document. A live page can contain names in
 	// dialogs, input values, hidden story slides and browser-added markup.
-	frame := strings.NewReplacer(parts...).Replace(string(tmpl))
 	before, after, ok := strings.Cut(frame, "__DATA__")
 	if !ok || !strings.Contains(before, "__SHARE_FRAME__") {
 		return "", errors.New("invalid report template")

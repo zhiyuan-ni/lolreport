@@ -7,7 +7,7 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { DatabaseSync } = require('node:sqlite');
 const { chromium } = require('playwright');
-const { fixture, offline } = require('../tools/check_data.cjs');
+const { fixture, offline } = require('../tests/desktop/check_data.cjs');
 
 const shots = resolve(__dirname, '../output/playwright/promo/windows');
 const executable = resolve(__dirname, '../dist/LOLReport-0.58.0/LOLReport.exe');

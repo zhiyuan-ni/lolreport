@@ -49,7 +49,7 @@ func (d *recap) loadArt(needed map[int]bool) error {
 		if name == "" || d.Art[name] != "" {
 			continue
 		}
-		raw, err := assets.ReadFile("assets/" + name + ".webp")
+		raw, err := assets.ReadFile("assets/images/" + name + ".webp")
 		if err != nil {
 			return err
 		}

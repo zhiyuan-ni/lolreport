@@ -209,7 +209,7 @@ func (d *recap) loadComparisonArt() error {
 				if key == "" || d.Art[key] != "" || private.Art[key] != "" {
 					continue
 				}
-				raw, err := assets.ReadFile("assets/" + key + ".webp")
+				raw, err := assets.ReadFile("assets/images/" + key + ".webp")
 				if err != nil {
 					return err
 				}

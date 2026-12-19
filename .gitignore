@@ -19,4 +19,4 @@ lockfile
 *.exe
 
 # Public League client certificate from static.developer.riotgames.com
-!/riot-root.pem
+!/desktop/resources/riot-root.pem

@@ -62,7 +62,11 @@ func CenterModeNames(key string) [2]string {
 
 var centerStage = sync.OnceValues(func() ([]byte, error) {
 	var js []byte
-	for _, file := range []string{"vendor/THREE-LICENSE.txt", "vendor/renderer.min.js", "owl.js", "foundry.js", "stage-design.js", "studio.js", "stage.js"} {
+	for _, file := range []string{
+		"vendor/THREE-LICENSE.txt", "vendor/renderer.min.js",
+		"viewer/stage/owl.js", "viewer/stage/foundry.js", "viewer/stage/stage-design.js",
+		"viewer/stage/studio.js", "viewer/stage/stage.js",
+	} {
 		raw, err := assets.ReadFile(file)
 		if err != nil {
 			return nil, err
@@ -87,17 +91,19 @@ func CenterAsset(kind string, id int) ([]byte, error) {
 	switch kind {
 	case "stage.js":
 		return centerStage()
-	case "poro.webp", "opening.webp", "outfit.woff2":
+	case "poro.webp", "opening.webp":
+		return assets.ReadFile("assets/images/" + kind)
+	case "outfit.woff2":
 		return assets.ReadFile("assets/" + kind)
 	case "art", "portrait":
 		hero, ok := centerHeroes()[id]
 		if !ok {
-			return assets.ReadFile("assets/opening.webp")
+			return assets.ReadFile("assets/images/opening.webp")
 		}
 		if kind == "portrait" && hero.portrait != "" {
 			return base64.StdEncoding.DecodeString(hero.portrait)
 		}
-		return assets.ReadFile("assets/" + hero.alias + ".webp")
+		return assets.ReadFile("assets/images/" + hero.alias + ".webp")
 	}
 	return nil, fs.ErrNotExist
 }

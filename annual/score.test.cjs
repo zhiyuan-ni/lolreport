@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const source = ['score.js', 'movements.js', 'soundtrack.js']
-  .map((file) => readFileSync(join(__dirname, file), 'utf8')).join('\n');
+  .map((file) => readFileSync(join(__dirname, 'viewer', 'audio', file), 'utf8')).join('\n');
 const modes = JSON.parse(readFileSync(join(__dirname, 'assets', 'modes.json'), 'utf8')).Modes;
 
 // Inspect the notes sent to Web Audio before any waveform is rendered.

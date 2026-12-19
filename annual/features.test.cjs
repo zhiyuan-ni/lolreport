@@ -4,9 +4,26 @@ const { join } = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const scripts = ['modes', 'app', 'story', 'chapters', 'collections', 'honours', 'social', 'duo', 'trophies', 'lab', 'overview', 'themes', 'layouts', 'explorer', 'history', 'dashboard-facts', 'dashboard', 'narrative', 'motion', 'awards', 'ceremony', 'posters', 'share', 'score', 'movements', 'soundtrack', 'audio', 'prologue', 'scenes', 'crest', 'stage', 'foundry', 'showcase']
-  .concat('curation', 'particles', 'stage-design', 'studio', 'backgrounds', 'cinema', 'environments', 'mode-stories', 'insignia', 'personality', 'memories', 'memoir-facts', 'memoir-play', 'memoir-card', 'memoir', 'chronicle-facts', 'chronicle', 'gallery-facts', 'gallery', 'analysis-facts', 'analysis-charts', 'analysis', 'compare-facts', 'compare-views', 'compare', 'vault-facts', 'vault-art', 'vault-views', 'vault-print', 'vault', 'lobby-facts', 'lobby', 'story-arc', 'story-index')
-  .map((name) => readFileSync(join(__dirname, name + '.js'), 'utf8'))
+const scripts = [
+  'core/modes.js', 'core/app.js', 'story/story.js', 'story/chapters.js', 'stats/collections.js',
+  'awards/honours.js', 'social/social.js', 'social/duo.js', 'awards/trophies.js', 'stats/lab.js',
+  'overview/overview.js', 'core/themes.js', 'core/layouts.js', 'stats/explorer.js',
+  'stats/history.js', 'stats/dashboard-facts.js', 'stats/dashboard.js', 'story/narrative.js',
+  'core/motion.js', 'awards/awards.js', 'awards/ceremony.js', 'sharing/posters.js',
+  'sharing/share.js', 'audio/score.js', 'audio/movements.js', 'audio/soundtrack.js',
+  'audio/audio.js', 'scenes/prologue.js', 'scenes/scenes.js', 'overview/crest.js', 'stage/stage.js',
+  'stage/foundry.js', 'stage/showcase.js', 'story/curation.js', 'stage/particles.js',
+  'stage/stage-design.js', 'stage/studio.js', 'stage/backgrounds.js', 'scenes/cinema.js',
+  'scenes/environments.js', 'story/mode-stories.js', 'story/insignia.js', 'story/personality.js',
+  'social/memories.js', 'memories/memoir-facts.js', 'memories/memoir-play.js',
+  'memories/memoir-card.js', 'memories/memoir.js', 'memories/chronicle-facts.js',
+  'memories/chronicle.js', 'memories/gallery-facts.js', 'memories/gallery.js',
+  'stats/analysis-facts.js', 'stats/analysis-charts.js', 'stats/analysis.js',
+  'compare/compare-facts.js', 'compare/compare-views.js', 'compare/compare.js',
+  'vault/vault-facts.js', 'vault/vault-art.js', 'vault/vault-views.js', 'vault/vault-print.js',
+  'vault/vault.js', 'overview/lobby-facts.js', 'overview/lobby.js', 'story/story-arc.js',
+  'story/story-index.js',
+].map((name) => readFileSync(join(__dirname, 'viewer', name), 'utf8'))
   .join('\n');
 
 function compute(games, contacts = [], inspect = null, extra = {}, hash = '') {
@@ -527,7 +544,7 @@ test('ARAM-43 each mode has embedded artwork, distinct accents and readable text
     (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), 0);
   const contrast = (light, dark) => (luminance(light) + 0.05) / (luminance(dark) + 0.05);
   for (const [k, { accent, night, ink, art }] of Object.entries(themes)) {
-    assert.ok(readFileSync(join(__dirname, 'assets', art + '.webp')).length > 1000, k);
+    assert.ok(readFileSync(join(__dirname, 'assets', 'images', art + '.webp')).length > 1000, k);
     assert.ok(contrast(rgb(accent), rgb(night)) >= 4.5, k);
     assert.ok(contrast(rgb(accent).map((x) => 0.84 + x * 0.16), rgb(ink)) >= 4.5, k);
   }
@@ -1186,7 +1203,7 @@ test('ARAM-72 the year and preview reuse sequential vertical rolls before the tr
 });
 
 test('ARAM-73 each story section has its own embedded plate, foreground and localized label', () => {
-  const art = readFileSync(join(__dirname, 'scenes.svg'), 'utf8');
+  const art = readFileSync(join(__dirname, 'viewer/scenes/scenes.svg'), 'utf8');
   const rows = compute([{}], [], () => sections().map(([name], section) => {
     const scene = storyScenes[section];
     return [scene.key, name, storySpread({ section, title: 'Page', heading: 'Title', lead: '' }), sceneBackdrop(scene)];
@@ -1217,7 +1234,7 @@ test('ARAM-74 shortcuts skip missing sections and use the first slide in the act
 });
 
 test('ARAM-75 all seven section arrivals resolve to distinct keyframes', () => {
-  const css = readFileSync(join(__dirname, 'scenes.css'), 'utf8');
+  const css = readFileSync(join(__dirname, 'viewer/scenes/scenes.css'), 'utf8');
   const keys = compute([{}], [], () => storyScenes.map((scene) => scene.key));
   const arrivals = keys.map((key) => {
     const rule = css.split('#story[data-scene=' + key + '] { --arrival: ')[1];
@@ -1410,7 +1427,7 @@ test('ARAM-84 only self-contained binary glTF of any size can reach the local de
 
 async function animationFixture(inspect) {
   const context = vm.createContext({ TextDecoder, AbortController, console });
-  vm.runInContext(['vendor/renderer.min.js', 'stage-design.js', 'studio.js', 'stage.js', 'particles.js']
+  vm.runInContext(['vendor/renderer.min.js', 'viewer/stage/stage-design.js', 'viewer/stage/studio.js', 'viewer/stage/stage.js', 'viewer/stage/particles.js']
     .map((name) => readFileSync(join(__dirname, name), 'utf8')).join('\n'), context);
   const result = await vm.runInContext(`(async () => {
     const T = RecapEngine;
@@ -1643,7 +1660,7 @@ test('ARAM-96 effects load only for a running cast and discard cancelled or mism
       return new Promise((resolve) => pending.push({ base, file, signal, resolve }));
     },
   };
-  const makePlayer = vm.runInNewContext(readFileSync(join(__dirname, 'particles.js'), 'utf8') + '\nspellPlayer', context);
+  const makePlayer = vm.runInNewContext(readFileSync(join(__dirname, 'viewer/stage/particles.js'), 'utf8') + '\nspellPlayer', context);
   const motion = { cast: { name: 'hero_spell2' }, cue: (name) => cues.push(name) };
   const player = makePlayer({}, { motion }, 'pack.html', { dataset: {} });
   player.cue('dance');
@@ -1679,7 +1696,7 @@ test('ARAM-96 texture limits release partial decodes before falling back to the 
   header.writeUInt32BE(2048, 16);
   header.writeUInt32BE(2048, 20);
   let decoded = 0, closed = 0;
-  const read = vm.runInNewContext(readFileSync(join(__dirname, 'particles.js'), 'utf8') + '\nspellAssets', {
+  const read = vm.runInNewContext(readFileSync(join(__dirname, 'viewer/stage/particles.js'), 'utf8') + '\nspellAssets', {
     modelBlob: () => new Blob([header]),
     createImageBitmap() { decoded++; return { close() { closed++; } }; },
   });
@@ -2000,7 +2017,7 @@ test('ARAM-123 one cancellable warmup feeds a bounded cache and never runs in sh
   const ctx = { data, document: { hidden: false }, navigator: {}, location: { protocol: 'file:' },
     AbortController, setTimeout(fn) { timers.set(fn, fn); return fn; }, clearTimeout(fn) { timers.delete(fn); },
     modelBlob: (raw) => raw, source(base, file) { reads.push(file); return Promise.resolve('Z2xURg' + file); } };
-  const b = vm.runInNewContext(readFileSync(join(__dirname, 'backgrounds.js'), 'utf8') +
+  const b = vm.runInNewContext(readFileSync(join(__dirname, 'viewer/stage/backgrounds.js'), 'utf8') +
     '\nreadStagePage = source; ({ warmNext, readIdle, recentRigs })', ctx);
   b.warmNext(1);
   b.warmNext(2);
