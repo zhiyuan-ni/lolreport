@@ -16,7 +16,7 @@ import (
 	"sort"
 )
 
-const version = "0.60.0"
+const version = "0.61.0"
 
 func demo() *report {
 	r := newReport("DEMO")

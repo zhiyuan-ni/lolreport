@@ -40,6 +40,7 @@ type YearCount struct {
 }
 
 type recap struct {
+	Recent         *RecentScope    `json:",omitempty"`
 	Language       string          `json:",omitempty"`
 	Edition        string          `json:",omitempty"`
 	Simulated      bool            `json:",omitempty"`
@@ -317,6 +318,9 @@ func buildReports(dir string, year int, offline bool, requested []YearCount, lan
 func (d *recap) writeHTML(dir string, options *ReportOptions) (string, error) {
 	anonymous := options != nil && options.Privacy == "anonymous"
 	filename := ReportFilename(d.Year, d.Offline)
+	if d.Recent != nil {
+		filename = "LOLReport-Recent.html"
+	}
 	if options != nil {
 		d.Language, d.Edition = options.Language, options.Edition
 		scope := "mixed"
@@ -459,16 +463,16 @@ func (d *recap) writeHTML(dir string, options *ReportOptions) (string, error) {
 		return "", errors.New("invalid report template")
 	}
 	path := filepath.Join(dir, filename)
-	standalone := strings.Replace(before, "__SHARE_FRAME__", "", 1)
-	if anonymous {
-		return path, os.WriteFile(path, []byte(standalone+string(payload)+after), 0600)
+	embedded := ""
+	if !anonymous && d.Recent == nil {
+		standalone := strings.Replace(before, "__SHARE_FRAME__", "", 1)
+		shell, err := json.Marshal([2]string{standalone, after})
+		if err != nil {
+			return "", err
+		}
+		embedded = `<script id="share-frame" type="application/json">` + string(shell) + "</script>"
 	}
-	shell, err := json.Marshal([2]string{standalone, after})
-	if err != nil {
-		return "", err
-	}
-	embedded := `<script id="share-frame" type="application/json">` + string(shell) + "</script>"
-	if d.IdleLibrary != nil {
+	if !anonymous && d.IdleLibrary != nil {
 		before = strings.Replace(before, "connect-src 'none'", "frame-src file:; connect-src 'none'", 1)
 	}
 	html := strings.Replace(before, "__SHARE_FRAME__", embedded, 1) + string(payload) + after

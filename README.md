@@ -2,7 +2,7 @@
 
 Turn your League of Legends match history into an interactive year in review. Revisit your first pentakill, find your most frequent duo partner and see how your champion pool changed. Saved reports open offline in your browser.
 
-**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.60.0/LOLReport-0.60.0-Windows-x64.zip)** · [v0.60.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.60.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.60.0/LOLReport-0.60.0-Windows-x64.zip.sha256)
+**[Official website](https://lolreport.pro/)** · **[Download for Windows x64](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.61.0/LOLReport-0.61.0-Windows-x64.zip)** · [v0.61.0 release notes](https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.61.0) · [SHA-256 checksum](https://github.com/zhiyuan-ni/lolreport/releases/download/v0.61.0/LOLReport-0.61.0-Windows-x64.zip.sha256)
 
 Windows 10 and 11 x64 · English and Simplified Chinese · EUW and EUNE
 
@@ -32,6 +32,8 @@ Extract the ZIP to a writable folder and open **LOLReport.exe**.
 3. Choose **Open report** to read it in the same window. Use the arrow at the top left or press **Esc** to return to the report center. **Open folder** takes you to the saved HTML file.
 
 Next time, use **Update matches** to add games or [Year archive](website/dist/assets/archive.jpg) to open a saved year offline.
+
+**Recent recap** in 0.61.0 opens from the latest year in **Report center** or from **Manage data**. Choose **View recap** to see the games you just added. Select a result or personal best to open the match behind it. Until your first update with new games, the recap shows up to 10 of your latest saved matches.
 
 English is the default. Press **Ctrl + ,** to change the app language. New reports follow it unless you choose a different language under **Settings → Reports**.
 
@@ -64,6 +66,7 @@ Live EUNE access remains unverified. Riot may return only part of a year's histo
 | What to share | How to export it |
 | --- | --- |
 | A poster | In **Year posters**, choose a design and select **Save anonymous PNG**. It omits player names and individual match dates. |
+| A recent session or record | In **Recent recap**, select **Share recap** or the poster icon beside a record. Save the anonymous PNG and keep the original HTML private. |
 | Specific modes | In [Build report](website/dist/assets/modes.jpg), choose a year and modes. Select **Continue**, choose [Anonymous](website/dist/assets/share.jpg), then **Build and open**. |
 | The whole year | Select **Export anonymous HTML** in the yearly report. It includes every mode in that report, even when viewing just one. |
 

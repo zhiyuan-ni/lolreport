@@ -2,13 +2,13 @@
 
 [Current README](README.md) · [Technical reference](docs/technical-reference.md) · [GitHub releases](https://github.com/zhiyuan-ni/lolreport/releases)
 
-These notes cover Windows releases through 0.60.0, newest first. Older entries describe the controls, file formats and limits of their time.
+These notes cover Windows versions through 0.61.0, newest first. Older entries describe the controls, file formats and limits of their time.
 
 For the original match history probe, see the [design requirements](docs/requirements/history-probe/README.md) and [early EU history comparisons](docs/requirements/history-probe/COMPARISON.md).
 
 | Versions | Section | Topics |
 | --- | --- | --- |
-| 0.60.0 to 0.51.0 | [Desktop and report center](#desktop-and-report-center) | In-app reading, sharing, settings, first scan, custom reports and backups |
+| 0.61.0 to 0.51.0 | [Desktop and report center](#desktop-and-report-center) | Recent recaps, in-app reading, sharing, settings, first scan, custom reports and backups |
 | 0.50.0 to 0.40.0 | [Annual reports and analysis](#annual-reports-and-analysis) | Dashboards, music, 3D stage, honors, year comparisons and champion memoirs |
 | 0.39.0 to 0.32.0 | [Awards and shared memories](#awards-and-shared-memories) | Ceremonies, friends, play styles, mode stories and local history |
 | 0.31.3 to 0.23.0 | [Champion animations and story design](#champion-animations-and-story-design) | Match coverage, local models, spell effects, artwork and sound |
@@ -16,6 +16,13 @@ For the original match history probe, see the [design requirements](docs/require
 | 0.13.0 and earlier | [Game modes and match analysis](#game-modes-and-match-analysis) | Queue support, the augment lab, duo recaps, collections and rankings |
 
 ## Desktop and report center
+
+### Recent recap in 0.61.0
+
+- Choose **View recap** in **Report center** or **Manage data** to open the latest group of new matches in the app. A scan with no new matches keeps the previous recap. New and upgraded profiles start with up to 10 saved games.
+- See a single match in detail, follow up to 20 results in order or open a section of a longer run. Filter by mode to see ranked streaks, Arena placements or Mayhem augments. Unknown results stay out of win rates.
+- Select a personal best to see the match that set it. Each record compares games from the same mode and calendar year.
+- Share the current view or one record as an anonymous **Hero** or **Keepsake** PNG. Use **Open folder** to find the private offline HTML after returning to the app.
 
 ### The new report viewer in 0.60.0
 

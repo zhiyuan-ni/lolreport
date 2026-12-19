@@ -101,7 +101,7 @@ func (r *report) syncHistory(ctx context.Context, h *historyDB) error {
 		}
 	}
 	var err error
-	r.History, err = h.merge(ctx, r.games, excluded)
+	r.History, err = h.mergeBatch(ctx, r.games, excluded, r.Automatic)
 	return err
 }
 

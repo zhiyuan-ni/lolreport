@@ -1,6 +1,6 @@
 // The poster model deliberately excludes player identities, rosters and match history.
-const posterTitle = () => t('年度海报', 'Year posters');
-const posterThemes = () => ({
+const posterTitle = () => data.Recent ? t('战报海报', 'Recap posters') : t('年度海报', 'Year posters');
+const posterThemes = () => data.Recent ? {hero:t('英雄主题','Hero'),print:t('极简收藏','Keepsake')} : ({
   hero: t('英雄主题', 'Hero'),
   honors: t('黑金荣誉', 'Honors'),
   stats: t('数据战报', 'Stats'),
@@ -9,6 +9,7 @@ const posterThemes = () => ({
 });
 
 function posterFacts() {
+  if (data.Recent) return recentPosterFacts();
   const profile = styleProfile();
   const champion = hasSignature && data.Catalog['c' + coreID]?.[t(1, 0)]?.trim();
   const unescapeLabel = (label) =>
@@ -35,6 +36,7 @@ function posterFacts() {
 }
 
 function posterFilename(theme, scale) {
+  if (data.Recent) return `LOLReport-Recent${posterSuffix()}-${theme}-${lang}-${scale}x.png`;
   return `LOLReport-${data.Year}${posterSuffix()}-${theme}-${lang}-${scale}x.png`;
 }
 
@@ -50,10 +52,10 @@ async function posterImage(src) {
   }
 }
 
-async function posterAssets() {
-  const key = coverArt();
+async function posterAssets(id = coreID) {
+  const key = coverArt(id);
   const art = artBytes(key);
-  const avatar = data.Catalog['c' + coreID]?.[2];
+  const avatar = data.Catalog['c' + id]?.[2];
   const cup = $('#cup-template').content.querySelector('svg').cloneNode(true);
   cup.setAttribute('width', '1200');
   cup.setAttribute('height', '1260');
@@ -320,7 +322,7 @@ function paintPoster(canvas, theme, scale, facts, assets) {
     block(0, 0, 1080, 1600, paper);
     heading(dark, mode, ink);
     line(148, dark);
-    text(year, 54, 404, 303, dark, 940, 850);
+    text(year, 54, 404, 303, dark, data.Recent ? 750 : 940, 850);
     mark('star', 918, 303, 145, ink);
     if (scene) picture(scene, 72, 470, 936, 465, focus);
     else {
@@ -371,7 +373,7 @@ async function openPosters(theme) {
           <button type="button" data-scale="1">${t('标准', 'Standard')}<small>1080 × 1600</small></button>
           <button type="button" data-scale="2">${t('高清', 'High resolution')}<small>2160 × 3200</small></button>
         </div>
-        ${data.Anonymous ? '' : `<p><button type="button" class="share-link" data-share-info aria-haspopup="dialog">${shareTitle()}</button></p>`}
+        ${data.Anonymous || data.Recent ? '' : `<p><button type="button" class="share-link" data-share-info aria-haspopup="dialog">${shareTitle()}</button></p>`}
         <button type="button" class="poster-save">${glyph('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}${t('保存匿名 PNG', 'Save anonymous PNG')}</button>
       </fieldset>
       <div class="poster-status" role="status">${t('正在生成预览…', 'Preparing preview…')}</div>
@@ -388,7 +390,7 @@ async function openPosters(theme) {
   const sizes = studio.querySelectorAll('[data-scale]');
   const failed = t('无法生成海报，请重试。', 'Could not create the poster. Please try again.');
   try {
-    const assets = await posterAssets();
+    const assets = await posterAssets(facts.champion);
     if (!studio.isConnected || !guide.open) return;
     function refresh() {
       status.textContent = '';

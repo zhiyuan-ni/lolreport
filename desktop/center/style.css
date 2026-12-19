@@ -79,6 +79,39 @@ h2 { font-size: clamp(19px,1.5vw,25px); font-weight: 660; }
 .hero-name { position: absolute; bottom: .93em; width: 49%; right: 0; display: flex; align-items: center; justify-content: center; gap: .8em; font-size: .9rem; font-weight: 600; color: var(--light); text-shadow: 0 1px 5px #000; }
 .hero-name i { width: 2.7em; height: 1px; background: linear-gradient(90deg,transparent,#e9c78eaa); }
 .hero-name i:last-child { transform: rotate(180deg); }
+.recent-link {
+  display: flex; width: 100%; gap: clamp(14px,1.5vw,25px); margin-top: 16px;
+  justify-content: flex-start; text-align: left; padding: 16px clamp(16px,2vw,32px);
+  border: 1px solid #6ab3ca40; border-radius: 12px;
+  background: linear-gradient(110deg,#142c40,#0c1a2a 64%,#122438);
+}
+.recent-link:hover { border-color: #8bc7df9c; background-color: var(--surface); }
+.recent-link img { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold); }
+.recent-label { display: grid; gap: .12em; }
+.recent-label b { font-size: 1.13rem; }
+.recent-label small, .recent-count { color: var(--soft); }
+.recent-count { margin-inline: auto 0; font-size: .94rem; }
+.recent-count strong { margin-left: 1em; color: var(--paper); }
+.recent-track { display: flex; gap: 3px; align-items: center; }
+.recent-track i { width: 6px; height: 16px; border-radius: 1px; background: #74849a; }
+.recent-track .won { height: 24px; background: #74d2c4; }
+.recent-track .lost { height: 13px; background: #e48e85; }
+.recent-go { display: inline-flex; gap: .65em; color: var(--gold); font-weight: 640; }
+@media (max-width: 1030px) { .recent-track { display: none; } }
+@media (max-width: 910px) {
+  .recent-link { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; }
+  .recent-link img { grid-row: 1 / span 2; }
+  .recent-count { grid-column: 2; margin: 0; font-size: .83rem; }
+  .recent-go { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 540px) {
+  .recent-link { padding: 14px; gap: 7px 12px; }
+  .recent-link img { width: 38px; height: 38px; grid-row: 1; }
+  .recent-label { grid-column: 2 / span 2; }
+  .recent-count { grid-column: 1 / span 2; }
+  .recent-go { font-size: .85rem; grid-row: 2; }
+  .recent-count strong { display: none; }
+}
 .copy { width: 65%; padding: 2.4em 0 2.4em clamp(30px,3.8vw,68px); }
 .eyebrow { gap: .95em; color: var(--gold); font-weight: 620; font-size: .9rem; letter-spacing: .12em; }
 .eyebrow i:not(.dot) { width: 2.65em; height: 1px; background: var(--gold); position: relative; }

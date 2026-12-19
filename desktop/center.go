@@ -39,6 +39,7 @@ type centerProfile struct {
 	ID, Region             string
 	Connected, Unavailable bool
 	Years                  []centerYear
+	Recent                 *recentPreview `json:",omitempty"`
 }
 
 func profileCode(key string) string {
@@ -160,7 +161,14 @@ func readProfile(ctx context.Context, root, key string) (centerProfile, error) {
 	p.Region = h.region
 	set, err := h.read(ctx, 0)
 	if err == nil {
-		p.Years = centerYears(set.ordered())
+		games := set.ordered()
+		p.Years = centerYears(games)
+		if len(games) > 0 {
+			batch, scan, e := h.recentMatches(ctx, games)
+			if e == nil {
+				p.Recent = previewRecent(batch, scan)
+			}
+		}
 	}
 	return p, err
 }
@@ -206,6 +214,7 @@ type centerJob struct {
 	scanProgress
 	Action, Status, Problem, Profile       string
 	Year, Added, Updated, Unchanged, Files int
+	Recent                                 int `json:",omitempty"`
 	Bytes                                  int64
 	Output                                 string       `json:",omitempty"`
 	Viewer                                 string       `json:",omitempty"`
@@ -359,6 +368,7 @@ func (h *reportCenter) scan(ctx context.Context, p centerProfile) string {
 	h.state.Job.Added = r.History.Added
 	h.state.Job.Updated = r.History.Updated
 	h.state.Job.Unchanged = r.History.Unchanged
+	h.state.Job.Recent = r.History.recent
 	h.mu.Unlock()
 	if r.Matches == 0 {
 		return "empty"
@@ -495,6 +505,11 @@ func (h *reportCenter) start(action string, q centerRequest) bool {
 	var plan *dataPlan
 	var built *builtReport
 	switch action {
+	case "recent":
+		if selected.Unavailable || selected.Recent == nil || q.Year != 0 || q.Source != "" {
+			return false
+		}
+		phase = "reading"
 	case "sample":
 		if (q.Language != "zh" && q.Language != "en") || q.Profile != "" || q.Source != "" || q.Year != 0 {
 			return false
@@ -568,6 +583,8 @@ func (h *reportCenter) start(action string, q centerRequest) bool {
 		defer stop()
 		var problem string
 		switch action {
+		case "recent":
+			problem = h.openRecent(ctx, selected, language)
 		case "sample":
 			problem = h.openSample(ctx, q.Language)
 		case "compose":

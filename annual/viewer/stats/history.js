@@ -47,7 +47,7 @@ function historySlots(g, key) {
 function matchRow(g, extra = '') {
   const result = g.s?.won === 1 ? 'win' : g.s?.won === 0 ? 'loss' : 'unknown';
   const queue = queueLabel(g);
-  const when = `${date(g.date)} · ${clock(g)}${queue ? ` <span>${queue}</span>` : ''}`;
+  const when = `${data.Recent ? recentSpan([g]) : date(g.date)} · ${clock(g)}${queue ? ` <span>${queue}</span>` : ''}`;
   const info = [
     g.s?.seconds != null ? duration(g.s.seconds) : '',
     g.s?.damage != null ? t('伤害 ', 'Damage ') + fmt(g.s.damage) : '',
@@ -123,12 +123,12 @@ function renderHistory() {
   const ratio = kda(list);
   if (ratio !== '—') stats.push(ratio + '&nbsp;KDA');
   popup.innerHTML = `<div class="dialogbar">
-      ${trail.length > 1 ? `<button class="back link">${prevArrow} ${t('返回', 'Back')}</button>` : `<span>${modeName()} · ${data.Year}</span>`}
+      ${trail.length > 1 ? `<button class="back link">${prevArrow} ${t('返回', 'Back')}</button>` : `<span>${data.Recent ? recentTitle() : modeName()+' · '+data.Year}</span>`}
       <button class="close" aria-label="${t('关闭', 'Close')}">${glyph('M6 6l12 12M18 6L6 18')}</button>
     </div>
     <div class="detailtop" ${coverImage(art)}>
       <div class="focus">${mark}<div><h2 id="modal-title">${title}</h2><p>${stats.map(value => `<span>${value}</span>`).join('')}</p></div></div>
-      ${key === 'c' && list.length ? `<div class="history-hero-actions">${memoirButton(id)}${previewButton(id)}</div>` : ''}
+      ${key === 'c' && list.length ? `<div class="history-hero-actions">${data.Recent ? '' : memoirButton(id)}${previewButton(id)}</div>` : ''}
     </div>
     ${
       related.length

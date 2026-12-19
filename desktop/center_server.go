@@ -210,7 +210,7 @@ func (s *centerServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	case "/state":
-	case "/refresh", "/scan", "/open", "/sample", "/compose", "/locate", "/library", "/backup", "/preview", "/apply", "/folder":
+	case "/refresh", "/scan", "/open", "/recent", "/sample", "/compose", "/locate", "/library", "/backup", "/preview", "/apply", "/folder":
 		if !h.start(r.URL.Path[1:], q) {
 			w.WriteHeader(http.StatusConflict)
 			return

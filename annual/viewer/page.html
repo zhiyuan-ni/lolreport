@@ -50,6 +50,7 @@ __VAULT_STYLE__
 __LOBBY_STYLE__
 __STORY_INDEX_STYLE__
 __DASHBOARD_STYLE__
+__RECENT_STYLE__
 </style>
 </head>
 <body>
@@ -154,11 +155,14 @@ __STUDIO__
 __STAGE__
 __SHOWCASE__
 __BACKGROUNDS__
+__RECENT__
 followChampions();
 followSoundtrack();
 applyModeTheme();
 syncMotion();
-if (page === 'overview' && (pageOptions.has('preview') || document.documentElement.hasAttribute('data-preview'))) {
+if (data.Recent) {
+  render();
+} else if (page === 'overview' && (pageOptions.has('preview') || document.documentElement.hasAttribute('data-preview'))) {
   render(false);
   openShowcase(previewChampion(Number(pageOptions.get('preview') || document.documentElement.dataset.preview) || undefined));
 } else if (shouldOpenPrologue()) {

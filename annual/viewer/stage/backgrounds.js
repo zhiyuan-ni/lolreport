@@ -270,7 +270,7 @@ function followChampions() {
             if (root?.matches('.memoir-scene')) updatePose(action);
           }, () => {
             if (root === story) chapterImpact(host);
-            if (active && visible && (root === story || root?.matches('.memoir-scene'))) soundCue('impact');
+            if (active && visible && (root === story || root?.matches('.memoir-scene,.recent-cover'))) soundCue('impact');
           });
           if (!stage) return failed();
           stage.setState(false, false);
@@ -334,7 +334,8 @@ function followChampions() {
     stage.point(axis((event.clientX - rect.left) / rect.width), axis((event.clientY - rect.top) / rect.height));
   }, { passive: true });
   document.addEventListener('click', (event) => {
-    if (event.target.closest('[data-replay-cast]') && root === story && active && motionEnabled()) {
+    const replay = event.target.closest('[data-replay-cast]');
+    if (replay && active && root?.contains(replay) && motionEnabled()) {
       stopPlay();
       stage.cue('spell');
       return;

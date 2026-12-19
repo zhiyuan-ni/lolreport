@@ -66,6 +66,7 @@ type historyDB struct {
 }
 type historyStats struct {
 	Added, Updated, Unchanged, Total int
+	recent                           int
 }
 type historySet struct {
 	games    map[int64]game
@@ -119,7 +120,7 @@ func openHistory(ctx context.Context, dir, region string, seed *historySet) (*hi
 		if _, err = tx.ExecContext(ctx, "INSERT INTO profile(singleton,profile_key,region) VALUES(1,?,?)", key, region); err != nil {
 			return nil, err
 		}
-		if _, err = mergeHistory(ctx, tx, seed.ordered(), seed.excluded); err != nil {
+		if _, err = mergeHistory(ctx, tx, seed.ordered(), seed.excluded, false); err != nil {
 			return nil, err
 		}
 	} else if v != historyVersion {
@@ -320,12 +321,16 @@ func (s historySet) ordered() []game {
 }
 
 func (h *historyDB) merge(ctx context.Context, games []game, excluded map[int64]bool) (*historyStats, error) {
+	return h.mergeBatch(ctx, games, excluded, false)
+}
+
+func (h *historyDB) mergeBatch(ctx context.Context, games []game, excluded map[int64]bool, scan bool) (*historyStats, error) {
 	tx, err := h.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelSerializable})
 	if err != nil {
 		return nil, err
 	}
 	defer tx.Rollback()
-	stats, err := mergeHistory(ctx, tx, games, excluded)
+	stats, err := mergeHistory(ctx, tx, games, excluded, scan)
 	if err != nil {
 		return nil, err
 	}
@@ -337,7 +342,7 @@ func (h *historyDB) merge(ctx context.Context, games []game, excluded map[int64]
 
 // Mark custom lobbies before merging. Only a suppression key survives so
 // old JSON files and later ID-only lists cannot bring the match back.
-func mergeHistory(ctx context.Context, tx *sql.Tx, games []game, excluded map[int64]bool) (*historyStats, error) {
+func mergeHistory(ctx context.Context, tx *sql.Tx, games []game, excluded map[int64]bool, scan bool) (*historyStats, error) {
 	for id, skip := range excluded {
 		if !skip || id <= 0 {
 			continue
@@ -346,6 +351,14 @@ func mergeHistory(ctx context.Context, tx *sql.Tx, games []game, excluded map[in
 			return nil, err
 		}
 		if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO exclusions VALUES(?)", id); err != nil {
+			return nil, err
+		}
+	}
+	// Compare every insert with the same pre-scan boundary, even when the
+	// client lists matches newest first. Initial scans and imports only seed it.
+	var latest int64
+	if scan {
+		if err := tx.QueryRowContext(ctx, "SELECT coalesce(max(created_ms),0) FROM matches").Scan(&latest); err != nil {
 			return nil, err
 		}
 	}
@@ -395,6 +408,12 @@ func mergeHistory(ctx context.Context, tx *sql.Tx, games []game, excluded map[in
 		}
 		if raw == nil {
 			stats.Added++
+			if latest > 0 && g.Start > latest {
+				if err = addRecentMatch(ctx, tx, g.ID, stats.recent == 0); err != nil {
+					return nil, err
+				}
+				stats.recent++
+			}
 		} else {
 			stats.Updated++
 		}

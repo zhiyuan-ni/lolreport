@@ -75,6 +75,8 @@ var viewerFiles = map[string]string{
 	"__LOBBY__":          "viewer/overview/lobby.js",
 	"__OVERVIEW_STYLE__": "viewer/overview/overview.css",
 	"__OVERVIEW__":       "viewer/overview/overview.js",
+	"__RECENT__":         "viewer/recent/recent.js",
+	"__RECENT_STYLE__":   "viewer/recent/recent.css",
 
 	"__CINEMA_STYLE__":      "viewer/scenes/cinema.css",
 	"__CINEMA__":            "viewer/scenes/cinema.js",

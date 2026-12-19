@@ -67,10 +67,16 @@ func (h *reportCenter) buildSelection(ctx context.Context, p centerProfile, opti
 	if len(games) != selectionSize(p, options) {
 		return "stale"
 	}
+	return h.presentSelection(ctx, p, r, fmt.Sprintf("LOLReport-%d-", options.Year), func(folder string, rows *bytes.Buffer) (string, error) {
+		return annual.BuildSelection(folder, p.Region, rows, r.snapshot, options)
+	})
+}
+
+func (h *reportCenter) presentSelection(ctx context.Context, p centerProfile, r *report, prefix string, build func(string, *bytes.Buffer) (string, error)) string {
 	if ctx.Err() != nil {
 		return "canceled"
 	}
-	h.progress(scanProgress{Phase: "rendering", Matches: len(games)})
+	h.progress(scanProgress{Phase: "rendering", Matches: len(r.games)})
 	var rows bytes.Buffer
 	if r.writePlayers(&rows) != nil {
 		return "render"
@@ -79,11 +85,11 @@ func (h *reportCenter) buildSelection(ctx context.Context, p centerProfile, opti
 	if err != nil {
 		return "write"
 	}
-	folder, err := os.MkdirTemp(parent, fmt.Sprintf("LOLReport-%d-*", options.Year))
+	folder, err := os.MkdirTemp(parent, prefix)
 	if err != nil {
 		return "write"
 	}
-	file, err := annual.BuildSelection(folder, p.Region, &rows, r.snapshot, options)
+	file, err := build(folder, &rows)
 	if err != nil {
 		if file != "" {
 			os.Remove(file)

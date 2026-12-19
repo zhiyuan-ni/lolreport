@@ -126,7 +126,7 @@ function revealMotion(root, direction = 1, startDelay = 0) {
     nextRoll = now + delay;
   }
   const groups = root.querySelectorAll(
-    '.year-stats, .year-records, .board-head, .metrics:not(.board-head .metrics), .story-lead, .story-detail, .plot, .leaders, .data-panel:has(.day)',
+    '.year-stats, .year-records, .recent-numbers, .board-head, .metrics:not(.board-head .metrics), .story-lead, .story-detail, .plot, .leaders, .data-panel:has(.day)',
   );
   if (globalThis.IntersectionObserver) {
     motionObserver = new IntersectionObserver((entries, observer) => {

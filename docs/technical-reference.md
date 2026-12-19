@@ -53,6 +53,12 @@ With multiple profiles, add `-profile` followed by the exact directory name unde
 
 To merge an earlier personal export, run `.\LOLReport.exe -mode history -dir ".\reports\YOUR-REPORT-FOLDER" -list`. This changes the archive. Keep the summary, player CSV and optional challenge and social files together. At least one game must match a saved personal record and every overlap must agree. For a preview before importing, use **Manage data → Import history**.
 
+### Recent recap
+
+The optional `recent_scan` table stores match IDs for the last automatic scan that added newer games. In the same transaction as the match merge, the scanner compares newly inserted games with the latest saved start time before insertion. First scans establish that time. Imports, backfills, duplicate matches and updates to existing records never replace the selection. An archive without an eligible selection uses its latest 10 verified games or fewer.
+
+The reader rechecks those IDs against the current profile. A recap can span New Year. The previous best for each statistic comes from matches earlier than the selection in the same Berlin calendar year and mode. Lower placements win in Arena. Without a previous value, the reader skips that record. The private `reports/LOLReport-Recent-*/LOLReport-Recent.html` contains the selected games and earlier best values. The PNG export omits the region, player identities, match dates and times.
+
 ## Regenerate a saved report
 
 Choose an export folder containing `summary.json` and `players.csv`. Replace `YOUR-REPORT-FOLDER` with its name. Make a copy first to preserve the original HTML. The offline command rebuilds the year files in that folder and opens the newest one.
@@ -114,7 +120,7 @@ An explicit denial, insufficient scope or HTML refusal stops SGP. For other HTTP
 
 ## Privacy and support
 
-The report center opens an Edge or Chrome app window when available and falls back to the default browser. Annual reports, custom reports and samples open in that same window. The back arrow returns to the previous screen. Saved HTML files still work independently.
+The report center opens an Edge or Chrome app window when available and falls back to the default browser. Annual reports, recent recaps, custom reports and samples open in that same window. The back arrow returns to the previous screen. Saved HTML files still work independently.
 
 The app uses two temporary loopback ports to isolate the reader from the report center and its session credentials. Keep both addresses private. Each opening gets a new reader URL. The reader verifies the generated files before serving them and can load model and effect data listed in a private report. Returning to the center revokes the URL. Both services stop shortly after all center windows close.
 
@@ -136,11 +142,19 @@ go vet ./...
 go build -buildvcs=false -trimpath -ldflags="-s -w" -o LOLReport.exe .
 ```
 
+### Windows release package
+
+Run `.\tools\package-windows.ps1` from the repository root after committing the version, Windows resources, release notes and download links. It builds from a Git archive of HEAD and writes the portable ZIP and its checksum under `dist/`. The staging folder under `output/` contains the exact source, launchers, dependency notices, executable and user guide. If you already built `dist/LOLReport-<version>/LOLReport.exe` for screenshots, the two executables must match.
+
+The script leaves existing release archives intact. Verify the extracted package before publishing the version tag, ZIP and checksum. The local Git setting `lolreport.autoPush` applies only to Codex updates as described in [AGENTS.md](../AGENTS.md). It does not install a Git hook.
+
 ### Browser checks
 
 The optional browser logic tests run with `node --test annual/features.test.cjs annual/score.test.cjs` using Node.js built-ins. The executable and generated report work without Node.js.
 
 To check the center, run `node tests/desktop/check_center.cjs <executable> [existing-data-root]` with Playwright and local Chrome. The test starts the local server in offline mode and simulates scan controls in the browser.
+
+Run `node tests/desktop/check_recent.cjs <executable>` with Node.js 24, Playwright and local Chrome to test single games, mixed modes, long runs, record details, PNG downloads and offline reading with temporary profiles.
 
 Run `node tests/desktop/check_welcome.cjs <executable>` for the real sample, simulated client states and first report. Run `node tests/desktop/check_desktop.cjs <executable>` for settings, restart persistence and window controls. Both accept an optional screenshot directory as the second argument. These checks use temporary profiles and local Chrome.
 

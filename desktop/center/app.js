@@ -141,6 +141,40 @@ function feature(y) {
       <span class="hero-name"><i></i>${nameOf(hero)}<i></i></span>
     </div>`;
 }
+function recentLink(p) {
+  const r=p?.Recent;
+  if(!r)return '';
+  const dates=new Intl.DateTimeFormat(t('zh-CN','en-GB'),
+    {timeZone:'UTC',year:'numeric',month:t('long','short'),day:'numeric'})
+    .formatRange(new Date(r.First+'T12:00Z'),new Date(r.Last+'T12:00Z'));
+  const title=t('最近战报','Recent recap');
+  const results=r.Results.slice().reverse().map(w=>`<i class="${w===1?'won':w===0?'lost':'unknown'}"></i>`).join('');
+  const fresh=r.Scan && state.Job?.Recent>0 && state.Job.Profile===p.ID;
+  const source=fresh?t('本次新增','New this scan'):r.Scan?t('上次新增','Last batch'):t('最近对局','Latest games');
+  const record=[r.Known?t(`${r.Wins} 胜 ${r.Known-r.Wins} 负`,`${r.Wins}W ${r.Known-r.Wins}L`):'',
+    r.Matches>r.Known?t(`${r.Matches-r.Known} 场未知`,`${r.Matches-r.Known} unknown`):''].filter(Boolean).join(' · ');
+  return `<button type="button" class="recent-link" data-action="recent">
+    <img alt="" src="/portrait/${r.Hero.ID}">
+    <span class="recent-label"><b>${title}</b><small>${dates}</small></span>
+    <span class="recent-count">${source} · ${count(r.Matches)}${record?`<strong>${record}</strong>`:''}</span>
+    ${r.Results.length>1?`<span class="recent-track" aria-hidden="true">${results}</span>`:''}
+    <span class="recent-go">${t('查看战报','View recap')}${icon('forward')}</span>
+  </button>`;
+}
+
+function scanNote(job, initial) {
+  if(!job.Added && !job.Updated)return t('战绩已是最新','Your matches are up to date');
+  if(!initial && job.Added) {
+    const parts=[];
+    if(job.Recent)parts.push(t(`新对局 ${count(job.Recent)}`,`${format(job.Recent)} new`));
+    const older=job.Added-(job.Recent||0);
+    if(older)parts.push(t(`补录 ${count(older)}`,`${count(older)} backfilled`));
+    if(job.Updated)parts.push(t(`补全 ${count(job.Updated)}`,`${format(job.Updated)} updated`));
+    return parts.join(' · ');
+  }
+  return mergeResult(job);
+}
+
 function home(p,y) {
   if(!p && state.Profiles.length) return accountList();
   if(!y) return welcome();
@@ -152,6 +186,7 @@ function home(p,y) {
       <dl>${stats.map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
       <div class="actions"><button class="primary" data-action="open">${t('进入报告','Open report')}${icon('forward')}</button>${updateButton(p)}<button class="text builder-shortcut" data-section="builder">${icon('builder')}${t('定制报告','Customize')}</button></div>
     </div></section>
+    ${y===p.Years[0]?recentLink(p):''}
     <div class="summary"><h2>${t('年度概览','Year overview')}</h2><small>${icon('history')}${t('最近对局','Last game')}　${shortDate(y.Last)}</small></div>
     <div class="panels">${modePanel(y)}${heroPanel(y)}</div>`;
 }
@@ -256,6 +291,7 @@ function openReader(job, fromSettings) {
   const reader=$('#reader');
   const back=fromSettings?t('设置','Settings'):titles()[section];
   const title=job.Action==='sample'?t('示例报告','Sample report'):
+    job.Action==='recent'?t('最近战报','Recent recap'):
     privacyName(job.Action==='compose'?builderDraft.Privacy:'private');
   reader.innerHTML=`<div class="reader-bar">
     <button type="button" class="reader-back" aria-keyshortcuts="Escape" autofocus>${icon('forward')}${back}<kbd>Esc</kbd></button>
@@ -311,7 +347,7 @@ function progress(job) {
     job.Found ? t(`发现 ${job.Found} 场对局`,`${job.Found} games found`) : job.Matches ? count(job.Matches) : '';
 }
 
-function result(job) {
+function result(job, initial=false) {
   const area=$('#notice');
   const problems={
     archive:t('本地档案读取失败','Could not read the local archive'),
@@ -332,14 +368,15 @@ function result(job) {
     const [status,hint]=detectionInfo();
     message=state.Detection==='missing'?status:hint;
   }
-  else if(job.Action==='scan') message=mergeResult(job)+t('　·　复用 '+format(job.Cached||0)+' 场',' · '+format(job.Cached||0)+' cached');
+  else if(job.Action==='scan') message=scanNote(job,initial)+(job.Cached?t(' · 复用 '+format(job.Cached)+' 场',' · '+format(job.Cached)+' cached'):'');
+  else if(job.Action==='recent') message=t('最近战报已保存','Recent recap saved');
   else if(job.Action==='open') message=t(`${job.Year} 年度报告已生成`,`${job.Year} report created`);
   else if(job.Action==='compose')message=t(`${job.Year} 年度报告已生成　·　${count(job.Matches)}`,`${job.Year} report created · ${count(job.Matches)}`);
   else message=dataResult(job);
   if(job.Problem==='skipped')message=dataResult(job)+' · '+message;
   area.className=job.Status;
-  const retry=(job.Status==='error'||job.Status==='canceled')&&['scan','open','refresh','sample'].includes(job.Action);
-  const canRepeat=job.Action==='sample'||(job.Profile===selected&&(job.Action==='open'||profile()?.Connected));
+  const retry=(job.Status==='error'||job.Status==='canceled')&&['scan','open','recent','refresh','sample'].includes(job.Action);
+  const canRepeat=job.Problem!=='stale'&&(job.Action==='sample'||(job.Profile===selected&&(['open','recent'].includes(job.Action)||profile()?.Connected)));
   const action=canRepeat?job.Action:'refresh';
   area.innerHTML=!message?'':`<span>${message}</span>${job.Output?`<button class="text" data-locate="${job.Output}">${icon('folder')}${t('打开文件夹','Open folder')}</button>`:''}${retry?`<button class="text" data-action="${action}" data-year="${job.Year}">${t('重试','Retry')}</button>`:''}
     <button class="icon" data-dismiss aria-label="${t('关闭','Dismiss')}">${icon('close')}</button>`;
@@ -360,10 +397,10 @@ async function run(action, target=year, fields) {
   $('#notice').replaceChildren();
   try {
     const firstScan=action==='scan' && profile()?.Years.length===0;
-    const args=fields??(action==='sample'?{Language:lang}:action==='open'||action==='scan'?{Profile:selected,Year:target||0}:{});
+    const args=fields??(action==='sample'?{Language:lang}:action==='recent'?{Profile:selected}:action==='open'||action==='scan'?{Profile:selected,Year:target||0}:{});
     let res=args instanceof FormData ? await fetch('/preview',{method:'POST',headers:{Authorization:'Bearer '+key},body:args,credentials:'omit'}) : await request(action,args);
     if(res.status===400)return result({Status:'error',Problem:'source'});
-    if(res.status===409 && ['apply','compose','locate'].includes(action))return result({Status:'error',Problem:'stale'});
+    if(res.status===409 && ['apply','compose','locate','recent'].includes(action))return result({Status:'error',Problem:'stale'});
     const conflict=res.status===409;
     if(conflict)res=await request('state');
     for (;;) {
@@ -403,7 +440,7 @@ async function run(action, target=year, fields) {
       await run('library',year,{Profile:selected||''});
       if(job.Status==='done'&&action==='refresh')return;
     }
-    result(job);
+    result(job,firstScan);
     if(!conflict&&action==='preview'&&job.Status==='done'&&job.Preview)reviewData(job.Preview);
   } catch { lost(); }
   finally {pending=false;}

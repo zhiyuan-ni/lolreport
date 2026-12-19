@@ -12,7 +12,7 @@ const { fixture, offline } = require('../tests/desktop/check_data.cjs');
 const language = process.argv[2] || 'en';
 assert(['en', 'zh'].includes(language), 'Usage: node capture.cjs [en|zh]');
 const shots = resolve(__dirname, '../output/playwright/promo/windows', language);
-const executable = resolve(__dirname, '../dist/LOLReport-0.60.0/LOLReport.exe');
+const executable = resolve(__dirname, '../dist/LOLReport-0.61.0/LOLReport.exe');
 
 function createArchive(root, matches) {
   const folder = fixture(root);

@@ -29,7 +29,7 @@ For the first public release, use **Settings → Pages → GitHub Actions** as t
 
 ## Feature screenshots
 
-Run the following commands from this directory on Windows with Node.js 24, Playwright, Chrome and the local v0.60.0 release available. The shared desktop test helper uses the website's Playwright installation.
+Run the following commands from this directory on Windows with Node.js 24, Playwright, Chrome and the local v0.61.0 release available. The shared desktop test helper uses the website's Playwright installation.
 
 ```powershell
 $env:NODE_PATH = (Resolve-Path -LiteralPath 'node_modules').Path

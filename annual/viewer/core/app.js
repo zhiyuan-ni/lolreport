@@ -58,6 +58,7 @@ const icons = {
 const icon = k => '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
 function render(animate=true){
  unmountCoverStage();
+ if(data.Recent)page='overview';
  document.body.classList.toggle('reading',page==='story');
  document.body.classList.toggle('browsing',page!=='story' && page!=='overview');
  document.body.classList.toggle('on-cover',page==='overview');
@@ -68,6 +69,7 @@ function render(animate=true){
  resetMotion();
  stopPlay();
  renderNavigation();
+ if(data.Recent)return renderRecent(animate);
  if(page==='overview'){
   main.innerHTML=annualOverview();
   mountLobbyHorizon();
@@ -101,7 +103,7 @@ document.addEventListener('click',e=>{
    return;
   }
   const album=d.key==='a'&&b.closest('.album-preview,.album-grid');
-  const scope=(chronicle.open || gallery.open || analysisPanel.open || comparePanel.open || vault.open || trail[0]?.fromLobby) && popup.contains(b) && trail.length ? trail.at(-1).list : album?mayhemGames:games;
+  const scope=(data.Recent || chronicle.open || gallery.open || analysisPanel.open || comparePanel.open || vault.open || trail[0]?.fromLobby) && popup.contains(b) && trail.length ? trail.at(-1).list : album?mayhemGames:games;
   detail(d.key,Number(d.id),scope);
   return;
  }

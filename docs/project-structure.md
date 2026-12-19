@@ -25,7 +25,7 @@ LOLReport/
 ├── tests/
 │   ├── desktop/                  Playwright checks for the desktop app
 │   └── annual/                   Playwright checks and a fictional multi-year export
-├── tools/                        Python model and effect exporters and their tests
+├── tools/                        Windows packaging, model and effect exporters and tests
 ├── website/                      Landing page, sample generator and site checks
 │   └── dist/                     Static website files
 ├── docs/                         Technical guides and original requirements
@@ -61,7 +61,7 @@ The portable app uses the executable folder by default. The `-out` option select
 | Path | Purpose |
 | --- | --- |
 | `private-cache/` | Profile databases and match details |
-| `reports/` | Scan exports, annual reports and custom HTML |
+| `reports/` | Scan exports, annual reports, recent recaps and custom HTML |
 | `backups/` | Private, unencrypted profile backups |
 | `LOLReport.settings.json` | Preferences shared by this portable installation |
 | `assets-cache/` | Optional local champion models, textures and effects |

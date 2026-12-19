@@ -1,9 +1,9 @@
 /* One visual layer moves between the active page and its foreground dialog. */
 #motion-slot { display: contents; }
 #story .story-tools [data-rigs] svg { display: block; }
-#story [data-replay-cast][hidden], :root[data-motion=off] #story [data-replay-cast] { display: none; }
-#story [data-replay-cast] { color: var(--light); background: var(--night); border-width: 1px; }
-#story [data-replay-cast]:hover { color: var(--night); background: var(--light); border-color: var(--light); }
+:is(#story,.recent-cover) [data-replay-cast][hidden], :root[data-motion=off] [data-replay-cast] { display: none; }
+:is(#story,.recent-cover) [data-replay-cast] { color: var(--light); background: var(--night); border-width: 1px; }
+:is(#story,.recent-cover) [data-replay-cast]:hover { color: var(--night); background: var(--light); border-color: var(--light); }
 #story .story-tools [data-rigs][aria-pressed=true], #ceremony [data-rigs][aria-pressed=true] {
   color: var(--accent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);

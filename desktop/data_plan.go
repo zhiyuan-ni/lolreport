@@ -288,7 +288,7 @@ func (plan *dataPlan) writeMerge(ctx context.Context, root string, db *historyDB
 	if plan.social != nil && readSocialSnapshot(ctx, tx, db.region, root, current.ordered()) != nil {
 		return "stale"
 	}
-	stats, err := mergeHistory(ctx, tx, plan.games, plan.excluded)
+	stats, err := mergeHistory(ctx, tx, plan.games, plan.excluded, false)
 	if err != nil {
 		return "write"
 	}

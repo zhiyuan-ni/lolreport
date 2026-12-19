@@ -117,6 +117,7 @@ function dataPage(p) {
         `<button class="secondary" data-manage="upload-restore">${icon('history')}${t('恢复备份','Restore backup')}</button>`}
       </div>
     </section>
+    ${recentLink(p)}
     <div class="panels data-panels">${storagePanel(inv)}${backupsPanel(inv)}</div>
     ${inv.Matches?`<section class="panel imports-panel">
       <div class="panel-title">${icon('history')}<h2>${t('历史导出','Previous exports')}</h2><small>${t('本区 '+recent.length+' 份',recent.length+' in this region')}</small></div>
