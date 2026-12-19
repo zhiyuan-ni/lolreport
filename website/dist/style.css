@@ -159,6 +159,14 @@ h1 em {
 .requirements { display: flex; align-items: center; gap: .92em; margin-top: 1.27em; font-size: .9rem; color: #a8b7cc; }
 .requirements i { width: 3px; height: 3px; background: #a0b2ca; border-radius: 50%; }
 .requirements a:hover, .inline:hover, .repo:hover { color: var(--gold); }
+.setup-help {
+  display: flex; align-items: center; gap: .52em; width: fit-content; min-height: 44px;
+  margin-top: .24em; font-size: .94rem; color: var(--gold);
+}
+.setup-help span, #first-run a {
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #efc78370;
+}
+.setup-help:hover, #first-run a:hover { color: var(--paper); }
 .champions {
   position: absolute; bottom: clamp(46px,7vh,90px); right: 0;
   display: flex; align-items: center; gap: 1.6rem;
@@ -278,11 +286,11 @@ html:has(#gallery[open]) { overflow: hidden; }
   min-height: 44px; margin-right: .25em; padding-inline: .5em;
   text-decoration: underline; text-underline-offset: .26em; text-decoration-color: #efc78370;
 }
-.gallery-arrows button:not(.zoom-toggle)::after {
+.gallery-arrows :is(.previous, .next)::after {
   content: ""; width: .56rem; height: .56rem; border: solid currentColor; border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
 }
 .gallery-arrows .previous::after { transform: rotate(-135deg); }
+.gallery-arrows .next::after { transform: rotate(45deg); }
 .gallery-viewport {
   overflow: auto; overscroll-behavior: contain; aspect-ratio: 1360 / 840;
   background: #050b14; border-block: 1px solid var(--rule);
@@ -335,11 +343,21 @@ html:has(#gallery[open]) { overflow: hidden; }
 }
 .eyebrow + h2 { margin-top: .4em; }
 .setup ol { list-style: none; padding: 0; margin: 2.4rem 0 2.75rem; display: grid; gap: 1.8rem; }
-.setup li { display: flex; gap: 1.38rem; max-width: min(475px,51%); }
-.setup li .icon { width: 1.5rem; height: 1.5rem; color: var(--gold); margin-top: .18rem; }
+.setup li { display: flex; gap: 1.38rem; max-width: min(554px,51%); }
+.setup li > .icon { width: 1.5rem; height: 1.5rem; color: var(--gold); margin-top: .18rem; }
 .setup h3 { font-size: 1.26rem; font-weight: 520; letter-spacing: -.02em; }
 .setup p, .answers p { margin-top: .36rem; color: #bfccde; line-height: 1.62; font-weight: 370; font-size: 1.045rem; }
+.setup strong:not(.lobby), #first-run a { white-space: nowrap; }
+.setup .lobby { display: block; text-wrap: balance; }
 .setup .inline { padding: .8em; text-decoration: underline; text-underline-offset: .37em; text-decoration-color: #ffffff60; }
+#first-run {
+  scroll-margin-top: 1.25rem; margin-top: 1.1rem; padding: 1rem 1.25rem;
+  border-left: 2px solid var(--gold); background: linear-gradient(110deg,#f0cd8b12,transparent),#081524eb;
+}
+#first-run h4 { display: flex; align-items: center; gap: .55em; margin: 0; font-size: 1.07rem; font-weight: 580; }
+#first-run h4, #first-run a, #first-run strong[data-zh], .setup .lobby { color: var(--gold); }
+#first-run p { font-size: .98rem; line-height: 1.6; margin-top: .6rem; color: #d7dfeb; }
+#first-run p + p { text-wrap: balance; }
 .questions { display: grid; grid-template-columns: .87fr 1.38fr; gap: 7%; padding-block: var(--section); }
 .questions h2 { max-width: 8em; }
 details { border-bottom: 1px solid var(--rule); }
@@ -431,8 +449,8 @@ html:lang(zh) .chapters b { letter-spacing: 0; }
   .chapters button { padding-block: 1rem; gap: .66rem; }
   .chapters .icon { width: 21px; height: 21px; }
   .summary { font-size: 1rem; line-height: 1.5; }
-  .setup { background-position: 60% center; }
-  .setup li { max-width: 51%; }
+  .setup { background-position: center, center, 65% center; }
+  .setup li { max-width: 56%; }
   .questions { gap: 4%; grid-template-columns: .78fr 1.45fr; }
   .section-head p { max-width: 19rem; }
 }
@@ -457,7 +475,6 @@ html:lang(zh) .chapters b { letter-spacing: 0; }
   .chapters button:first-child { border-top: 0; }
   .chapters b { font-size: 1rem; font-weight: 480; }
   .summary { position: absolute; inset: auto 0 0; text-align: left; height: 3.25rem; }
-  .setup { background-position: 55% center; }
   .questions h2 { max-width: none; }
   footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 1.3rem; }
   footer p { grid-column: 1/-1; grid-row: 2; }
@@ -493,6 +510,7 @@ html:lang(zh) .chapters b { letter-spacing: 0; }
   .section-head p { font-size: 1.05rem; }
   .setup { background: linear-gradient(0deg,#07111e 55%,#07111ec9 69%,transparent 95%),url("assets/cover.webp") 74% top/auto 53% no-repeat,#07111e; padding: 230px 0 56px; }
   .setup li { max-width: 100%; gap: 1.1rem; }
+  #first-run { margin-left: -2.6rem; padding: .95rem 1rem; }
   .setup ol { margin-block: 2rem; }
   html:lang(zh) h1 { font-size: clamp(3.35rem, 12.6vw, 5.25rem); }
   html:lang(zh) .hero-copy p { line-height: 1.7; max-width: 30em; }
@@ -527,6 +545,7 @@ html:lang(zh) .chapters b { letter-spacing: 0; }
   .setup .inline { padding: .5rem; }
   .hero-copy .button, .setup .button { min-height: 51px; }
   .requirements { justify-content: center; }
+  .setup-help { margin-inline: auto; font-size: .87rem; }
   .caption span { display: none; }
   .caption strong { font-size: 1.3rem; }
   .selected-title { display: none; }

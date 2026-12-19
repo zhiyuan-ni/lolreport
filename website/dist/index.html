@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/poro.webp">
   <link rel="preload" href="assets/Ahri.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="app.js?v=3"></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
     <symbol viewBox="0 0 24 24" id="X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol viewBox="0 0 24 24" id="Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
     <symbol viewBox="0 0 24 24" id="Download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="ShieldInfo"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM12 11v4m0-7v.1"/></symbol>
     <symbol viewBox="0 0 24 24" id="BookOpen"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
     <symbol viewBox="0 0 24 24" id="Trophy"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
     <symbol viewBox="0 0 24 24" id="ChartNoAxesCombined"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
@@ -79,6 +80,10 @@
             <a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.1" target="_blank" rel="noopener noreferrer">v0.59.1</a><i></i>
             <span>Windows 10 &amp; 11 · x64</span><i></i><span>EUW &amp; EUNE</span>
           </div>
+          <a class="setup-help" href="#first-run">
+            <svg class="icon" aria-hidden="true"><use href="#ShieldInfo"/></svg>
+            <span data-zh="首次运行遇到 Windows 安全提示？">Windows security warning on first launch?</span>
+          </a>
         </div>
         <div class="champions" role="group" aria-label="Choose a cover champion" data-zh-label="选择封面英雄">
           <div class="caption" aria-live="polite" aria-atomic="true"><strong>Ahri</strong><span>The Nine-Tailed Fox</span></div>
@@ -212,8 +217,26 @@
         <div class="eyebrow"><span class="flourish"></span><span data-zh="使用指南">How it works</span></div>
         <h2 id="setup-title" data-zh="生成你的年度报告">Build your own recap</h2>
         <ol>
-          <li><svg class="icon download" aria-hidden="true"><use href="#Download"/></svg><div><h3 data-zh="下载并解压">Download and extract</h3><p><span data-zh="把安装包解压到有写入权限的文件夹，打开 ">Unzip the Windows package into a writable folder and open </span><strong>LOLReport.exe</strong><span data-zh="。按 Ctrl + , 打开设置，在 Language 中选择中文。">.</span></p></div></li>
-          <li><svg class="icon scanline" aria-hidden="true"><use href="#ScanLine"/></svg><div><h3 data-zh="扫描战绩">Scan your matches</h3><p><span data-zh="登录 EUW 或 EUNE 并进入游戏大厅。在 LOLReport 中点击「">Sign in to League on EUW or EUNE. From the lobby, select </span><strong data-zh="检测客户端">Check League</strong><span data-zh="」，再点击「"> in LOLReport, then </span><strong data-zh="开始扫描">Start scan</strong><span data-zh="」。">.</span></p></div></li>
+          <li>
+            <svg class="icon download" aria-hidden="true"><use href="#Download"/></svg>
+            <div>
+              <h3 data-zh="下载并解压">Download and extract</h3>
+              <p><span data-zh="把 ZIP 解压到有写入权限的文件夹，打开 ">Unzip the Windows package into a writable folder and open </span><strong>LOLReport.exe</strong><span data-zh="。按 Ctrl + , 打开设置，在 Language 中选择中文。">.</span></p>
+              <aside id="first-run" aria-labelledby="first-run-title" tabindex="-1">
+                <h4 id="first-run-title"><svg class="icon" aria-hidden="true"><use href="#ShieldInfo"/></svg><span data-zh="Windows 首次运行提示">First run on Windows</span></h4>
+                <p><span data-zh="我们尚无代码签名证书。如果 SmartScreen 提示“Windows 已保护你的电脑”，请先确认安装包来自 ">We don’t have a code signing certificate. If SmartScreen shows “Windows protected your PC”, first confirm the ZIP came from </span><a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.1" target="_blank" rel="noopener noreferrer" data-zh="官方 GitHub 发布页">our GitHub release</a><span data-zh="。">.</span></p>
+                <p><span data-zh="点击">Select </span><strong data-zh="更多信息（More info）">More info</strong><span data-zh="，确认应用名为 ">, check that the app is </span><strong>LOLReport.exe</strong><span data-zh="，再选择">, then select </span><strong data-zh="仍要运行（Run anyway）">Run anyway</strong><span data-zh="。">.</span></p>
+              </aside>
+            </div>
+          </li>
+          <li>
+            <svg class="icon scanline" aria-hidden="true"><use href="#ScanLine"/></svg>
+            <div>
+              <h3 data-zh="扫描战绩">Scan your matches</h3>
+              <p><span data-zh="打开英雄联盟客户端，登录 EUW 或 EUNE。">Open the League of Legends client and sign in on EUW or EUNE. </span><strong class="lobby" data-zh="扫描完成前，请停留在大厅。">Stay in the lobby until the scan finishes.</strong></p>
+              <p><span data-zh="在 LOLReport 中按提示点击「">In LOLReport, select </span><strong data-zh="检测客户端">Check League</strong><span data-zh="」，再点「"> if prompted, then </span><strong data-zh="开始扫描">Start scan</strong><span data-zh="」。">.</span></p>
+            </div>
+          </li>
           <li><svg class="icon bookopen" aria-hidden="true"><use href="#BookOpen"/></svg><div><h3 data-zh="选择报告年份">Choose your year</h3><p data-zh="打开私人报告，或选出想分享的模式，生成一份匿名报告。">Open your private report or build an anonymous copy with the modes you want to share.</p></div></li>
         </ol>
         <div class="actions">
@@ -236,7 +259,10 @@
         <details>
           <summary><span data-zh="支持哪些系统和服务器？">Which systems and regions are supported?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
           <p data-zh="桌面应用支持 64 位 Windows 10 和 11，可识别 EUW（西欧）和 EUNE（北欧与东欧）账号。EUW 已通过实测，EUNE 仍在测试中。">The desktop app runs on 64-bit Windows 10 and 11. It detects EUW and EUNE accounts. Live scans have been verified on EUW. EUNE testing is still in progress.</p>
-          <p><span data-zh="当前版本尚未签名。你可以从 ">The current build is unsigned. The </span><a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.1" target="_blank" rel="noopener noreferrer" data-zh="GitHub 发布页">GitHub release</a><span data-zh=" 下载 ZIP 压缩包和对应的 SHA-256 校验文件。"> includes the ZIP and its SHA-256 checksum.</span></p>
+        </details>
+        <details>
+          <summary><span data-zh="为什么首次运行会出现 SmartScreen 提示？">Why does Windows show a SmartScreen warning?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>
+          <p><span data-zh="LOLReport.exe 尚未签名。你可以在 ">LOLReport.exe is unsigned. You can verify your ZIP against the SHA-256 checksum on </span><a href="https://github.com/zhiyuan-ni/lolreport/releases/tag/v0.59.1" target="_blank" rel="noopener noreferrer" data-zh="GitHub 发布页">our GitHub release page</a><span data-zh=" 找到 ZIP 的 SHA-256 校验文件。确认来源后，查看">. Once you’ve verified the download, follow the </span><a href="#first-run" data-zh="首次运行步骤">first-run steps for SmartScreen</a><span data-zh="。">.</span></p>
         </details>
         <details>
           <summary><span data-zh="报告会包含每一场对局吗？">Will every match appear in my report?</span><svg class="icon plus" aria-hidden="true"><use href="#Plus"/></svg></summary>

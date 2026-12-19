@@ -58,6 +58,16 @@ async function checkScreenshots(page, suffix) {
   }
   await page.locator('.feature .shot').first().click();
   await gallery.waitFor({state: 'visible'});
+  // The unrotated border points to the top right. Check the visible direction as well as clicks.
+  const directions = await gallery.locator('.previous, .next').evaluateAll(buttons => buttons.map(button => {
+    const arrow = getComputedStyle(button, '::after');
+    const tip = new DOMMatrixReadOnly(arrow.transform).transformPoint({x: 1, y: -1});
+    return Math.abs(tip.y) < .01 && arrow.content !== 'none' ? Math.sign(tip.x) : 0;
+  }));
+  assert.deepEqual(directions, [-1, 1], 'Previous must point left and Next must point right');
+  await page.keyboard.press('ArrowLeft');
+  await checkPicture(gallery, 'share');
+  await page.keyboard.press('ArrowRight');
   for (const [index, name] of views.entries()) {
     await checkPicture(gallery, name);
     assert.equal(await gallery.locator('.gallery-count').innerText(), (index + 1) + ' / ' + views.length);
@@ -88,6 +98,34 @@ async function checkScreenshots(page, suffix) {
   await checkPicture(gallery, 'friends');
   await gallery.locator('.close-gallery').click();
   await page.setViewportSize({width: 390, height: 844});
+}
+
+async function followSetupLink(page, link) {
+  await link.click();
+  await page.waitForFunction(() => document.activeElement.id === 'first-run');
+  assert(await page.locator('#first-run').evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return box.top >= document.querySelector('#header').getBoundingClientRect().bottom && box.bottom <= innerHeight;
+  }), 'First-run instructions must be in view below the header');
+}
+
+async function checkSetup(page, language, version) {
+  const guide = page.locator('#first-run');
+  const release = repository + '/releases/tag/' + version;
+  assert.equal(await guide.locator('a').getAttribute('href'), release);
+  assert.equal(await page.locator('.answers a[href^="https://github.com/"]').getAttribute('href'), release);
+  await followSetupLink(page, page.locator('.setup-help'));
+  const warning = await guide.innerText();
+  assert.match(warning, /SmartScreen[\s\S]*GitHub[\s\S]*More info.*LOLReport\.exe.*Run anyway/);
+  const scan = await page.locator('.setup p:has(.lobby)').innerText();
+  assert.match(scan, /EUW.*EUNE/);
+  if (language === 'zh') {
+    assert.match(warning, /\p{Script=Han}.*More info.*\p{Script=Han}.*Run anyway/u);
+    assert.match(await page.locator('.setup .lobby').innerText(), /\p{Script=Han}/u);
+  } else {
+    assert.match(warning, /code signing certificate/);
+    assert.match(scan, /League of Legends client.*sign in[\s\S]*Stay in the lobby until the scan finishes/);
+  }
 }
 
 async function checkPage(context, language) {
@@ -128,14 +166,15 @@ async function checkPage(context, language) {
       const logo = box('#header .brand');
       const languages = box('.languages');
       return document.documentElement.scrollWidth <= innerWidth &&
-        [...document.querySelectorAll('.feature figure, .views button')].every(el => el.scrollWidth <= el.clientWidth + 1) &&
+        [...document.querySelectorAll('.feature figure, .views button, .setup li, #first-run, .setup-help')].every(el => el.scrollWidth <= el.clientWidth + 1) &&
         logo.right < (nav ? box('nav a').left : star.left) &&
         star.right < languages.left && languages.width > 0 && languages.right <= innerWidth &&
         (nav ? box('nav a:last-child').right + 8 < star.left : languages.right < box('.toggle').left) &&
         box('.hero-copy').top >= box('#header').bottom &&
         box('.requirements').height < 30 && box('.caption').right <= innerWidth &&
         (innerWidth <= 700 ? box('.champions').bottom < box('h1').top :
-          box('.requirements').bottom < box('.champions').top || box('.requirements span:last-child').right < box('.champions').left);
+          box('.setup-help').bottom < box('.champions').top ||
+          Math.max(box('.setup-help').right, box('.requirements span:last-child').right) < box('.champions').left);
     });
     assert(fits, 'Layout collision at width ' + width + ' in ' + language);
   }
@@ -152,6 +191,7 @@ async function checkPage(context, language) {
   assert.deepEqual(downloads, [download, download]);
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await checkSetup(page, language, version);
   for (const name of ['Jinx', 'Braum', 'Lux', 'Ahri']) {
     const pick = page.locator('[data-champion="' + name + '"]');
     await pick.click();
@@ -192,6 +232,8 @@ async function checkPage(context, language) {
     assert(await answer.locator('p').first().isVisible());
     await answer.locator('summary').click();
   }
+  await page.locator('details:has(a[href="#first-run"]) summary').click();
+  await followSetupLink(page, page.locator('.answers a[href="#first-run"]'));
   await page.locator('nav a[href="#overview"]').click();
   await checkSample(page, page.locator('.hero .glass'), 'overview', 'Year story', language);
   const pictures = requests.filter(url => url.pathname.endsWith('.jpg'));
@@ -199,7 +241,7 @@ async function checkPage(context, language) {
     'Downloaded screenshots for the wrong language');
   assert.equal(requests.some(url => /^https?:$/.test(url.protocol) && url.origin !== new URL(entry).origin), false);
   assert.deepEqual(failures, []);
-  console.log(language + ' passed ' + widths.length + ' widths, eight feature screenshots, zoom, cover controls, navigation, FAQ, GitHub links and five sample routes.');
+  console.log(language + ' passed ' + widths.length + ' widths, setup guidance, gallery arrows, eight screenshots, zoom, cover controls, navigation, FAQ, GitHub links and five sample routes.');
 }
 
 async function checkSwitch(context) {
