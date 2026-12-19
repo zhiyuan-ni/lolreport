@@ -194,6 +194,9 @@ async function checkPage(context, language) {
   }
   await page.locator('nav a[href="#overview"]').click();
   await checkSample(page, page.locator('.hero .glass'), 'overview', 'Year story', language);
+  const pictures = requests.filter(url => url.pathname.endsWith('.jpg'));
+  assert.equal(pictures.some(url => url.pathname.endsWith('-zh.jpg') !== chinese), false,
+    'Downloaded screenshots for the wrong language');
   assert.equal(requests.some(url => /^https?:$/.test(url.protocol) && url.origin !== new URL(entry).origin), false);
   assert.deepEqual(failures, []);
   console.log(language + ' passed ' + widths.length + ' widths, eight feature screenshots, zoom, cover controls, navigation, FAQ, GitHub links and five sample routes.');

@@ -24,7 +24,14 @@ const labels = [...document.querySelectorAll('[data-zh-label]')].map(el => [el, 
 const metadata = [...document.querySelectorAll('[data-zh-content]')].map(el => [el, el.content]);
 const local = (english, chinese) => language === 'zh' ? chinese : english;
 
-function picture(img, option) {
+function picture(container, option) {
+  // Resolve the language before the browser starts downloading a screenshot.
+  let img = container.querySelector('img');
+  if (!img) {
+    img = new Image(1360, 840);
+    img.loading = 'lazy';
+    container.prepend(img);
+  }
   const { view, tab, alt, zhAlt } = option.dataset;
   const path = 'assets/' + (view || tab) + local('.jpg', '-zh.jpg');
   img.alt = local(alt, zhAlt);
@@ -130,7 +137,7 @@ choices('[data-champion]', async button => {
 const screen = document.querySelector('#screen');
 function showChapter(button) {
   const title = button.querySelector('b').textContent;
-  picture(screen.querySelector('img'), button);
+  picture(screen.querySelector('.shot'), button);
   screen.querySelector('.selected-title').textContent = title;
   screen.querySelector('.shot').setAttribute('aria-label',
     local('Open ' + title + ' in the sample report', '在示例报告中打开「' + title + '」'));
@@ -165,12 +172,12 @@ function showSlide(index) {
   gallery.querySelector('#gallery-title').textContent = title + ' · ' + selected.textContent;
   gallery.querySelector('.gallery-count').textContent = (currentSlide + 1) + ' / ' + slides.length;
   setZoom(false);
-  picture(zoom.querySelector('img'), selected);
+  picture(zoom, selected);
 }
 
 function showFeature(button) {
   const shot = button.closest('figure').querySelector('.shot');
-  picture(shot.querySelector('img'), button);
+  picture(shot, button);
   shot.setAttribute('aria-label', local('Enlarge ' + button.textContent + ' screenshot', '放大「' + button.textContent + '」截图'));
 }
 for (const figure of document.querySelectorAll('.feature figure')) {

@@ -208,10 +208,14 @@ h2 { font-size: clamp(2.6rem,4.4vw,4.5rem); line-height: 1.09; }
 .summary { display: block; color: var(--quiet); font-weight: 370; line-height: 1.63; margin-top: .75rem; }
 .shot {
   display: block; position: relative; border: 1px solid #a68e6787; border-radius: 9px;
+  aspect-ratio: 1360 / 840;
   box-shadow: 0 25px 64px #01061388,0 -8px 90px #284a7424; overflow: hidden;
   background: #0c1522;
 }
 .shot img { height: auto; width: 100%; }
+@media (scripting: none) {
+  .languages { display: none; }
+}
 .shot span { display: grid; place-items: center; width: 44px; height: 44px; position: absolute; bottom: 1rem; right: 1rem;
   color: var(--paper); background: #060c19dc; border-radius: 6px; border: 1px solid #ffffff47; opacity: 0; transition: opacity .18s; }
 .shot:is(:hover,:focus-visible) span { opacity: 1; }
